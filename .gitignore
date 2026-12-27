@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.pdf
+*.xlsx
+.env*
+PLAN.md
+.DS_Store
