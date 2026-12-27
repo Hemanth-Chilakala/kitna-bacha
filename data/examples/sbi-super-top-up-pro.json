@@ -1,0 +1,98 @@
+{
+  "policyId": "sbi-super-top-up-pro",
+  "examples": [
+    {
+      "sourceId": "sbi-super-top-up",
+      "page": 20,
+      "section": "Section 7, Illustration: Application of Deductible",
+      "quote": "Deductible Working for both the Plans is explained below",
+      "id": "sbi-p20-pro",
+      "title": "Four claims over three policy years, Plan Pro column",
+      "printedInputs": {
+        "Sum Insured (INR)": "5 lakhs",
+        "Deductible (INR)": "2 lakhs",
+        "Policy Period": "3 years",
+        "Policy Start Date": "1-1-2021",
+        "Policy End Date": "31-12-2023",
+        "Policy Year 1": "1-1-2021 to 31-12-2021",
+        "Policy Year 2": "1-1-2022 to 31-12-2022",
+        "Policy Year 3": "1-1-2023 to 31-12-2023 (No Claim)",
+        "claims": [
+          {
+            "No. of Hospitalization Claims": "Claim 1",
+            "Date of admission": "05-05-2021",
+            "Claim Amount": "1,00,000"
+          },
+          {
+            "No. of Hospitalization Claims": "Claim 2",
+            "Date of admission": "30-11-2021",
+            "Claim Amount": "3,00,000"
+          },
+          {
+            "No. of Hospitalization Claims": "Claim 3",
+            "Date of admission": "15-04-2022",
+            "Claim Amount": "2,00,000"
+          },
+          {
+            "No. of Hospitalization Claims": "Claim 4",
+            "Date of admission": "27-06-2022",
+            "Claim Amount": "3,00,000"
+          }
+        ],
+        "Total of 3 years, Claim Amount": "9,00,000"
+      },
+      "printedOutputs": {
+        "Payable claim amount, Pro (Long Term Aggregate Deductible)": [
+          "-",
+          "2,00,000",
+          "2,00,000",
+          "3,00,000"
+        ],
+        "End of Policy Year 1": "No Deductible Reconstituted",
+        "End of Policy Year 2": "No Deductible Reconstituted",
+        "Total of 3 years": "7,00,000"
+      },
+      "scenario": {
+        "policyId": "sbi-super-top-up-pro",
+        "start": "2021-01-01",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "claim-1",
+            "admission": "2021-05-05",
+            "eligible": 100000
+          },
+          {
+            "id": "claim-2",
+            "admission": "2021-11-30",
+            "eligible": 300000
+          },
+          {
+            "id": "claim-3",
+            "admission": "2022-04-15",
+            "eligible": 200000
+          },
+          {
+            "id": "claim-4",
+            "admission": "2022-06-27",
+            "eligible": 300000
+          }
+        ]
+      },
+      "expectedPayouts": {
+        "claim-1": 0,
+        "claim-2": 200000,
+        "claim-3": 200000,
+        "claim-4": 300000
+      },
+      "expectedTotal": 700000,
+      "inferred": [
+        "Claim Amount is taken as the eligible amount (amount the insurer accepts before the deductible).",
+        "A printed '-' in the payable column is read as 0.",
+        "Discharge dates are not printed; each stay is assumed to end in the policy year of its admission.",
+        "Dates are printed as DD-MM-YYYY and converted to ISO."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "care-supreme-enhance-plan-a",
+  "insurer": "Care Health Insurance Limited",
+  "product": "Supreme Enhance",
+  "plan": "Plan A",
+  "uin": "CHIHLIP25036V012425",
+  "sources": [
+    {
+      "id": "care-enhance",
+      "title": "Supreme Enhance - Policy Terms and Conditions",
+      "url": "https://cms.careinsurance.com/cms/public/uploads/download_center/supreme-enhance---policy-terms-and-conditions.pdf",
+      "sha256": "cac3d77cbd7fd3e518433844c14f905598f1b0e14d844875bf66fde406e0abab",
+      "retrieved": "2026-12-27"
+    }
+  ],
+  "termYears": 1,
+  "coverReset": "policy_year",
+  "deductibleScope": "aggregate",
+  "deductibleReset": "policy_year",
+  "options": {
+    "sumInsured": [1000000, 2500000],
+    "deductible": [200000, 1000000]
+  },
+  "clauses": {
+    "coverLimit": [
+      {"sourceId": "care-enhance", "page": 8, "section": "3. Benefits covered, General conditions 4", "quote": "The maximum, total and cumulative liability of the Company in respect of an Insured Person for any and all Claims arising under this Policy during the Policy Year"},
+      {"sourceId": "care-enhance", "page": 29, "section": "6.1.7 Payment Terms (b)", "quote": "once the Sum Insured for that Insured Person is exhausted"}
+    ],
+    "coverReset": [
+      {"sourceId": "care-enhance", "page": 8, "section": "3. Benefits covered, General conditions 7", "quote": "the amount shall reduce the Sum Insured for the Policy Year and only the balance shall be available for all the future claims for that Policy Year"},
+      {"sourceId": "care-enhance", "page": 7, "section": "2.2.20 Policy Year", "quote": "Policy Year means a period of one year commencing on the Policy Period Start Date or any anniversary thereof."}
+    ],
+    "deductibleScope": [
+      {"sourceId": "care-enhance", "page": 28, "section": "6.1.6 Claim assessment, Plan A (ii)", "quote": "The Deductible shall be applied to the aggregate of all Claims that are either paid or payable under this Policy."},
+      {"sourceId": "care-enhance", "page": 8, "section": "3. Benefits covered, note 2", "quote": "Deductible will be applicable on the aggregate basis of all admissible claims in a Policy year under Plan A"}
+    ],
+    "deductibleReset": [
+      {"sourceId": "care-enhance", "page": 29, "section": "6.1.7 Illustration I (ii)", "quote": "The Deductible shall be applicable on an aggregate basis for all Claims made by the Insured Person in a Policy Year."}
+    ],
+    "claimDate": [
+      {"sourceId": "care-enhance", "page": 29, "section": "6.1.7 Payment Terms (d)", "quote": "The Claim shall be paid only for the Policy Year in which the Insured event which gives rise to a Claim under this Policy occurs."},
+      {"sourceId": "care-enhance", "page": 27, "section": "6.1.3 Claim intimation", "quote": "'Date of Loss' under Reimbursement Facility is the 'Date of Admission' to Hospital in case of Hospitalization"}
+    ]
+  },
+  "notes": [
+    "claimDate: 6.1.7(d) ties a claim to the Policy Year of the 'Insured event', and 6.1.3 defines the Date of Loss for hospitalisation as the Date of Admission. The wording does not say directly that the admission date decides the policy year; the model uses admission (contract rule 6).",
+    "Not modelled, changes payouts: Cumulative Bonus is a base benefit of Plan A (3.1.3, p.11): Sum Insured grows 10% a year for each completed Policy Year, up to 100%, and a claim does not stop it. From policy year 1 the real cover is larger than sumInsured.",
+    "Not modelled, changes payouts: Unlimited Automatic Recharge is a base benefit of Plan A (3.1.4, p.11-12): once the base Sum Insured is exhausted in a Policy Year it is reinstated for further claims. The printed Illustration I (p.29) does not apply it.",
+    "options: the wording lists no option table. Amounts used here are the ones printed: Sum Insured 25,00,000 with deductible 10,00,000 (Illustration I, p.29) and Sum Insured 10,00,000 with deductible 2,00,000 (Annexure VI, p.48).",
+    "termYears is 1. The wording mentions 2- and 3-year tenures (3.1.3 (xi), p.11); the Plan A deductible still runs per Policy Year.",
+    "Not modelled: floater cover shares the Sum Insured and deductible across the family (p.8, notes 4 and 9).",
+    "Not modelled: sub-limits (6.1.7(h)), room category pro-rating (6.1.6 (i)), waiting periods (4.1), optional benefits. These change the eligible amount, which the user enters.",
+    "Plan B (per-claim deductible equal to base policy limits) is a different product design and is not covered by this configuration."
+  ]
+}
