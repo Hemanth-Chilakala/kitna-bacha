@@ -1,0 +1,15 @@
+{
+  "id": "sbi-super-top-up-pro",
+  "insurer": "SBI General",
+  "product": "Super Top-Up",
+  "plan": "Pro",
+  "uin": "EXAMPLE-ONLY",
+  "sources": [],
+  "termYears": 3,
+  "coverReset": "policy_year",
+  "deductibleScope": "aggregate",
+  "deductibleReset": "policy_term",
+  "options": { "sumInsured": [], "deductible": [] },
+  "clauses": { "coverLimit": [], "coverReset": [], "deductibleScope": [], "deductibleReset": [], "claimDate": [] },
+  "notes": ["Example configuration for the command-line demo. The real policy file lives in data/policies."]
+}

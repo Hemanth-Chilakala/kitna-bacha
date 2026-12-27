@@ -1,0 +1,14 @@
+{
+  "policyId": "sbi-super-top-up-pro",
+  "start": "2021-01-01",
+  "sumInsured": 500000,
+  "deductible": 200000,
+  "stays": [
+    { "id": "A", "admission": "2021-05-05", "eligible": 100000 },
+    { "id": "B", "admission": "2021-11-30", "eligible": 300000 },
+    { "id": "C", "admission": "2022-04-15", "eligible": 200000 },
+    { "id": "D", "admission": "2022-06-27", "eligible": 300000 },
+    { "id": "E", "admission": "2023-12-28", "discharge": "2024-01-03", "eligible": 400000 },
+    { "id": "F", "admission": "2024-03-10", "eligible": 250000 }
+  ]
+}
