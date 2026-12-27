@@ -1,0 +1,144 @@
+import { createContext, useContext, useEffect, useRef } from "react";
+import type { ClauseRef, IsoDate, PolicyConfig, Rupees, RuleKey, StayResult } from "../types.ts";
+import { rs, rsWords } from "../format.ts";
+import { addDays, anniversary, showDate } from "../dates.ts";
+import { Bar } from "./Bar.tsx";
+
+export interface ProofTarget {
+  title: string;
+  result: StayResult;
+  eligible: Rupees;
+  admission: IsoDate;
+  policy: PolicyConfig;
+  start: IsoDate;
+  sumInsured: Rupees;
+  deductible: Rupees;
+}
+
+export const ProofContext = createContext<(t: ProofTarget) => void>(() => {});
+export const useProof = () => useContext(ProofContext);
+
+export function policyName(p: PolicyConfig): string {
+  return `${p.insurer} ${p.product}${p.plan ? ` ${p.plan}` : ""}`;
+}
+
+function clausesFor(t: ProofTarget, rules: RuleKey[]): ClauseRef[] {
+  const seen = new Set<string>();
+  const out: ClauseRef[] = [];
+  for (const rule of rules) {
+    const fromTrace = t.result.trace.filter((s) => s.rule === rule).flatMap((s) => s.clauses);
+    for (const c of fromTrace.length ? fromTrace : t.policy.clauses[rule] ?? []) {
+      const k = `${c.sourceId}|${c.page}|${c.quote}`;
+      if (!seen.has(k)) { seen.add(k); out.push(c); }
+    }
+  }
+  return out;
+}
+
+function Quote({ clause, policy }: { clause: ClauseRef; policy: PolicyConfig }) {
+  const doc = policy.sources.find((s) => s.id === clause.sourceId);
+  return (
+    <blockquote className="quote">
+      <p>“{clause.quote}”</p>
+      <footer>
+        {doc?.title ?? clause.sourceId}, page {clause.page}, {clause.section}.{" "}
+        {doc?.url ? (
+          <a href={`${doc.url}#page=${clause.page}`} target="_blank" rel="noopener noreferrer">Open the document<span className="sr-only"> (opens the insurer’s PDF in a new tab)</span></a>
+        ) : (
+          <span className="muted">Document link to be added.</span>
+        )}
+      </footer>
+    </blockquote>
+  );
+}
+
+function Step({ n, title, children, clauses, policy }: { n: number; title: React.ReactNode; children?: React.ReactNode; clauses: ClauseRef[]; policy: PolicyConfig }) {
+  return (
+    <li className="step">
+      <span className="step-n" aria-hidden="true">{n}</span>
+      <div>
+        <p className="step-title">{title}</p>
+        {children}
+        {clauses.map((c, i) => <Quote key={i} clause={c} policy={policy} />)}
+      </div>
+    </li>
+  );
+}
+
+export function Working({ t }: { t: ProofTarget }) {
+  const r = t.result;
+  const p = t.policy;
+  const y = r.policyYear ?? 0;
+  const yearStart = anniversary(t.start, y);
+  const yearEnd = addDays(anniversary(t.start, y + 1), -1);
+  const periodWord = p.deductibleReset === "policy_year" ? "policy year" : `${p.termYears}-year policy period`;
+  const head = (
+    <p className="proof-context">
+      Bill of <strong>{rs(t.eligible)}</strong> <span className="muted">(eligible amount)</span>, admitted {showDate(t.admission)}, under {policyName(p)}: cover {rsWords(t.sumInsured)}, deductible {rsWords(t.deductible)}.
+    </p>
+  );
+  if (r.status === "cannot_say" || r.payout === null || r.deductibleBefore === null || r.coverBefore === null || r.deductibleUsed === null) {
+    return (
+      <>
+        {head}
+        <div className="cannot">
+          <p className="cannot-title">Cannot say</p>
+          <p>{r.reason ?? "The documents do not settle this case."}</p>
+        </div>
+        <ol className="steps">
+          <Step n={1} title="Which policy year counts the bill" clauses={clausesFor(t, ["claimDate"])} policy={p} />
+        </ol>
+      </>
+    );
+  }
+  const rest = t.eligible - r.deductibleUsed;
+  const counted = t.deductible - r.deductibleBefore;
+  return (
+    <>
+      {head}
+      <Bar size="md" model={{ deductible: t.deductible, cover: t.sumInsured, dedLeft: r.deductibleBefore, coverLeft: r.coverBefore, bill: t.eligible }} />
+      <ol className="steps">
+        <Step n={1} title={<>It falls in policy year {y + 1}: {showDate(yearStart)} to {showDate(yearEnd)}.</>} clauses={clausesFor(t, ["claimDate"])} policy={p} />
+        <Step n={2} title={<>Left to pay before the policy pays: <strong>{rs(r.deductibleBefore)}</strong>.</>}
+          clauses={clausesFor(t, ["deductibleReset"])} policy={p}>
+          <p>{counted > 0
+            ? <>Earlier eligible bills in this {periodWord} already counted {rs(counted)} towards the {rs(t.deductible)} deductible, even if they were paid ₹0.</>
+            : <>No earlier bill in this {periodWord} has counted towards the {rs(t.deductible)} deductible.</>}</p>
+        </Step>
+        <Step n={3} title={<>This bill uses <strong>{rs(r.deductibleUsed)}</strong> of that.</>} clauses={clausesFor(t, ["deductibleScope"])} policy={p}>
+          <p className="calc">smaller of {rs(t.eligible)} and {rs(r.deductibleBefore)} = {rs(r.deductibleUsed)}</p>
+        </Step>
+        <Step n={4} title={<>Cover left this policy year: <strong>{rs(r.coverBefore)}</strong>.</>} clauses={clausesFor(t, ["coverReset"])} policy={p} />
+        <Step n={5} title={<>The policy pays <strong>{rs(r.payout)}</strong>.</>} clauses={clausesFor(t, ["coverLimit"])} policy={p}>
+          <p className="calc">smaller of ({rs(t.eligible)} − {rs(r.deductibleUsed)} = {rs(rest)}) and {rs(r.coverBefore)} = {rs(r.payout)}</p>
+          {r.notPaid !== null && r.notPaid > 0 && <p>Not paid by this policy: {rs(r.notPaid)}. Your base policy or your own money would cover that.</p>}
+        </Step>
+      </ol>
+    </>
+  );
+}
+
+export function ProofDialog({ target, onClose }: { target: ProofTarget | null; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (target && !d.open) d.showModal();
+    if (!target && d.open) d.close();
+  }, [target]);
+  return (
+    <dialog ref={ref} className="proof" aria-labelledby="proof-title" onClose={onClose}
+      onClick={(e) => { if (e.target === ref.current) onClose(); }}>
+      {target && (
+        <div className="proof-inner">
+          <div className="proof-head">
+            <h2 id="proof-title">{target.title}</h2>
+            <button type="button" className="btn-plain" onClick={onClose} autoFocus>Close</button>
+          </div>
+          <Working t={target} />
+          <p className="small muted">The working follows the policy wording quoted above. A real claim also depends on what the insurer accepts as eligible.</p>
+        </div>
+      )}
+    </dialog>
+  );
+}
