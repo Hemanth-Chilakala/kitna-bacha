@@ -1,16 +1,16 @@
 /*
  * The only place the interface touches the engine and the policy data.
  *
- * TODAY: backed by temporary fixtures in ./temp/ (marked as such).
- * AT THE MERGE: replace the two imports below with
- *   export { simulate, validate, nextPayout, balancesOn } from "@kitna-bacha/engine";
- *   and build POLICIES / PRINTED from data/policies/*.json and data/examples/*.json,
- * then delete ./temp/. Nothing else in apps/web needs to change.
+ * Engine: the real @kitna-bacha/engine.
+ * Policy data: TEMPORARY fixtures in ./temp/policies.ts until data/policies/*.json
+ * and data/examples/*.json are merged. At that point, build POLICIES and PRINTED
+ * from those files here, set USING_FIXTURES to false and delete ./temp/.
+ * Nothing else in apps/web needs to change.
  */
-import type { PolicyConfig } from "./types.ts";
+import type { PolicyConfig } from "@kitna-bacha/engine";
 import { POLICIES as FIXTURE_POLICIES, PRINTED as FIXTURE_PRINTED } from "./temp/policies.ts";
 
-export { simulate, validate, nextPayout, balancesOn } from "./temp/engine.ts";
+export { simulate, validate, nextPayout, balancesOn } from "@kitna-bacha/engine";
 
 export const POLICIES: readonly PolicyConfig[] = FIXTURE_POLICIES;
 export const PRINTED = FIXTURE_PRINTED;

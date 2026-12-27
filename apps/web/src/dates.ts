@@ -34,22 +34,7 @@ export function addDays(s: IsoDate, n: number): IsoDate {
   return fromDay(toDay(s) + n);
 }
 
-/** The k-th anniversary of start. A 29 February start uses 28 February in common years. */
-export function anniversary(start: IsoDate, k: number): IsoDate {
-  const [y, m, d] = start.split("-").map(Number) as [number, number, number];
-  const yy = y + k;
-  const dd = m === 2 && d === 29 && !isLeap(yy) ? 28 : d;
-  return `${String(yy).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
-}
-
-/** 0-based policy year containing date, or -1 before the start. */
-export function policyYearOf(start: IsoDate, date: IsoDate): number {
-  if (date < start) return -1;
-  let n = Number(date.slice(0, 4)) - Number(start.slice(0, 4));
-  while (n > 0 && anniversary(start, n) > date) n--;
-  while (anniversary(start, n + 1) <= date) n++;
-  return n;
-}
+export { anniversary, policyYearOf } from "@kitna-bacha/engine";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
