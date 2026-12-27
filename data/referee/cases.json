@@ -1,0 +1,2597 @@
+{
+  "meta": {
+    "about": "Expected results from data/referee/referee.py, written from docs/CONTRACT.md and the policy wordings, independently of packages/engine.",
+    "compare": [
+      "Compare every StayResult field except trace and reason, plus totalEligible and totalPayout.",
+      "For a stay that itself crosses an anniversary, policyYear and policyTerm are null.",
+      "For a later stay that is cannot_say only because it depends on such a stay, policyYear and policyTerm are its own (known) values; all money fields are null."
+    ],
+    "statusRules": {
+      "below_deductible": "eligible <= deductibleBefore, so nothing is left after the deductible",
+      "cover_exhausted": "something is left after the deductible but coverBefore is 0",
+      "part_paid": "0 < payout < eligible - deductibleUsed",
+      "paid": "payout == eligible - deductibleUsed > 0"
+    },
+    "dependencyRule": "A later stay is cannot_say if its policy year is between the admission and discharge policy years of a crossing stay, or its deductible period (year, or term for policy_term resets) is between theirs.",
+    "caveats": "Per stay, features of the real policy that could change the number (not modelled). Keys are explained in data/CHALLENGES.md.",
+    "dates": "Stays without a discharge date are assumed to end in the policy year of admission."
+  },
+  "cases": [
+    {
+      "id": "hdfc-bill-equals-deductible",
+      "title": "One bill exactly equal to the deductible",
+      "covers": [
+        "deductible_boundary"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2025-06-10",
+            "eligible": 200000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 800000,
+            "payout": 0,
+            "coverAfter": 800000,
+            "notPaid": 200000
+          }
+        ],
+        "totalEligible": 200000,
+        "totalPayout": 0
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "used = min(2,00,000, 2,00,000) = 2,00,000",
+          "payout = min(2,00,000 - 2,00,000, 8,00,000) = 0",
+          "deductible left = 0, cover left = 8,00,000"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": 0
+          },
+          "deductibleAfter": {
+            "s1": 0
+          },
+          "coverAfter": {
+            "s1": 800000
+          },
+          "status": {
+            "s1": "below_deductible"
+          }
+        }
+      }
+    },
+    {
+      "id": "hdfc-bill-deductible-minus-1",
+      "title": "One bill one rupee below the deductible",
+      "covers": [
+        "deductible_boundary"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2025-06-10",
+            "eligible": 199999
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 199999,
+            "deductibleAfter": 1,
+            "coverBefore": 800000,
+            "payout": 0,
+            "coverAfter": 800000,
+            "notPaid": 199999
+          }
+        ],
+        "totalEligible": 199999,
+        "totalPayout": 0
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "used = min(1,99,999, 2,00,000) = 1,99,999",
+          "payout = 1,99,999 - 1,99,999 = 0",
+          "deductible left = 2,00,000 - 1,99,999 = 1"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": 0
+          },
+          "deductibleAfter": {
+            "s1": 1
+          },
+          "status": {
+            "s1": "below_deductible"
+          }
+        }
+      }
+    },
+    {
+      "id": "hdfc-bill-deductible-plus-1",
+      "title": "One bill one rupee above the deductible",
+      "covers": [
+        "deductible_boundary"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2025-06-10",
+            "eligible": 200001
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 800000,
+            "payout": 1,
+            "coverAfter": 799999,
+            "notPaid": 200000
+          }
+        ],
+        "totalEligible": 200001,
+        "totalPayout": 1
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "used = min(2,00,001, 2,00,000) = 2,00,000",
+          "payout = min(2,00,001 - 2,00,000, 8,00,000) = 1",
+          "cover left = 8,00,000 - 1 = 7,99,999"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": 1
+          },
+          "coverAfter": {
+            "s1": 799999
+          },
+          "status": {
+            "s1": "paid"
+          }
+        }
+      }
+    },
+    {
+      "id": "hdfc-last-rupee-of-deductible",
+      "title": "Second bill meets the last rupee of deductible",
+      "covers": [
+        "deductible_boundary"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2025-06-10",
+            "eligible": 199999
+          },
+          {
+            "id": "s2",
+            "admission": "2025-07-01",
+            "eligible": 2
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 199999,
+            "deductibleAfter": 1,
+            "coverBefore": 800000,
+            "payout": 0,
+            "coverAfter": 800000,
+            "notPaid": 199999
+          },
+          {
+            "stayId": "s2",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 1,
+            "deductibleUsed": 1,
+            "deductibleAfter": 0,
+            "coverBefore": 800000,
+            "payout": 1,
+            "coverAfter": 799999,
+            "notPaid": 1
+          }
+        ],
+        "totalEligible": 200001,
+        "totalPayout": 1
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "s1: used 1,99,999, deductible left 1, payout 0",
+          "s2: used = min(2, 1) = 1, payout = min(2 - 1, 8,00,000) = 1"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": 0,
+            "s2": 1
+          },
+          "deductibleAfter": {
+            "s2": 0
+          },
+          "status": {
+            "s2": "paid"
+          }
+        }
+      }
+    },
+    {
+      "id": "hdfc-second-bill-alone",
+      "title": "The FAQ's Rs 3 lakh bill without the earlier Rs 1.5 lakh bill",
+      "covers": [
+        "same_final_bill"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s2",
+            "admission": "2025-08-20",
+            "eligible": 300000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "s2",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 800000,
+            "payout": 100000,
+            "coverAfter": 700000,
+            "notPaid": 200000
+          }
+        ],
+        "totalEligible": 300000,
+        "totalPayout": 100000
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "used = min(3,00,000, 2,00,000) = 2,00,000",
+          "payout = min(1,00,000, 8,00,000) = 1,00,000",
+          "with the earlier 1,50,000 bill the same Rs 3 lakh pays 2,50,000 (examples/hdfc-faq-p3)"
+        ],
+        "checked": {
+          "payouts": {
+            "s2": 100000
+          }
+        }
+      }
+    },
+    {
+      "id": "hdfc-first-bill-last-day-of-year",
+      "title": "Earlier bill on the last day of year 0, next bill on the first day of year 1",
+      "covers": [
+        "policy_year_boundary",
+        "same_final_bill"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2026-03-31",
+            "eligible": 150000
+          },
+          {
+            "id": "s2",
+            "admission": "2026-04-01",
+            "eligible": 300000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 150000,
+            "deductibleAfter": 50000,
+            "coverBefore": 800000,
+            "payout": 0,
+            "coverAfter": 800000,
+            "notPaid": 150000
+          },
+          {
+            "stayId": "s2",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 1,
+            "policyTerm": 1,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 800000,
+            "payout": 100000,
+            "coverAfter": 700000,
+            "notPaid": 200000
+          }
+        ],
+        "totalEligible": 450000,
+        "totalPayout": 100000
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "year 1 starts on the first anniversary, 2026-04-01; 2026-03-31 is in year 0",
+          "s1: used 1,50,000, payout 0",
+          "s2 (year 1, deductible back to 2,00,000): used 2,00,000, payout = 3,00,000 - 2,00,000 = 1,00,000"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": 0,
+            "s2": 100000
+          },
+          "deductibleAfter": {
+            "s1": 50000,
+            "s2": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "hdfc-both-bills-in-year-0",
+      "title": "First bill on the start date, second on the last day of year 0",
+      "covers": [
+        "policy_year_boundary",
+        "same_final_bill"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2025-04-01",
+            "eligible": 150000
+          },
+          {
+            "id": "s2",
+            "admission": "2026-03-31",
+            "eligible": 300000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 150000,
+            "deductibleAfter": 50000,
+            "coverBefore": 800000,
+            "payout": 0,
+            "coverAfter": 800000,
+            "notPaid": 150000
+          },
+          {
+            "stayId": "s2",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 50000,
+            "deductibleUsed": 50000,
+            "deductibleAfter": 0,
+            "coverBefore": 800000,
+            "payout": 250000,
+            "coverAfter": 550000,
+            "notPaid": 50000
+          }
+        ],
+        "totalEligible": 450000,
+        "totalPayout": 250000
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "both stays in year 0",
+          "s1: used 1,50,000, left 50,000, payout 0",
+          "s2: used 50,000, payout = 3,00,000 - 50,000 = 2,50,000"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": 0,
+            "s2": 250000
+          }
+        }
+      }
+    },
+    {
+      "id": "hdfc-cover-exhausted-exactly",
+      "title": "One bill uses exactly all cover; the next bill gets nothing",
+      "covers": [
+        "cover_exhausted_exactly"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2025-06-10",
+            "eligible": 1000000
+          },
+          {
+            "id": "s2",
+            "admission": "2025-09-01",
+            "eligible": 50000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 800000,
+            "payout": 800000,
+            "coverAfter": 0,
+            "notPaid": 200000
+          },
+          {
+            "stayId": "s2",
+            "status": "cover_exhausted",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 0,
+            "deductibleUsed": 0,
+            "deductibleAfter": 0,
+            "coverBefore": 0,
+            "payout": 0,
+            "coverAfter": 0,
+            "notPaid": 50000
+          }
+        ],
+        "totalEligible": 1050000,
+        "totalPayout": 800000
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "s1: used 2,00,000, payout = min(8,00,000, 8,00,000) = 8,00,000, cover left 0",
+          "s2: deductible left 0, excess 50,000, cover 0, payout 0, not paid 50,000"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": 800000,
+            "s2": 0
+          },
+          "coverAfter": {
+            "s1": 0,
+            "s2": 0
+          },
+          "status": {
+            "s1": "paid",
+            "s2": "cover_exhausted"
+          }
+        }
+      }
+    },
+    {
+      "id": "hdfc-cover-exhausted-partly",
+      "title": "Second bill is only partly paid because cover runs out",
+      "covers": [
+        "cover_exhausted_partly"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2025-06-10",
+            "eligible": 600000
+          },
+          {
+            "id": "s2",
+            "admission": "2025-10-01",
+            "eligible": 600000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 800000,
+            "payout": 400000,
+            "coverAfter": 400000,
+            "notPaid": 200000
+          },
+          {
+            "stayId": "s2",
+            "status": "part_paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 0,
+            "deductibleUsed": 0,
+            "deductibleAfter": 0,
+            "coverBefore": 400000,
+            "payout": 400000,
+            "coverAfter": 0,
+            "notPaid": 200000
+          }
+        ],
+        "totalEligible": 1200000,
+        "totalPayout": 800000
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "s1: used 2,00,000, payout 4,00,000, cover left 4,00,000",
+          "s2: used 0, payout = min(6,00,000, 4,00,000) = 4,00,000, not paid 2,00,000"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": 400000,
+            "s2": 400000
+          },
+          "coverAfter": {
+            "s2": 0
+          },
+          "status": {
+            "s2": "part_paid"
+          }
+        }
+      }
+    },
+    {
+      "id": "hdfc-cover-back-next-year",
+      "title": "Cover used up in year 0 is back in full in year 1",
+      "covers": [
+        "cover_exhausted_exactly",
+        "policy_year_boundary"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2025-05-01",
+            "eligible": 1000000
+          },
+          {
+            "id": "s2",
+            "admission": "2026-04-01",
+            "eligible": 1000000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 800000,
+            "payout": 800000,
+            "coverAfter": 0,
+            "notPaid": 200000
+          },
+          {
+            "stayId": "s2",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 1,
+            "policyTerm": 1,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 800000,
+            "payout": 800000,
+            "coverAfter": 0,
+            "notPaid": 200000
+          }
+        ],
+        "totalEligible": 2000000,
+        "totalPayout": 1600000
+      },
+      "caveats": {}
+    },
+    {
+      "id": "hdfc-largest-option",
+      "title": "Largest listed configuration, 20,00,000 cover with 5,00,000 deductible",
+      "covers": [
+        "cover_exhausted_exactly"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 2000000,
+        "deductible": 500000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2025-06-10",
+            "eligible": 2500000
+          },
+          {
+            "id": "s2",
+            "admission": "2025-06-11",
+            "eligible": 1
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 500000,
+            "deductibleUsed": 500000,
+            "deductibleAfter": 0,
+            "coverBefore": 2000000,
+            "payout": 2000000,
+            "coverAfter": 0,
+            "notPaid": 500000
+          },
+          {
+            "stayId": "s2",
+            "status": "cover_exhausted",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 0,
+            "deductibleUsed": 0,
+            "deductibleAfter": 0,
+            "coverBefore": 0,
+            "payout": 0,
+            "coverAfter": 0,
+            "notPaid": 1
+          }
+        ],
+        "totalEligible": 2500001,
+        "totalPayout": 2000000
+      },
+      "caveats": {}
+    },
+    {
+      "id": "hdfc-stay-crosses-anniversary",
+      "title": "A stay crossing the anniversary blocks later stays that depend on it",
+      "covers": [
+        "anniversary_crossing"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2026-03-28",
+            "eligible": 300000,
+            "discharge": "2026-04-03"
+          },
+          {
+            "id": "s2",
+            "admission": "2026-06-01",
+            "eligible": 300000
+          },
+          {
+            "id": "s3",
+            "admission": "2027-05-01",
+            "eligible": 300000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "cannot_say",
+            "reason": "stay s1 is admitted in policy year 0 and discharged in policy year 1",
+            "policyYear": null,
+            "policyTerm": null,
+            "deductibleBefore": null,
+            "deductibleUsed": null,
+            "deductibleAfter": null,
+            "coverBefore": null,
+            "payout": null,
+            "coverAfter": null,
+            "notPaid": null
+          },
+          {
+            "stayId": "s2",
+            "status": "cannot_say",
+            "reason": "balances depend on stay s1, which crosses an anniversary",
+            "policyYear": 1,
+            "policyTerm": 1,
+            "deductibleBefore": null,
+            "deductibleUsed": null,
+            "deductibleAfter": null,
+            "coverBefore": null,
+            "payout": null,
+            "coverAfter": null,
+            "notPaid": null
+          },
+          {
+            "stayId": "s3",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 2,
+            "policyTerm": 2,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 800000,
+            "payout": 100000,
+            "coverAfter": 700000,
+            "notPaid": 200000
+          }
+        ],
+        "totalEligible": 900000,
+        "totalPayout": null
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "s1 admitted in year 0, discharged in year 1: cannot say",
+          "s2 is in year 1, whose balances depend on where s1 falls: cannot say",
+          "s3 is in year 2, both balances fresh: payout = 3,00,000 - 2,00,000 = 1,00,000; total payout unknown"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": null,
+            "s2": null,
+            "s3": 100000
+          },
+          "status": {
+            "s1": "cannot_say",
+            "s2": "cannot_say",
+            "s3": "paid"
+          }
+        }
+      }
+    },
+    {
+      "id": "hdfc-discharge-on-anniversary",
+      "title": "Discharge on the anniversary itself counts as crossing",
+      "covers": [
+        "anniversary_crossing",
+        "policy_year_boundary"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2026-03-31",
+            "eligible": 300000,
+            "discharge": "2026-04-01"
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "cannot_say",
+            "reason": "stay s1 is admitted in policy year 0 and discharged in policy year 1",
+            "policyYear": null,
+            "policyTerm": null,
+            "deductibleBefore": null,
+            "deductibleUsed": null,
+            "deductibleAfter": null,
+            "coverBefore": null,
+            "payout": null,
+            "coverAfter": null,
+            "notPaid": null
+          }
+        ],
+        "totalEligible": 300000,
+        "totalPayout": null
+      },
+      "caveats": {}
+    },
+    {
+      "id": "hdfc-discharge-day-before-anniversary",
+      "title": "Discharge on the last day of the year does not cross",
+      "covers": [
+        "policy_year_boundary"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2026-03-25",
+            "eligible": 300000,
+            "discharge": "2026-03-31"
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 800000,
+            "payout": 100000,
+            "coverAfter": 700000,
+            "notPaid": 200000
+          }
+        ],
+        "totalEligible": 300000,
+        "totalPayout": 100000
+      },
+      "caveats": {}
+    },
+    {
+      "id": "hdfc-no-stays",
+      "title": "No hospital stays",
+      "covers": [
+        "zero_stays"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": []
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [],
+        "totalEligible": 0,
+        "totalPayout": 0
+      },
+      "caveats": {}
+    },
+    {
+      "id": "hdfc-input-out-of-order",
+      "title": "Stays given out of admission order are processed by admission date",
+      "covers": [
+        "ordering"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "late",
+            "admission": "2025-09-01",
+            "eligible": 300000
+          },
+          {
+            "id": "early",
+            "admission": "2025-05-01",
+            "eligible": 150000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "early",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 150000,
+            "deductibleAfter": 50000,
+            "coverBefore": 800000,
+            "payout": 0,
+            "coverAfter": 800000,
+            "notPaid": 150000
+          },
+          {
+            "stayId": "late",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 50000,
+            "deductibleUsed": 50000,
+            "deductibleAfter": 0,
+            "coverBefore": 800000,
+            "payout": 250000,
+            "coverAfter": 550000,
+            "notPaid": 50000
+          }
+        ],
+        "totalEligible": 450000,
+        "totalPayout": 250000
+      },
+      "caveats": {}
+    },
+    {
+      "id": "hdfc-same-day-ties",
+      "title": "Two stays on the same day keep input order",
+      "covers": [
+        "ordering"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "b",
+            "admission": "2025-07-01",
+            "eligible": 300000
+          },
+          {
+            "id": "a",
+            "admission": "2025-07-01",
+            "eligible": 150000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "stays": [
+          {
+            "stayId": "b",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 800000,
+            "payout": 100000,
+            "coverAfter": 700000,
+            "notPaid": 200000
+          },
+          {
+            "stayId": "a",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 0,
+            "deductibleUsed": 0,
+            "deductibleAfter": 0,
+            "coverBefore": 700000,
+            "payout": 150000,
+            "coverAfter": 550000,
+            "notPaid": 0
+          }
+        ],
+        "totalEligible": 450000,
+        "totalPayout": 250000
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "b first: used 2,00,000, payout 1,00,000",
+          "a second: deductible left 0, payout 1,50,000",
+          "total 2,50,000, same as the reverse order"
+        ],
+        "checked": {
+          "payouts": {
+            "b": 100000,
+            "a": 150000
+          }
+        }
+      }
+    },
+    {
+      "id": "sbi-plus-leap-day-start",
+      "title": "29 February start: 28 February 2025 begins year 1 (Plus)",
+      "covers": [
+        "leap_day_start",
+        "policy_year_boundary"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-plus",
+        "start": "2024-02-29",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2025-02-27",
+            "eligible": 150000
+          },
+          {
+            "id": "s2",
+            "admission": "2025-02-28",
+            "eligible": 300000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "sbi-super-top-up-plus",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 150000,
+            "deductibleAfter": 50000,
+            "coverBefore": 500000,
+            "payout": 0,
+            "coverAfter": 500000,
+            "notPaid": 150000
+          },
+          {
+            "stayId": "s2",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 1,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 100000,
+            "coverAfter": 400000,
+            "notPaid": 200000
+          }
+        ],
+        "totalEligible": 450000,
+        "totalPayout": 100000
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "first anniversary of 2024-02-29 is 2025-02-28 (contract rule 1)",
+          "s1 year 0: used 1,50,000, payout 0",
+          "s2 year 1, Plus deductible back to 2,00,000: payout = 3,00,000 - 2,00,000 = 1,00,000"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": 0,
+            "s2": 100000
+          },
+          "deductibleAfter": {
+            "s2": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "sbi-pro-leap-day-start",
+      "title": "Same stays under Pro: deductible carries into year 1",
+      "covers": [
+        "leap_day_start",
+        "sbi_pro_years"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-pro",
+        "start": "2024-02-29",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2025-02-27",
+            "eligible": 150000
+          },
+          {
+            "id": "s2",
+            "admission": "2025-02-28",
+            "eligible": 300000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "sbi-super-top-up-pro",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 150000,
+            "deductibleAfter": 50000,
+            "coverBefore": 500000,
+            "payout": 0,
+            "coverAfter": 500000,
+            "notPaid": 150000
+          },
+          {
+            "stayId": "s2",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 1,
+            "policyTerm": 0,
+            "deductibleBefore": 50000,
+            "deductibleUsed": 50000,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 250000,
+            "coverAfter": 250000,
+            "notPaid": 50000
+          }
+        ],
+        "totalEligible": 450000,
+        "totalPayout": 250000
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "s1 year 0 term 0: used 1,50,000, left 50,000",
+          "s2 year 1 term 0: used 50,000, payout = 3,00,000 - 50,000 = 2,50,000"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": 0,
+            "s2": 250000
+          }
+        }
+      }
+    },
+    {
+      "id": "sbi-pro-leap-year-anniversary",
+      "title": "29 February start: 2028-02-29 is a real anniversary and starts term 1",
+      "covers": [
+        "leap_day_start",
+        "sbi_new_term"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-pro",
+        "start": "2024-02-29",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2028-02-28",
+            "eligible": 100000
+          },
+          {
+            "id": "s2",
+            "admission": "2028-02-29",
+            "eligible": 250000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "sbi-super-top-up-pro",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 3,
+            "policyTerm": 1,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 100000,
+            "deductibleAfter": 100000,
+            "coverBefore": 500000,
+            "payout": 0,
+            "coverAfter": 500000,
+            "notPaid": 100000
+          },
+          {
+            "stayId": "s2",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 4,
+            "policyTerm": 1,
+            "deductibleBefore": 100000,
+            "deductibleUsed": 100000,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 150000,
+            "coverAfter": 350000,
+            "notPaid": 100000
+          }
+        ],
+        "totalEligible": 350000,
+        "totalPayout": 150000
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "2028-02-28 is year 3 (term 1, since 3 // 3 = 1); 2028-02-29 is year 4 (term 1)",
+          "s1: used 1,00,000, left 1,00,000",
+          "s2: used 1,00,000, payout 1,50,000"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": 0,
+            "s2": 150000
+          }
+        }
+      }
+    },
+    {
+      "id": "sbi-pro-years-1-to-3-and-new-term",
+      "title": "Pro across years 0, 1, 2 and into a new policy period",
+      "covers": [
+        "sbi_pro_years",
+        "sbi_new_term"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-pro",
+        "start": "2025-01-01",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "y0",
+            "admission": "2025-03-01",
+            "eligible": 50000
+          },
+          {
+            "id": "y1",
+            "admission": "2026-02-01",
+            "eligible": 100000
+          },
+          {
+            "id": "y2",
+            "admission": "2027-06-01",
+            "eligible": 100000
+          },
+          {
+            "id": "y3a",
+            "admission": "2028-01-01",
+            "eligible": 100000
+          },
+          {
+            "id": "y3b",
+            "admission": "2028-03-01",
+            "eligible": 250000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "sbi-super-top-up-pro",
+        "stays": [
+          {
+            "stayId": "y0",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 50000,
+            "deductibleAfter": 150000,
+            "coverBefore": 500000,
+            "payout": 0,
+            "coverAfter": 500000,
+            "notPaid": 50000
+          },
+          {
+            "stayId": "y1",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 1,
+            "policyTerm": 0,
+            "deductibleBefore": 150000,
+            "deductibleUsed": 100000,
+            "deductibleAfter": 50000,
+            "coverBefore": 500000,
+            "payout": 0,
+            "coverAfter": 500000,
+            "notPaid": 100000
+          },
+          {
+            "stayId": "y2",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 2,
+            "policyTerm": 0,
+            "deductibleBefore": 50000,
+            "deductibleUsed": 50000,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 50000,
+            "coverAfter": 450000,
+            "notPaid": 50000
+          },
+          {
+            "stayId": "y3a",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 3,
+            "policyTerm": 1,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 100000,
+            "deductibleAfter": 100000,
+            "coverBefore": 500000,
+            "payout": 0,
+            "coverAfter": 500000,
+            "notPaid": 100000
+          },
+          {
+            "stayId": "y3b",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 3,
+            "policyTerm": 1,
+            "deductibleBefore": 100000,
+            "deductibleUsed": 100000,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 150000,
+            "coverAfter": 350000,
+            "notPaid": 100000
+          }
+        ],
+        "totalEligible": 600000,
+        "totalPayout": 200000
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "term 0 deductible 2,00,000: y0 uses 50,000 (left 1,50,000); y1 uses 1,00,000 (left 50,000)",
+          "y2 uses 50,000, payout 50,000, year 2 cover 4,50,000 left",
+          "2028-01-01 is year 3 = term 1: deductible back to 2,00,000; y3a uses 1,00,000, payout 0",
+          "y3b uses 1,00,000, payout 1,50,000"
+        ],
+        "checked": {
+          "payouts": {
+            "y0": 0,
+            "y1": 0,
+            "y2": 50000,
+            "y3a": 0,
+            "y3b": 150000
+          },
+          "deductibleAfter": {
+            "y1": 50000,
+            "y3a": 100000
+          }
+        }
+      }
+    },
+    {
+      "id": "sbi-plus-same-stays-as-pro-years",
+      "title": "The same five stays under Plus",
+      "covers": [
+        "sbi_pro_years",
+        "same_final_bill"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-plus",
+        "start": "2025-01-01",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "y0",
+            "admission": "2025-03-01",
+            "eligible": 50000
+          },
+          {
+            "id": "y1",
+            "admission": "2026-02-01",
+            "eligible": 100000
+          },
+          {
+            "id": "y2",
+            "admission": "2027-06-01",
+            "eligible": 100000
+          },
+          {
+            "id": "y3a",
+            "admission": "2028-01-01",
+            "eligible": 100000
+          },
+          {
+            "id": "y3b",
+            "admission": "2028-03-01",
+            "eligible": 250000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "sbi-super-top-up-plus",
+        "stays": [
+          {
+            "stayId": "y0",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 50000,
+            "deductibleAfter": 150000,
+            "coverBefore": 500000,
+            "payout": 0,
+            "coverAfter": 500000,
+            "notPaid": 50000
+          },
+          {
+            "stayId": "y1",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 1,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 100000,
+            "deductibleAfter": 100000,
+            "coverBefore": 500000,
+            "payout": 0,
+            "coverAfter": 500000,
+            "notPaid": 100000
+          },
+          {
+            "stayId": "y2",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 2,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 100000,
+            "deductibleAfter": 100000,
+            "coverBefore": 500000,
+            "payout": 0,
+            "coverAfter": 500000,
+            "notPaid": 100000
+          },
+          {
+            "stayId": "y3a",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 3,
+            "policyTerm": 1,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 100000,
+            "deductibleAfter": 100000,
+            "coverBefore": 500000,
+            "payout": 0,
+            "coverAfter": 500000,
+            "notPaid": 100000
+          },
+          {
+            "stayId": "y3b",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 3,
+            "policyTerm": 1,
+            "deductibleBefore": 100000,
+            "deductibleUsed": 100000,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 150000,
+            "coverAfter": 350000,
+            "notPaid": 100000
+          }
+        ],
+        "totalEligible": 600000,
+        "totalPayout": 150000
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "each year starts with 2,00,000 deductible; y0, y1, y2 and y3a are all below it, payout 0",
+          "y3b: deductible left 1,00,000, payout 2,50,000 - 1,00,000 = 1,50,000",
+          "Pro paid 50,000 more on the same history (y2)"
+        ],
+        "checked": {
+          "payouts": {
+            "y0": 0,
+            "y1": 0,
+            "y2": 0,
+            "y3a": 0,
+            "y3b": 150000
+          }
+        }
+      }
+    },
+    {
+      "id": "sbi-pro-cover-resets-deductible-does-not",
+      "title": "Pro: cover returns in year 1, deductible does not",
+      "covers": [
+        "cover_exhausted_exactly",
+        "cover_exhausted_partly",
+        "sbi_pro_years"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-pro",
+        "start": "2025-01-01",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2025-04-01",
+            "eligible": 700000
+          },
+          {
+            "id": "s2",
+            "admission": "2025-08-01",
+            "eligible": 100000
+          },
+          {
+            "id": "s3",
+            "admission": "2026-03-01",
+            "eligible": 600000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "sbi-super-top-up-pro",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 500000,
+            "coverAfter": 0,
+            "notPaid": 200000
+          },
+          {
+            "stayId": "s2",
+            "status": "cover_exhausted",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 0,
+            "deductibleUsed": 0,
+            "deductibleAfter": 0,
+            "coverBefore": 0,
+            "payout": 0,
+            "coverAfter": 0,
+            "notPaid": 100000
+          },
+          {
+            "stayId": "s3",
+            "status": "part_paid",
+            "reason": null,
+            "policyYear": 1,
+            "policyTerm": 0,
+            "deductibleBefore": 0,
+            "deductibleUsed": 0,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 500000,
+            "coverAfter": 0,
+            "notPaid": 100000
+          }
+        ],
+        "totalEligible": 1400000,
+        "totalPayout": 1000000
+      },
+      "caveats": {
+        "s2": [
+          "sbi_unlimited_restore_optional"
+        ]
+      },
+      "handCheck": {
+        "arithmetic": [
+          "s1: used 2,00,000, payout 5,00,000, year 0 cover 0",
+          "s2: cover 0, payout 0",
+          "s3 year 1: deductible still 0 in term 0, cover back to 5,00,000, payout = min(6,00,000, 5,00,000) = 5,00,000, not paid 1,00,000"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": 500000,
+            "s2": 0,
+            "s3": 500000
+          },
+          "status": {
+            "s1": "paid",
+            "s2": "cover_exhausted",
+            "s3": "part_paid"
+          }
+        }
+      }
+    },
+    {
+      "id": "sbi-pro-claim-free-year-0",
+      "title": "Pro: nothing in year 0, a large bill in year 1 (cumulative bonus would change it)",
+      "covers": [
+        "sbi_pro_years",
+        "cover_exhausted_partly"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-pro",
+        "start": "2025-01-01",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2026-07-01",
+            "eligible": 800000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "sbi-super-top-up-pro",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "part_paid",
+            "reason": null,
+            "policyYear": 1,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 500000,
+            "coverAfter": 0,
+            "notPaid": 300000
+          }
+        ],
+        "totalEligible": 800000,
+        "totalPayout": 500000
+      },
+      "caveats": {
+        "s1": [
+          "sbi_cumulative_bonus"
+        ]
+      },
+      "handCheck": {
+        "arithmetic": [
+          "used 2,00,000, excess 6,00,000, payout = min(6,00,000, 5,00,000) = 5,00,000",
+          "under 3.25 a claim-free year 0 would add 50,000 bonus; the real payout could be 5,50,000"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": 500000
+          }
+        }
+      }
+    },
+    {
+      "id": "sbi-pro-stay-crosses-term-boundary",
+      "title": "Pro: a stay crossing into a new policy period blocks the whole new period",
+      "covers": [
+        "anniversary_crossing",
+        "sbi_new_term"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-pro",
+        "start": "2025-01-01",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2027-12-28",
+            "eligible": 300000,
+            "discharge": "2028-01-04"
+          },
+          {
+            "id": "s2",
+            "admission": "2028-05-01",
+            "eligible": 100000
+          },
+          {
+            "id": "s3",
+            "admission": "2029-05-01",
+            "eligible": 300000
+          },
+          {
+            "id": "s4",
+            "admission": "2031-02-01",
+            "eligible": 300000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "sbi-super-top-up-pro",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "cannot_say",
+            "reason": "stay s1 is admitted in policy year 2 and discharged in policy year 3",
+            "policyYear": null,
+            "policyTerm": null,
+            "deductibleBefore": null,
+            "deductibleUsed": null,
+            "deductibleAfter": null,
+            "coverBefore": null,
+            "payout": null,
+            "coverAfter": null,
+            "notPaid": null
+          },
+          {
+            "stayId": "s2",
+            "status": "cannot_say",
+            "reason": "balances depend on stay s1, which crosses an anniversary",
+            "policyYear": 3,
+            "policyTerm": 1,
+            "deductibleBefore": null,
+            "deductibleUsed": null,
+            "deductibleAfter": null,
+            "coverBefore": null,
+            "payout": null,
+            "coverAfter": null,
+            "notPaid": null
+          },
+          {
+            "stayId": "s3",
+            "status": "cannot_say",
+            "reason": "balances depend on stay s1, which crosses an anniversary",
+            "policyYear": 4,
+            "policyTerm": 1,
+            "deductibleBefore": null,
+            "deductibleUsed": null,
+            "deductibleAfter": null,
+            "coverBefore": null,
+            "payout": null,
+            "coverAfter": null,
+            "notPaid": null
+          },
+          {
+            "stayId": "s4",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 6,
+            "policyTerm": 2,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 100000,
+            "coverAfter": 400000,
+            "notPaid": 200000
+          }
+        ],
+        "totalEligible": 1000000,
+        "totalPayout": null
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "s1: year 2 (term 0) to year 3 (term 1): cannot say",
+          "s2 (year 3) and s3 (year 4) share term 1's deductible, which s1 may have used: cannot say",
+          "s4: 2031-02-01 is year 6 = term 2, fresh deductible: payout = 3,00,000 - 2,00,000 = 1,00,000"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": null,
+            "s2": null,
+            "s3": null,
+            "s4": 100000
+          }
+        }
+      }
+    },
+    {
+      "id": "sbi-plus-stay-crosses-anniversary",
+      "title": "The same stays under Plus: only year 3 is blocked",
+      "covers": [
+        "anniversary_crossing"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-plus",
+        "start": "2025-01-01",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2027-12-28",
+            "eligible": 300000,
+            "discharge": "2028-01-04"
+          },
+          {
+            "id": "s2",
+            "admission": "2028-05-01",
+            "eligible": 100000
+          },
+          {
+            "id": "s3",
+            "admission": "2029-05-01",
+            "eligible": 300000
+          },
+          {
+            "id": "s4",
+            "admission": "2031-02-01",
+            "eligible": 300000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "sbi-super-top-up-plus",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "cannot_say",
+            "reason": "stay s1 is admitted in policy year 2 and discharged in policy year 3",
+            "policyYear": null,
+            "policyTerm": null,
+            "deductibleBefore": null,
+            "deductibleUsed": null,
+            "deductibleAfter": null,
+            "coverBefore": null,
+            "payout": null,
+            "coverAfter": null,
+            "notPaid": null
+          },
+          {
+            "stayId": "s2",
+            "status": "cannot_say",
+            "reason": "balances depend on stay s1, which crosses an anniversary",
+            "policyYear": 3,
+            "policyTerm": 1,
+            "deductibleBefore": null,
+            "deductibleUsed": null,
+            "deductibleAfter": null,
+            "coverBefore": null,
+            "payout": null,
+            "coverAfter": null,
+            "notPaid": null
+          },
+          {
+            "stayId": "s3",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 4,
+            "policyTerm": 1,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 100000,
+            "coverAfter": 400000,
+            "notPaid": 200000
+          },
+          {
+            "stayId": "s4",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 6,
+            "policyTerm": 2,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 100000,
+            "coverAfter": 400000,
+            "notPaid": 200000
+          }
+        ],
+        "totalEligible": 1000000,
+        "totalPayout": null
+      },
+      "caveats": {}
+    },
+    {
+      "id": "sbi-plus-printed-without-claim-1",
+      "title": "SBI illustration without its first claim (Plus)",
+      "covers": [
+        "same_final_bill"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-plus",
+        "start": "2021-01-01",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "claim-2",
+            "admission": "2021-11-30",
+            "eligible": 300000
+          },
+          {
+            "id": "claim-3",
+            "admission": "2022-04-15",
+            "eligible": 200000
+          },
+          {
+            "id": "claim-4",
+            "admission": "2022-06-27",
+            "eligible": 300000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "sbi-super-top-up-plus",
+        "stays": [
+          {
+            "stayId": "claim-2",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 100000,
+            "coverAfter": 400000,
+            "notPaid": 200000
+          },
+          {
+            "stayId": "claim-3",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 1,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 0,
+            "coverAfter": 500000,
+            "notPaid": 200000
+          },
+          {
+            "stayId": "claim-4",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 1,
+            "policyTerm": 0,
+            "deductibleBefore": 0,
+            "deductibleUsed": 0,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 300000,
+            "coverAfter": 200000,
+            "notPaid": 0
+          }
+        ],
+        "totalEligible": 800000,
+        "totalPayout": 400000
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "claim-2: used 2,00,000, payout 1,00,000 (2,00,000 with claim-1 present)",
+          "claim-3 year 1: used 2,00,000, payout 0",
+          "claim-4: payout 3,00,000; total 4,00,000"
+        ],
+        "checked": {
+          "payouts": {
+            "claim-2": 100000,
+            "claim-3": 0,
+            "claim-4": 300000
+          }
+        }
+      }
+    },
+    {
+      "id": "sbi-pro-printed-without-claim-1",
+      "title": "SBI illustration without its first claim (Pro)",
+      "covers": [
+        "same_final_bill",
+        "sbi_pro_years"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-pro",
+        "start": "2021-01-01",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "claim-2",
+            "admission": "2021-11-30",
+            "eligible": 300000
+          },
+          {
+            "id": "claim-3",
+            "admission": "2022-04-15",
+            "eligible": 200000
+          },
+          {
+            "id": "claim-4",
+            "admission": "2022-06-27",
+            "eligible": 300000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "sbi-super-top-up-pro",
+        "stays": [
+          {
+            "stayId": "claim-2",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 100000,
+            "coverAfter": 400000,
+            "notPaid": 200000
+          },
+          {
+            "stayId": "claim-3",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 1,
+            "policyTerm": 0,
+            "deductibleBefore": 0,
+            "deductibleUsed": 0,
+            "deductibleAfter": 0,
+            "coverBefore": 500000,
+            "payout": 200000,
+            "coverAfter": 300000,
+            "notPaid": 0
+          },
+          {
+            "stayId": "claim-4",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 1,
+            "policyTerm": 0,
+            "deductibleBefore": 0,
+            "deductibleUsed": 0,
+            "deductibleAfter": 0,
+            "coverBefore": 300000,
+            "payout": 300000,
+            "coverAfter": 0,
+            "notPaid": 0
+          }
+        ],
+        "totalEligible": 800000,
+        "totalPayout": 600000
+      },
+      "caveats": {}
+    },
+    {
+      "id": "sbi-pro-no-stays",
+      "title": "Pro with no stays",
+      "covers": [
+        "zero_stays"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-pro",
+        "start": "2025-01-01",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": []
+      },
+      "expected": {
+        "policyId": "sbi-super-top-up-pro",
+        "stays": [],
+        "totalEligible": 0,
+        "totalPayout": 0
+      },
+      "caveats": {}
+    },
+    {
+      "id": "care-same-final-bill-a",
+      "title": "Same 5,00,000 final bill, no earlier bill",
+      "covers": [
+        "same_final_bill"
+      ],
+      "scenario": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "start": "2025-04-01",
+        "sumInsured": 1000000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "final",
+            "admission": "2025-09-01",
+            "eligible": 500000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "stays": [
+          {
+            "stayId": "final",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 1000000,
+            "payout": 300000,
+            "coverAfter": 700000,
+            "notPaid": 200000
+          }
+        ],
+        "totalEligible": 500000,
+        "totalPayout": 300000
+      },
+      "caveats": {}
+    },
+    {
+      "id": "care-same-final-bill-b",
+      "title": "Same 5,00,000 final bill, earlier 1,50,000 bill in the same year",
+      "covers": [
+        "same_final_bill"
+      ],
+      "scenario": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "start": "2025-04-01",
+        "sumInsured": 1000000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "h1",
+            "admission": "2025-06-01",
+            "eligible": 150000
+          },
+          {
+            "id": "final",
+            "admission": "2025-09-01",
+            "eligible": 500000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "stays": [
+          {
+            "stayId": "h1",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 150000,
+            "deductibleAfter": 50000,
+            "coverBefore": 1000000,
+            "payout": 0,
+            "coverAfter": 1000000,
+            "notPaid": 150000
+          },
+          {
+            "stayId": "final",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 50000,
+            "deductibleUsed": 50000,
+            "deductibleAfter": 0,
+            "coverBefore": 1000000,
+            "payout": 450000,
+            "coverAfter": 550000,
+            "notPaid": 50000
+          }
+        ],
+        "totalEligible": 650000,
+        "totalPayout": 450000
+      },
+      "caveats": {},
+      "handCheck": {
+        "arithmetic": [
+          "h1: used 1,50,000, left 50,000",
+          "final: used 50,000, payout 4,50,000 (3,00,000 with no history)"
+        ],
+        "checked": {
+          "payouts": {
+            "h1": 0,
+            "final": 450000
+          }
+        }
+      }
+    },
+    {
+      "id": "care-same-final-bill-c",
+      "title": "Same 5,00,000 final bill, earlier 1,50,000 bill in the previous year",
+      "covers": [
+        "same_final_bill"
+      ],
+      "scenario": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "start": "2024-04-01",
+        "sumInsured": 1000000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "h1",
+            "admission": "2025-03-15",
+            "eligible": 150000
+          },
+          {
+            "id": "final",
+            "admission": "2025-09-01",
+            "eligible": 500000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "stays": [
+          {
+            "stayId": "h1",
+            "status": "below_deductible",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 150000,
+            "deductibleAfter": 50000,
+            "coverBefore": 1000000,
+            "payout": 0,
+            "coverAfter": 1000000,
+            "notPaid": 150000
+          },
+          {
+            "stayId": "final",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 1,
+            "policyTerm": 1,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 1000000,
+            "payout": 300000,
+            "coverAfter": 700000,
+            "notPaid": 200000
+          }
+        ],
+        "totalEligible": 650000,
+        "totalPayout": 300000
+      },
+      "caveats": {}
+    },
+    {
+      "id": "care-same-final-bill-d",
+      "title": "Same 5,00,000 final bill, earlier 11,00,000 bill in the same year",
+      "covers": [
+        "same_final_bill"
+      ],
+      "scenario": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "start": "2025-04-01",
+        "sumInsured": 1000000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "h1",
+            "admission": "2025-06-01",
+            "eligible": 1100000
+          },
+          {
+            "id": "final",
+            "admission": "2025-09-01",
+            "eligible": 500000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "stays": [
+          {
+            "stayId": "h1",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 200000,
+            "deductibleUsed": 200000,
+            "deductibleAfter": 0,
+            "coverBefore": 1000000,
+            "payout": 900000,
+            "coverAfter": 100000,
+            "notPaid": 200000
+          },
+          {
+            "stayId": "final",
+            "status": "part_paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 0,
+            "deductibleUsed": 0,
+            "deductibleAfter": 0,
+            "coverBefore": 100000,
+            "payout": 100000,
+            "coverAfter": 0,
+            "notPaid": 400000
+          }
+        ],
+        "totalEligible": 1600000,
+        "totalPayout": 1000000
+      },
+      "caveats": {
+        "final": [
+          "care_unlimited_automatic_recharge"
+        ]
+      },
+      "handCheck": {
+        "arithmetic": [
+          "h1: used 2,00,000, payout 9,00,000, cover left 1,00,000",
+          "final: payout = min(5,00,000, 1,00,000) = 1,00,000, part paid"
+        ],
+        "checked": {
+          "payouts": {
+            "h1": 900000,
+            "final": 100000
+          },
+          "status": {
+            "final": "part_paid"
+          }
+        }
+      }
+    },
+    {
+      "id": "care-exhausted-then-another-bill",
+      "title": "Cover exhausted; next bill gets nothing in the model (recharge would change it)",
+      "covers": [
+        "cover_exhausted_exactly"
+      ],
+      "scenario": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "start": "2025-04-01",
+        "sumInsured": 2500000,
+        "deductible": 1000000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2025-06-01",
+            "eligible": 3500000
+          },
+          {
+            "id": "s2",
+            "admission": "2025-07-01",
+            "eligible": 200000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 1000000,
+            "deductibleUsed": 1000000,
+            "deductibleAfter": 0,
+            "coverBefore": 2500000,
+            "payout": 2500000,
+            "coverAfter": 0,
+            "notPaid": 1000000
+          },
+          {
+            "stayId": "s2",
+            "status": "cover_exhausted",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 0,
+            "deductibleUsed": 0,
+            "deductibleAfter": 0,
+            "coverBefore": 0,
+            "payout": 0,
+            "coverAfter": 0,
+            "notPaid": 200000
+          }
+        ],
+        "totalEligible": 3700000,
+        "totalPayout": 2500000
+      },
+      "caveats": {
+        "s2": [
+          "care_unlimited_automatic_recharge"
+        ]
+      },
+      "handCheck": {
+        "arithmetic": [
+          "s1: used 10,00,000, payout 25,00,000, cover 0",
+          "s2: cover 0, payout 0 in the model; 3.1.4 recharge could pay 2,00,000"
+        ],
+        "checked": {
+          "payouts": {
+            "s1": 2500000,
+            "s2": 0
+          },
+          "status": {
+            "s2": "cover_exhausted"
+          }
+        }
+      }
+    },
+    {
+      "id": "care-new-year-after-exhaustion",
+      "title": "Year 1 bill after year 0 exhaustion (bonus would change it)",
+      "covers": [
+        "cover_exhausted_partly",
+        "policy_year_boundary"
+      ],
+      "scenario": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "start": "2025-04-01",
+        "sumInsured": 2500000,
+        "deductible": 1000000,
+        "stays": [
+          {
+            "id": "s1",
+            "admission": "2025-06-01",
+            "eligible": 3500000
+          },
+          {
+            "id": "s2",
+            "admission": "2026-04-01",
+            "eligible": 4000000
+          }
+        ]
+      },
+      "expected": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "stays": [
+          {
+            "stayId": "s1",
+            "status": "paid",
+            "reason": null,
+            "policyYear": 0,
+            "policyTerm": 0,
+            "deductibleBefore": 1000000,
+            "deductibleUsed": 1000000,
+            "deductibleAfter": 0,
+            "coverBefore": 2500000,
+            "payout": 2500000,
+            "coverAfter": 0,
+            "notPaid": 1000000
+          },
+          {
+            "stayId": "s2",
+            "status": "part_paid",
+            "reason": null,
+            "policyYear": 1,
+            "policyTerm": 1,
+            "deductibleBefore": 1000000,
+            "deductibleUsed": 1000000,
+            "deductibleAfter": 0,
+            "coverBefore": 2500000,
+            "payout": 2500000,
+            "coverAfter": 0,
+            "notPaid": 1500000
+          }
+        ],
+        "totalEligible": 7500000,
+        "totalPayout": 5000000
+      },
+      "caveats": {
+        "s2": [
+          "care_cumulative_bonus",
+          "care_unlimited_automatic_recharge"
+        ]
+      }
+    }
+  ]
+}

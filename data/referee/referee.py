@@ -77,7 +77,7 @@ def validate(policy, scenario):
     return errs
 
 
-def sensitivity(policy_id, res, year_has_stays):
+def sensitivity(policy_id, res, paid_years):
     """Features of the real policy that could change this stay's numbers."""
     out = []
     if res["status"] == "cannot_say":
@@ -86,17 +86,17 @@ def sensitivity(policy_id, res, year_has_stays):
     binds = res["payout"] < excess  # cover limited this stay
     n = res["policyYear"]
     if policy_id.startswith("sbi-"):
-        if binds and n >= 1:
-            out.append("sbi_cumulative_bonus")      # +10% per claim-free year, base cover
+        if binds and any(y not in paid_years for y in range(n)):
+            out.append("sbi_cumulative_bonus")      # +10% after a claim-free year, base cover
         if res["_after_settlement"] and binds:
             out.append("sbi_unlimited_restore_optional")
     if policy_id.startswith("care-"):
         if binds and n >= 1:
             out.append("care_cumulative_bonus")     # +10% per completed year, base cover
-        if res["coverBefore"] == 0 and excess > 0:
+        if binds:
             out.append("care_unlimited_automatic_recharge")
-    if policy_id.startswith("hdfc-") and res["payout"] > 0:
-        out.append("hdfc_copay_age_over_80")
+    # Policy-wide features (HDFC co-payment above age 80, waiting periods,
+    # floater sharing) are listed in data/CHALLENGES.md, not per stay.
     return out
 
 
@@ -116,7 +116,6 @@ def simulate(policy, scenario):
     cover, dleft, settled = {}, {}, {}
     unknown_years, unknown_dp = {}, {}
     out = []
-    year_has_stays = set()
     for i in order:
         s = stays[i]
         n = policy_year(start, d(s["admission"]))
@@ -161,8 +160,9 @@ def simulate(policy, scenario):
         cover[n] = cb - pay
         dleft[dp] = db - used
         out.append(r)
+    paid_years = {r["policyYear"] for r in out if r["status"] != "cannot_say" and r["payout"] > 0}
     for r in out:
-        r["sensitiveTo"] = sensitivity(policy["id"], r, year_has_stays)
+        r["sensitiveTo"] = sensitivity(policy["id"], r, paid_years)
         r.pop("_excess", None); r.pop("_after_settlement", None)
     total_e = sum(s["eligible"] for s in stays)
     total_p = None if any(r["status"] == "cannot_say" for r in out) else sum(r["payout"] for r in out)

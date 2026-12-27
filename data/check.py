@@ -237,10 +237,12 @@ def check_cases(policies, referee):
             check(ok, "%s/%s: expected stay is internally consistent" % (w, r["stayId"]))
         if referee:
             got = referee.simulate(pol, sc)
-            strip = lambda res: [{k: v for k, v in r.items() if k not in ("reason",)} for r in res["stays"]]
+            strip = lambda res: [{k: v for k, v in r.items() if k not in ("reason", "sensitiveTo")} for r in res["stays"]]
             check(strip(got) == strip(exp) and got["totalPayout"] == exp["totalPayout"]
                   and got["totalEligible"] == exp["totalEligible"],
                   "%s: stored expected results equal the referee model" % w)
+            cav = {r["stayId"]: r["sensitiveTo"] for r in got["stays"] if r.get("sensitiveTo")}
+            check(cav == c.get("caveats", {}), "%s: stored caveats equal the referee model" % w)
 
 
 def main():
