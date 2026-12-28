@@ -1,0 +1,301 @@
+{
+  "about": "One clean session per entry. Give the session its brief and the files under needs, nothing else. Save the answer word for word under saveAs.",
+  "sessions": [
+    {
+      "id": "reader-hdfc-medisure-super-top-up",
+      "role": "reader",
+      "policyId": "hdfc-medisure-super-top-up",
+      "brief": "eval/sessions/reader-hdfc-medisure-super-top-up/brief.md",
+      "needs": [
+        {
+          "name": "hdfc-medisure-super-top-up.txt",
+          "from": "~/irys/eval-inputs/hdfc-medisure-super-top-up.txt",
+          "sha256": "f7854a48721ec62c78982b08c5e9da629c1672944b18710147524f27ddaab7eb"
+        }
+      ],
+      "saveAs": "eval/runs/readers/reader-hdfc-medisure-super-top-up/first.txt"
+    },
+    {
+      "id": "challenger-hdfc-medisure-super-top-up",
+      "role": "challenger",
+      "policyId": "hdfc-medisure-super-top-up",
+      "brief": "eval/sessions/challenger-hdfc-medisure-super-top-up/brief.md",
+      "needs": [
+        {
+          "name": "hdfc-medisure-super-top-up.txt",
+          "from": "~/irys/eval-inputs/hdfc-medisure-super-top-up.txt",
+          "sha256": "f7854a48721ec62c78982b08c5e9da629c1672944b18710147524f27ddaab7eb"
+        },
+        {
+          "name": "reading.json",
+          "from": "the JSON in eval/runs/readers/reader-hdfc-medisure-super-top-up/first.txt, unchanged"
+        }
+      ],
+      "saveAs": "eval/runs/readers/challenger-hdfc-medisure-super-top-up/first.txt"
+    },
+    {
+      "id": "reader-care-supreme-enhance-plan-a",
+      "role": "reader",
+      "policyId": "care-supreme-enhance-plan-a",
+      "brief": "eval/sessions/reader-care-supreme-enhance-plan-a/brief.md",
+      "needs": [
+        {
+          "name": "care-supreme-enhance-plan-a.txt",
+          "from": "~/irys/eval-inputs/care-supreme-enhance-plan-a.txt",
+          "sha256": "62ae5757e0376a49130ac3f42817b0a0d512aa3c6d73fec283c65d01fccc0d01"
+        }
+      ],
+      "saveAs": "eval/runs/readers/reader-care-supreme-enhance-plan-a/first.txt"
+    },
+    {
+      "id": "challenger-care-supreme-enhance-plan-a",
+      "role": "challenger",
+      "policyId": "care-supreme-enhance-plan-a",
+      "brief": "eval/sessions/challenger-care-supreme-enhance-plan-a/brief.md",
+      "needs": [
+        {
+          "name": "care-supreme-enhance-plan-a.txt",
+          "from": "~/irys/eval-inputs/care-supreme-enhance-plan-a.txt",
+          "sha256": "62ae5757e0376a49130ac3f42817b0a0d512aa3c6d73fec283c65d01fccc0d01"
+        },
+        {
+          "name": "reading.json",
+          "from": "the JSON in eval/runs/readers/reader-care-supreme-enhance-plan-a/first.txt, unchanged"
+        }
+      ],
+      "saveAs": "eval/runs/readers/challenger-care-supreme-enhance-plan-a/first.txt"
+    },
+    {
+      "id": "reader-sbi-super-top-up-plus",
+      "role": "reader",
+      "policyId": "sbi-super-top-up-plus",
+      "brief": "eval/sessions/reader-sbi-super-top-up-plus/brief.md",
+      "needs": [
+        {
+          "name": "sbi-super-top-up.txt",
+          "from": "~/irys/eval-inputs/sbi-super-top-up.txt",
+          "sha256": "dc2aef3ae94724355b13f8dca19da6618244fd9ad1156c6246c2caab645d295b"
+        }
+      ],
+      "saveAs": "eval/runs/readers/reader-sbi-super-top-up-plus/first.txt"
+    },
+    {
+      "id": "challenger-sbi-super-top-up-plus",
+      "role": "challenger",
+      "policyId": "sbi-super-top-up-plus",
+      "brief": "eval/sessions/challenger-sbi-super-top-up-plus/brief.md",
+      "needs": [
+        {
+          "name": "sbi-super-top-up.txt",
+          "from": "~/irys/eval-inputs/sbi-super-top-up.txt",
+          "sha256": "dc2aef3ae94724355b13f8dca19da6618244fd9ad1156c6246c2caab645d295b"
+        },
+        {
+          "name": "reading.json",
+          "from": "the JSON in eval/runs/readers/reader-sbi-super-top-up-plus/first.txt, unchanged"
+        }
+      ],
+      "saveAs": "eval/runs/readers/challenger-sbi-super-top-up-plus/first.txt"
+    },
+    {
+      "id": "reader-sbi-super-top-up-pro",
+      "role": "reader",
+      "policyId": "sbi-super-top-up-pro",
+      "brief": "eval/sessions/reader-sbi-super-top-up-pro/brief.md",
+      "needs": [
+        {
+          "name": "sbi-super-top-up.txt",
+          "from": "~/irys/eval-inputs/sbi-super-top-up.txt",
+          "sha256": "dc2aef3ae94724355b13f8dca19da6618244fd9ad1156c6246c2caab645d295b"
+        }
+      ],
+      "saveAs": "eval/runs/readers/reader-sbi-super-top-up-pro/first.txt"
+    },
+    {
+      "id": "challenger-sbi-super-top-up-pro",
+      "role": "challenger",
+      "policyId": "sbi-super-top-up-pro",
+      "brief": "eval/sessions/challenger-sbi-super-top-up-pro/brief.md",
+      "needs": [
+        {
+          "name": "sbi-super-top-up.txt",
+          "from": "~/irys/eval-inputs/sbi-super-top-up.txt",
+          "sha256": "dc2aef3ae94724355b13f8dca19da6618244fd9ad1156c6246c2caab645d295b"
+        },
+        {
+          "name": "reading.json",
+          "from": "the JSON in eval/runs/readers/reader-sbi-super-top-up-pro/first.txt, unchanged"
+        }
+      ],
+      "saveAs": "eval/runs/readers/challenger-sbi-super-top-up-pro/first.txt"
+    },
+    {
+      "id": "question-t01",
+      "role": "question",
+      "policyId": "hdfc-medisure-super-top-up",
+      "brief": "eval/sessions/question-t01/brief.md",
+      "needs": [
+        {
+          "name": "hdfc-medisure-super-top-up.txt",
+          "from": "~/irys/eval-inputs/hdfc-medisure-super-top-up.txt",
+          "sha256": "f7854a48721ec62c78982b08c5e9da629c1672944b18710147524f27ddaab7eb"
+        }
+      ],
+      "saveAs": "eval/runs/questions/<tool>/t01/first.txt"
+    },
+    {
+      "id": "question-t02",
+      "role": "question",
+      "policyId": "hdfc-medisure-super-top-up",
+      "brief": "eval/sessions/question-t02/brief.md",
+      "needs": [
+        {
+          "name": "hdfc-medisure-super-top-up.txt",
+          "from": "~/irys/eval-inputs/hdfc-medisure-super-top-up.txt",
+          "sha256": "f7854a48721ec62c78982b08c5e9da629c1672944b18710147524f27ddaab7eb"
+        }
+      ],
+      "saveAs": "eval/runs/questions/<tool>/t02/first.txt"
+    },
+    {
+      "id": "question-t03",
+      "role": "question",
+      "policyId": "hdfc-medisure-super-top-up",
+      "brief": "eval/sessions/question-t03/brief.md",
+      "needs": [
+        {
+          "name": "hdfc-medisure-super-top-up.txt",
+          "from": "~/irys/eval-inputs/hdfc-medisure-super-top-up.txt",
+          "sha256": "f7854a48721ec62c78982b08c5e9da629c1672944b18710147524f27ddaab7eb"
+        }
+      ],
+      "saveAs": "eval/runs/questions/<tool>/t03/first.txt"
+    },
+    {
+      "id": "question-t04",
+      "role": "question",
+      "policyId": "hdfc-medisure-super-top-up",
+      "brief": "eval/sessions/question-t04/brief.md",
+      "needs": [
+        {
+          "name": "hdfc-medisure-super-top-up.txt",
+          "from": "~/irys/eval-inputs/hdfc-medisure-super-top-up.txt",
+          "sha256": "f7854a48721ec62c78982b08c5e9da629c1672944b18710147524f27ddaab7eb"
+        }
+      ],
+      "saveAs": "eval/runs/questions/<tool>/t04/first.txt"
+    },
+    {
+      "id": "question-t05",
+      "role": "question",
+      "policyId": "care-supreme-enhance-plan-a",
+      "brief": "eval/sessions/question-t05/brief.md",
+      "needs": [
+        {
+          "name": "care-supreme-enhance-plan-a.txt",
+          "from": "~/irys/eval-inputs/care-supreme-enhance-plan-a.txt",
+          "sha256": "62ae5757e0376a49130ac3f42817b0a0d512aa3c6d73fec283c65d01fccc0d01"
+        }
+      ],
+      "saveAs": "eval/runs/questions/<tool>/t05/first.txt"
+    },
+    {
+      "id": "question-t06",
+      "role": "question",
+      "policyId": "care-supreme-enhance-plan-a",
+      "brief": "eval/sessions/question-t06/brief.md",
+      "needs": [
+        {
+          "name": "care-supreme-enhance-plan-a.txt",
+          "from": "~/irys/eval-inputs/care-supreme-enhance-plan-a.txt",
+          "sha256": "62ae5757e0376a49130ac3f42817b0a0d512aa3c6d73fec283c65d01fccc0d01"
+        }
+      ],
+      "saveAs": "eval/runs/questions/<tool>/t06/first.txt"
+    },
+    {
+      "id": "question-t07",
+      "role": "question",
+      "policyId": "care-supreme-enhance-plan-a",
+      "brief": "eval/sessions/question-t07/brief.md",
+      "needs": [
+        {
+          "name": "care-supreme-enhance-plan-a.txt",
+          "from": "~/irys/eval-inputs/care-supreme-enhance-plan-a.txt",
+          "sha256": "62ae5757e0376a49130ac3f42817b0a0d512aa3c6d73fec283c65d01fccc0d01"
+        }
+      ],
+      "saveAs": "eval/runs/questions/<tool>/t07/first.txt"
+    },
+    {
+      "id": "question-t08",
+      "role": "question",
+      "policyId": "sbi-super-top-up-plus",
+      "brief": "eval/sessions/question-t08/brief.md",
+      "needs": [
+        {
+          "name": "sbi-super-top-up.txt",
+          "from": "~/irys/eval-inputs/sbi-super-top-up.txt",
+          "sha256": "dc2aef3ae94724355b13f8dca19da6618244fd9ad1156c6246c2caab645d295b"
+        }
+      ],
+      "saveAs": "eval/runs/questions/<tool>/t08/first.txt"
+    },
+    {
+      "id": "question-t09",
+      "role": "question",
+      "policyId": "sbi-super-top-up-plus",
+      "brief": "eval/sessions/question-t09/brief.md",
+      "needs": [
+        {
+          "name": "sbi-super-top-up.txt",
+          "from": "~/irys/eval-inputs/sbi-super-top-up.txt",
+          "sha256": "dc2aef3ae94724355b13f8dca19da6618244fd9ad1156c6246c2caab645d295b"
+        }
+      ],
+      "saveAs": "eval/runs/questions/<tool>/t09/first.txt"
+    },
+    {
+      "id": "question-t10",
+      "role": "question",
+      "policyId": "sbi-super-top-up-pro",
+      "brief": "eval/sessions/question-t10/brief.md",
+      "needs": [
+        {
+          "name": "sbi-super-top-up.txt",
+          "from": "~/irys/eval-inputs/sbi-super-top-up.txt",
+          "sha256": "dc2aef3ae94724355b13f8dca19da6618244fd9ad1156c6246c2caab645d295b"
+        }
+      ],
+      "saveAs": "eval/runs/questions/<tool>/t10/first.txt"
+    },
+    {
+      "id": "question-t11",
+      "role": "question",
+      "policyId": "sbi-super-top-up-pro",
+      "brief": "eval/sessions/question-t11/brief.md",
+      "needs": [
+        {
+          "name": "sbi-super-top-up.txt",
+          "from": "~/irys/eval-inputs/sbi-super-top-up.txt",
+          "sha256": "dc2aef3ae94724355b13f8dca19da6618244fd9ad1156c6246c2caab645d295b"
+        }
+      ],
+      "saveAs": "eval/runs/questions/<tool>/t11/first.txt"
+    },
+    {
+      "id": "question-t12",
+      "role": "question",
+      "policyId": "sbi-super-top-up-pro",
+      "brief": "eval/sessions/question-t12/brief.md",
+      "needs": [
+        {
+          "name": "sbi-super-top-up.txt",
+          "from": "~/irys/eval-inputs/sbi-super-top-up.txt",
+          "sha256": "dc2aef3ae94724355b13f8dca19da6618244fd9ad1156c6246c2caab645d295b"
+        }
+      ],
+      "saveAs": "eval/runs/questions/<tool>/t12/first.txt"
+    }
+  ]
+}

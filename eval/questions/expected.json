@@ -1,0 +1,287 @@
+{
+  "about": "Expected payouts from data/referee/referee.py (our own reference model). Written by eval/questions/referee_run.py.",
+  "answers": [
+    {
+      "id": "t01",
+      "policyId": "hdfc-medisure-super-top-up",
+      "stays": [
+        {
+          "id": "stay-1",
+          "status": "below_deductible",
+          "payout": 0,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-2",
+          "status": "paid",
+          "payout": 140000,
+          "sensitiveTo": []
+        }
+      ],
+      "total": 140000
+    },
+    {
+      "id": "t02",
+      "policyId": "hdfc-medisure-super-top-up",
+      "stays": [
+        {
+          "id": "stay-1",
+          "status": "below_deductible",
+          "payout": 0,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-2",
+          "status": "paid",
+          "payout": 450000,
+          "sensitiveTo": []
+        }
+      ],
+      "total": 450000
+    },
+    {
+      "id": "t03",
+      "policyId": "hdfc-medisure-super-top-up",
+      "stays": [
+        {
+          "id": "stay-1",
+          "status": "below_deductible",
+          "payout": 0,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-2",
+          "status": "paid",
+          "payout": 35000,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-3",
+          "status": "paid",
+          "payout": 120000,
+          "sensitiveTo": []
+        }
+      ],
+      "total": 155000
+    },
+    {
+      "id": "t04",
+      "policyId": "hdfc-medisure-super-top-up",
+      "stays": [
+        {
+          "id": "stay-1",
+          "status": "paid",
+          "payout": 530000,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-2",
+          "status": "part_paid",
+          "payout": 70000,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-3",
+          "status": "cover_exhausted",
+          "payout": 0,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-4",
+          "status": "paid",
+          "payout": 160000,
+          "sensitiveTo": []
+        }
+      ],
+      "total": 760000
+    },
+    {
+      "id": "t05",
+      "policyId": "care-supreme-enhance-plan-a",
+      "stays": [
+        {
+          "id": "stay-1",
+          "status": "below_deductible",
+          "payout": 0,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-2",
+          "status": "paid",
+          "payout": 260000,
+          "sensitiveTo": []
+        }
+      ],
+      "total": 260000
+    },
+    {
+      "id": "t06",
+      "policyId": "care-supreme-enhance-plan-a",
+      "stays": [
+        {
+          "id": "stay-1",
+          "status": "below_deductible",
+          "payout": 0,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-2",
+          "status": "paid",
+          "payout": 510000,
+          "sensitiveTo": []
+        }
+      ],
+      "total": 510000
+    },
+    {
+      "id": "t07",
+      "policyId": "care-supreme-enhance-plan-a",
+      "stays": [
+        {
+          "id": "stay-1",
+          "status": "below_deductible",
+          "payout": 0,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-2",
+          "status": "paid",
+          "payout": 110000,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-3",
+          "status": "paid",
+          "payout": 60000,
+          "sensitiveTo": []
+        }
+      ],
+      "total": 170000
+    },
+    {
+      "id": "t08",
+      "policyId": "sbi-super-top-up-plus",
+      "stays": [
+        {
+          "id": "stay-1",
+          "status": "below_deductible",
+          "payout": 0,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-2",
+          "status": "paid",
+          "payout": 90000,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-3",
+          "status": "paid",
+          "payout": 150000,
+          "sensitiveTo": []
+        }
+      ],
+      "total": 240000
+    },
+    {
+      "id": "t09",
+      "policyId": "sbi-super-top-up-plus",
+      "stays": [
+        {
+          "id": "stay-1",
+          "status": "below_deductible",
+          "payout": 0,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-2",
+          "status": "paid",
+          "payout": 120000,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-3",
+          "status": "paid",
+          "payout": 45000,
+          "sensitiveTo": []
+        }
+      ],
+      "total": 165000
+    },
+    {
+      "id": "t10",
+      "policyId": "sbi-super-top-up-pro",
+      "stays": [
+        {
+          "id": "stay-1",
+          "status": "below_deductible",
+          "payout": 0,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-2",
+          "status": "paid",
+          "payout": 305000,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-3",
+          "status": "paid",
+          "payout": 150000,
+          "sensitiveTo": []
+        }
+      ],
+      "total": 455000
+    },
+    {
+      "id": "t11",
+      "policyId": "sbi-super-top-up-pro",
+      "stays": [
+        {
+          "id": "stay-1",
+          "status": "below_deductible",
+          "payout": 0,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-2",
+          "status": "paid",
+          "payout": 95000,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-3",
+          "status": "below_deductible",
+          "payout": 0,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-4",
+          "status": "paid",
+          "payout": 80000,
+          "sensitiveTo": []
+        }
+      ],
+      "total": 175000
+    },
+    {
+      "id": "t12",
+      "policyId": "sbi-super-top-up-pro",
+      "stays": [
+        {
+          "id": "stay-1",
+          "status": "part_paid",
+          "payout": 750000,
+          "sensitiveTo": []
+        },
+        {
+          "id": "stay-2",
+          "status": "paid",
+          "payout": 215000,
+          "sensitiveTo": []
+        }
+      ],
+      "total": 965000
+    }
+  ]
+}

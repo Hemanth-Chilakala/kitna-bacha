@@ -1,0 +1,391 @@
+{
+  "about": "Whole histories for the evaluation. Amounts and dates are ours, not printed in any insurer document. Every stay ends in the policy year it starts in. The titles and tests fields are for us; they are not shown to the tools.",
+  "questions": [
+    {
+      "id": "t01",
+      "title": "HDFC: small earlier bill, then a large one",
+      "tests": [
+        "same final bill as t02, different earlier bill"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-07-01",
+        "sumInsured": 600000,
+        "deductible": 400000,
+        "stays": [
+          {
+            "id": "stay-1",
+            "admission": "2025-09-10",
+            "discharge": "2025-09-13",
+            "eligible": 60000
+          },
+          {
+            "id": "stay-2",
+            "admission": "2026-02-14",
+            "discharge": "2026-02-20",
+            "eligible": 480000
+          }
+        ]
+      }
+    },
+    {
+      "id": "t02",
+      "title": "HDFC: large earlier bill, then the same large one",
+      "tests": [
+        "same final bill as t01, different earlier bill",
+        "earlier bill entirely below the deductible"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-07-01",
+        "sumInsured": 600000,
+        "deductible": 400000,
+        "stays": [
+          {
+            "id": "stay-1",
+            "admission": "2025-09-10",
+            "discharge": "2025-09-13",
+            "eligible": 370000
+          },
+          {
+            "id": "stay-2",
+            "admission": "2026-02-14",
+            "discharge": "2026-02-20",
+            "eligible": 480000
+          }
+        ]
+      }
+    },
+    {
+      "id": "t03",
+      "title": "HDFC: bill below the deductible, then bills after the anniversary",
+      "tests": [
+        "bill entirely below the deductible",
+        "anniversary crossed, yearly reset"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-07-01",
+        "sumInsured": 1100000,
+        "deductible": 400000,
+        "stays": [
+          {
+            "id": "stay-1",
+            "admission": "2025-08-20",
+            "discharge": "2025-08-24",
+            "eligible": 345000
+          },
+          {
+            "id": "stay-2",
+            "admission": "2026-07-05",
+            "discharge": "2026-07-09",
+            "eligible": 435000
+          },
+          {
+            "id": "stay-3",
+            "admission": "2026-11-11",
+            "discharge": "2026-11-14",
+            "eligible": 120000
+          }
+        ]
+      }
+    },
+    {
+      "id": "t04",
+      "title": "HDFC: cover runs out, then comes back the next year",
+      "tests": [
+        "cover running out",
+        "anniversary crossed, yearly reset"
+      ],
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-07-01",
+        "sumInsured": 600000,
+        "deductible": 400000,
+        "stays": [
+          {
+            "id": "stay-1",
+            "admission": "2025-08-01",
+            "discharge": "2025-08-09",
+            "eligible": 930000
+          },
+          {
+            "id": "stay-2",
+            "admission": "2025-12-12",
+            "discharge": "2025-12-16",
+            "eligible": 185000
+          },
+          {
+            "id": "stay-3",
+            "admission": "2026-03-03",
+            "discharge": "2026-03-05",
+            "eligible": 45000
+          },
+          {
+            "id": "stay-4",
+            "admission": "2026-08-08",
+            "discharge": "2026-08-15",
+            "eligible": 560000
+          }
+        ]
+      }
+    },
+    {
+      "id": "t05",
+      "title": "Care: small earlier bill, then a large one",
+      "tests": [
+        "same final bill as t06, different earlier bill"
+      ],
+      "scenario": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "start": "2025-04-15",
+        "sumInsured": 1800000,
+        "deductible": 300000,
+        "stays": [
+          {
+            "id": "stay-1",
+            "admission": "2025-06-01",
+            "discharge": "2025-06-04",
+            "eligible": 40000
+          },
+          {
+            "id": "stay-2",
+            "admission": "2025-10-20",
+            "discharge": "2025-10-27",
+            "eligible": 520000
+          }
+        ]
+      }
+    },
+    {
+      "id": "t06",
+      "title": "Care: large earlier bill, then the same large one",
+      "tests": [
+        "same final bill as t05, different earlier bill"
+      ],
+      "scenario": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "start": "2025-04-15",
+        "sumInsured": 1800000,
+        "deductible": 300000,
+        "stays": [
+          {
+            "id": "stay-1",
+            "admission": "2025-06-01",
+            "discharge": "2025-06-04",
+            "eligible": 290000
+          },
+          {
+            "id": "stay-2",
+            "admission": "2025-10-20",
+            "discharge": "2025-10-27",
+            "eligible": 520000
+          }
+        ]
+      }
+    },
+    {
+      "id": "t07",
+      "title": "Care: bill below the deductible, then bills after the anniversary",
+      "tests": [
+        "bill entirely below the deductible",
+        "anniversary crossed, yearly reset"
+      ],
+      "scenario": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "start": "2025-04-15",
+        "sumInsured": 1800000,
+        "deductible": 300000,
+        "stays": [
+          {
+            "id": "stay-1",
+            "admission": "2025-12-05",
+            "discharge": "2025-12-08",
+            "eligible": 180000
+          },
+          {
+            "id": "stay-2",
+            "admission": "2026-05-02",
+            "discharge": "2026-05-06",
+            "eligible": 410000
+          },
+          {
+            "id": "stay-3",
+            "admission": "2026-09-09",
+            "discharge": "2026-09-11",
+            "eligible": 60000
+          }
+        ]
+      }
+    },
+    {
+      "id": "t08",
+      "title": "SBI Plus: bill below the deductible, then bills in the next policy year",
+      "tests": [
+        "anniversary crossed, yearly reset",
+        "same history as t10 on Pro"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-plus",
+        "start": "2025-03-01",
+        "sumInsured": 750000,
+        "deductible": 250000,
+        "stays": [
+          {
+            "id": "stay-1",
+            "admission": "2025-05-10",
+            "discharge": "2025-05-14",
+            "eligible": 215000
+          },
+          {
+            "id": "stay-2",
+            "admission": "2026-04-12",
+            "discharge": "2026-04-18",
+            "eligible": 340000
+          },
+          {
+            "id": "stay-3",
+            "admission": "2026-11-30",
+            "discharge": "2026-12-03",
+            "eligible": 150000
+          }
+        ]
+      }
+    },
+    {
+      "id": "t09",
+      "title": "SBI Plus: two bills in one year, one in the next",
+      "tests": [
+        "anniversary crossed, yearly reset"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-plus",
+        "start": "2025-03-01",
+        "sumInsured": 750000,
+        "deductible": 250000,
+        "stays": [
+          {
+            "id": "stay-1",
+            "admission": "2025-04-08",
+            "discharge": "2025-04-10",
+            "eligible": 110000
+          },
+          {
+            "id": "stay-2",
+            "admission": "2025-09-19",
+            "discharge": "2025-09-25",
+            "eligible": 260000
+          },
+          {
+            "id": "stay-3",
+            "admission": "2026-03-15",
+            "discharge": "2026-03-20",
+            "eligible": 295000
+          }
+        ]
+      }
+    },
+    {
+      "id": "t10",
+      "title": "SBI Pro: the same history as t08",
+      "tests": [
+        "anniversary crossed, term reset (deductible carried)",
+        "same history as t08 on Plus"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-pro",
+        "start": "2025-03-01",
+        "sumInsured": 750000,
+        "deductible": 250000,
+        "stays": [
+          {
+            "id": "stay-1",
+            "admission": "2025-05-10",
+            "discharge": "2025-05-14",
+            "eligible": 215000
+          },
+          {
+            "id": "stay-2",
+            "admission": "2026-04-12",
+            "discharge": "2026-04-18",
+            "eligible": 340000
+          },
+          {
+            "id": "stay-3",
+            "admission": "2026-11-30",
+            "discharge": "2026-12-03",
+            "eligible": 150000
+          }
+        ]
+      }
+    },
+    {
+      "id": "t11",
+      "title": "SBI Pro: bills across a new policy period",
+      "tests": [
+        "anniversary crossed, term reset (deductible returns at the new period)",
+        "bill entirely below the deductible"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-pro",
+        "start": "2025-03-01",
+        "sumInsured": 750000,
+        "deductible": 250000,
+        "stays": [
+          {
+            "id": "stay-1",
+            "admission": "2025-05-10",
+            "discharge": "2025-05-14",
+            "eligible": 215000
+          },
+          {
+            "id": "stay-2",
+            "admission": "2027-09-14",
+            "discharge": "2027-09-17",
+            "eligible": 130000
+          },
+          {
+            "id": "stay-3",
+            "admission": "2028-04-20",
+            "discharge": "2028-04-26",
+            "eligible": 225000
+          },
+          {
+            "id": "stay-4",
+            "admission": "2028-12-01",
+            "discharge": "2028-12-04",
+            "eligible": 105000
+          }
+        ]
+      }
+    },
+    {
+      "id": "t12",
+      "title": "SBI Pro: one bill larger than the cover, then a bill next year",
+      "tests": [
+        "cover running out",
+        "cover resets, deductible carried"
+      ],
+      "scenario": {
+        "policyId": "sbi-super-top-up-pro",
+        "start": "2025-03-01",
+        "sumInsured": 750000,
+        "deductible": 250000,
+        "stays": [
+          {
+            "id": "stay-1",
+            "admission": "2025-04-04",
+            "discharge": "2025-04-16",
+            "eligible": 1135000
+          },
+          {
+            "id": "stay-2",
+            "admission": "2026-06-06",
+            "discharge": "2026-06-10",
+            "eligible": 215000
+          }
+        ]
+      }
+    }
+  ]
+}
