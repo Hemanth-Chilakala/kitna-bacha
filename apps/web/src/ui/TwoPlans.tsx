@@ -28,7 +28,7 @@ export function TwoPlans({ onOpen }: { onOpen: (s: AppState) => void }) {
     <section className="two" aria-labelledby="two-title">
       <div className="sec-head">
         <p className="eyebrow">Same bill, two plans</p>
-        <h2 id="two-title">The same {rsWords(third.eligible)} bill pays <span className="hl-ded">₹0</span> or <span className="hl-cov">{rsWords(pro.payout ?? 0)}</span>.</h2>
+        <h2 id="two-title">The same {rsWords(third.eligible)} bill: Plus pays <span className="hl-ded">₹0</span>, Pro pays <span className="hl-cov">{rsWords(pro.payout ?? 0)}</span>.</h2>
         <p className="lede">SBI General prints this example in its Health Super Top-Up wording: {rsWords(ex.sumInsured)} cover, {rsWords(ex.deductible)} deductible, a 3-year policy, four bills. Plus starts the deductible again every policy year. Pro starts it again only when the 3 years end.</p>
       </div>
       <div className="two-grid">
@@ -48,7 +48,7 @@ export function TwoPlans({ onOpen }: { onOpen: (s: AppState) => void }) {
                     <li key={i} className={i === 2 ? "is-key" : ""}>
                       <span className="tw-date">{showDate(c.admission)}<span className="tw-year"> · year {(sr.policyYear ?? 0) + 1}</span></span>
                       <span className="tw-bill">{rsWords(c.eligible)} bill</span>
-                      <button type="button" className="tw-pay" onClick={() => proof({ title: `${r.policy.plan}: how the ${showDate(c.admission)} bill pays ${rs(sr.payout ?? 0)}`, result: sr, eligible: c.eligible, admission: c.admission, policy: r.policy, start: ex.start, sumInsured: ex.sumInsured, deductible: ex.deductible })}>
+                      <button type="button" className="tw-pay" onClick={() => proof({ title: `${r.policy.plan}: what the policy pays on the ${showDate(c.admission)} bill`, result: sr, eligible: c.eligible, admission: c.admission, policy: r.policy, start: ex.start, sumInsured: ex.sumInsured, deductible: ex.deductible })}>
                         pays {payText(sr).replace("At least", "at least")}<span className="sr-only">, see the working</span>
                       </button>
                     </li>

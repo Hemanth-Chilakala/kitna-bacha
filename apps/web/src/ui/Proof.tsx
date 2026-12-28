@@ -29,8 +29,11 @@ export function productName(p: PolicyConfig): string {
 }
 
 export function policyName(p: PolicyConfig): string {
-  return `${insurerName(p)} ${productName(p)}${p.plan ? ` ${p.plan}` : ""}`;
+  return [insurerName(p), productName(p), p.plan ?? ""].filter(Boolean).join(" ");
 }
+
+/** A policy built from the visitor's answers has no document behind it. */
+export const fromAnswers = (p: PolicyConfig) => p.sources.length === 0;
 
 function clausesFor(t: ProofTarget, rules: RuleKey[]): ClauseRef[] {
   const seen = new Set<string>();
@@ -83,9 +86,12 @@ export function Working({ t }: { t: ProofTarget }) {
   const yearEnd = addDays(anniversary(t.start, y + 1), -1);
   const periodWord = p.deductibleReset === "policy_year" ? "policy year" : `${p.termYears}-year policy period`;
   const head = (
+    <>
+    {fromAnswers(p) && <p className="from-answers">From your answers, not checked against a document. Bonuses, refills and other policy features are not counted.</p>}
     <p className="proof-context">
       Bill of <strong>{rs(t.eligible)}</strong> <span className="muted">(eligible amount)</span>, admitted {showDate(t.admission)}, under {policyName(p)}: cover {rsWords(t.sumInsured)}, deductible {rsWords(t.deductible)}.
     </p>
+    </>
   );
   if (r.status === "cannot_say" || r.payout === null || r.deductibleBefore === null || r.coverBefore === null || r.deductibleUsed === null) {
     return (
@@ -157,7 +163,7 @@ export function ProofDialog({ target, onClose }: { target: ProofTarget | null; o
             <button type="button" className="btn-plain proof-close" onClick={onClose} autoFocus>Close</button>
           </div>
           <Working t={target} />
-          <p className="small muted">The working follows the policy wording quoted above. A real claim also depends on what the insurer accepts as eligible.</p>
+          <p className="small muted">{fromAnswers(target.policy) ? "The working follows the rules you described." : "The working follows the policy wording quoted above."} A real claim also depends on what the insurer accepts as eligible.</p>
         </div>
       )}
     </dialog>

@@ -49,7 +49,8 @@ export function Bar({ model, size = "lg", label }: { model: BarModel; size?: "lg
   const s = split(model);
   const share = dedShare(model.deductible, model.cover);
   return (
-    <div className={`bar bar-${size}${unknown ? " is-unknown" : ""}`} role="img" aria-label={label ?? describe(model)}>
+    <div className={`bar bar-${size}${unknown ? " is-unknown" : ""}`}
+      {...(label === "" ? { "aria-hidden": true } : { role: "img", "aria-label": label ?? describe(model) })}>
       <div className="bar-ded" style={{ flexBasis: `${share * 100}%` }}>
         {!unknown && (
           <>

@@ -26,7 +26,7 @@ for (const scheme of ["light", "dark"]) for (const s of sizes) {
   await shot("04-simulator");
   const slider = page.getByRole("slider").nth(1);
   await slider.focus();
-  for (let i = 0; i < 5; i++) await page.keyboard.press("PageUp");
+  for (let i = 0; i < 6; i++) await page.keyboard.press("PageUp");
   await page.waitForTimeout(200);
   await page.locator(".changed").scrollIntoViewIfNeeded();
   await shot("05-moved-across-anniversary");
@@ -47,6 +47,20 @@ for (const scheme of ["light", "dark"]) for (const s of sizes) {
     });
     await writeFile(`${out}/share-card.png`, Buffer.from(b64, "base64"));
   }
+  await page.goto(base);
+  await page.getByRole("button", { name: "Skip to the calculator" }).click();
+  await page.getByRole("radio", { name: /Another super top-up/ }).check();
+  await page.getByRole("radio", { name: "2 years", exact: true }).check();
+  await page.getByRole("radio", { name: "Once every 2 years, when the policy period ends" }).check();
+  await page.locator(".plans").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(150);
+  await shot("09-another-policy");
+  await page.getByRole("radio", { name: "I’m not sure" }).check();
+  await page.getByLabel("on", { exact: true }).fill("2027-04-01");
+  await page.waitForTimeout(150);
+  await page.locator(".panel").scrollIntoViewIfNeeded();
+  await shot("10-another-policy-unsure");
+  await page.locator(".panel").screenshot({ path: `${out}/${s.name}-${scheme}-11-unsure-panel.png` });
   const sw = await page.evaluate(() => document.documentElement.scrollWidth);
   console.log(scheme, s.name, "scrollWidth", sw, errors.length ? errors : "no errors");
   await ctx.close();

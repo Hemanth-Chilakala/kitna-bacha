@@ -6,6 +6,8 @@ import { dedShare, split } from "./ui/Bar.tsx";
 import { policyName } from "./ui/Proof.tsx";
 
 const W = 1200, H = 630;
+export const SITE = "https://hemanth-chilakala.github.io/kitna-bacha/";
+export const SITE_HOST = "hemanth-chilakala.github.io/kitna-bacha";
 const SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif';
 const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif';
 const C = { paper: "#f6f1e7", ink: "#1d2133", ink2: "#4b4f60", rule: "#d8cdb8", ded: "#d9971a", dedT: "#f2dcae", cov: "#2a3a8f", covT: "#d9ddef", over: "#b2392a" };
@@ -26,7 +28,7 @@ function hatch(g: CanvasRenderingContext2D, color: string): CanvasPattern | stri
   return g.createPattern(c, "repeat") ?? color;
 }
 
-export function drawCard(state: AppState, policy: PolicyConfig, next: StayResult, url: string): HTMLCanvasElement {
+export function drawCard(state: AppState, policy: PolicyConfig, next: StayResult, url: string, alt?: StayResult): HTMLCanvasElement {
   const cv = document.createElement("canvas");
   cv.width = W; cv.height = H;
   const g = cv.getContext("2d")!;
@@ -74,7 +76,9 @@ export function drawCard(state: AppState, policy: PolicyConfig, next: StayResult
   g.fillText(known ? rs(next.coverBefore!) : "?", x + w, y + h + 62); g.textAlign = "left";
 
   g.fillStyle = C.ink; g.font = `600 34px ${SANS}`;
-  const line = known ? `A ₹${words(state.next.eligible)} bill now would pay ${next.mayAdd.length ? "at least " : ""}${rs(next.payout!)}` : "Next bill: cannot say from the documents";
+  const pay = (r: StayResult) => `${r.mayAdd.length ? "at least " : ""}${rs(r.payout!)}`;
+  const other = alt && alt.payout !== null && alt.payout !== next.payout ? ` or ${pay(alt)}` : "";
+  const line = known ? `On a ₹${words(state.next.eligible)} bill now, the policy would pay ${pay(next)}${other}` : "Next bill: cannot say from the documents";
   g.fillText(line, x, 500, w);
   g.fillStyle = C.ink2; g.font = `20px ${SANS}`;
   g.fillText("Eligible amounts. Not advice. Not affiliated with any insurer.", x, 540);
