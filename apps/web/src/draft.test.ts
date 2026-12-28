@@ -6,6 +6,9 @@ import { runAll } from "./compute.ts";
 import { addDays, fromDay, toDay } from "./dates.ts";
 
 const L = 100_000;
+// The link body is plain ASCII JSON, so the browser's base64 helpers are enough here.
+const toB64url = (o: unknown) => btoa(JSON.stringify(o)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const fromB64url = (s: string) => JSON.parse(atob(s.replace(/-/g, "+").replace(/_/g, "/")));
 const answer = fc.constantFrom<Answer>("yes", "no", "unsure");
 const dayBetween = (a: string, b: string) => fc.integer({ min: toDay(a), max: toDay(b) }).map(fromDay);
 const amount = fc.integer({ min: LIMITS.minAmount, max: LIMITS.maxAmount }).map(String);
@@ -75,8 +78,8 @@ describe("share link", () => {
 
   test("anything else is refused", () => {
     const good = exampleDraft();
-    const body = JSON.parse(Buffer.from(encodeDraft(good).slice(2), "base64url").toString());
-    const enc = (o: unknown) => `#s=${Buffer.from(JSON.stringify(o)).toString("base64url")}`;
+    const body = fromB64url(encodeDraft(good).slice(2));
+    const enc = (o: unknown) => `#s=${toB64url(o)}`;
     expect(decodeDraft(enc(body)).ok).toBe(true);
     expect(decodeDraft(enc({ ...body, v: 1 }))).toEqual({ ok: false, why: "old" });
     for (const bad of [
@@ -88,10 +91,10 @@ describe("share link", () => {
 
   test("Pro links must carry the policy length", () => {
     const d = sbiExampleDraft(PRO_ID);
-    const body = JSON.parse(Buffer.from(encodeDraft(d).slice(2), "base64url").toString());
+    const body = fromB64url(encodeDraft(d).slice(2));
     expect(body.y).toBe(3);
     delete body.y;
-    expect(decodeDraft(`#s=${Buffer.from(JSON.stringify(body)).toString("base64url")}`).ok).toBe(false);
+    expect(decodeDraft(`#s=${toB64url(body)}`).ok).toBe(false);
   });
 });
 

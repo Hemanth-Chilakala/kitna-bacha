@@ -428,3 +428,6 @@ fieldset { min-width: 0; }
 /* Phone: questions first, then the result (the dock carries the numbers while editing). */
 @media (max-width: 959px) { .sim-grid { grid-template-areas: "setup" "stays" "side"; } }
 .field > label .term { white-space: normal; }
+/* The example is already filled in, so on a phone its result comes first. */
+@media (max-width: 959px) { .sim-grid.is-example { grid-template-areas: "side" "setup" "stays"; } }
+@media (max-width: 420px) { .mode { padding: 8px 12px; font-size: .92rem; } .mode-bar { gap: 6px; } }

@@ -18,7 +18,7 @@ cd apps/web && npx playwright test      # smoke and accessibility tests on the b
 
 The browser tests start their own preview server, so build first. They use the installed Google Chrome
 (`CHROME_PATH`, default `/usr/bin/google-chrome`) and check the main journey, the share link, "cannot say",
-the policy-from-answers choice, axe (WCAG 2.1 A and AA) in light and dark, 320 px width, 200% text,
+the example and personal modes, the SBI Pro policy length, invalid input, "other super top-ups", axe (WCAG 2.1 A and AA) in light and dark, 320 px width, 200% text,
 reduced motion, touch dragging, and the printed SBI example.
 
 `node tests/shots.mjs <url> <folder>` takes the review screenshots. `node scripts/images.mjs` redraws
@@ -27,7 +27,8 @@ reduced motion, touch dragging, and the printed SBI example.
 ## Where things live
 
 - `src/engine-adapter.ts`: the only file that imports the engine (`packages/engine`) and the policy data (`data/`).
-- `src/scenario.ts`: page state, the "Another super top-up" answers, and the share-link codec.
+- `src/draft.ts`: what the form holds (raw text as typed), the one validator used by the form, the result and the
+  share-link decoder, and the codec. `src/compute.ts` runs the engine on a draft the validator accepts.
 - `src/ui/Bar.tsx`: the bar with a gate in it, used everywhere, including the share card (`src/card.ts`).
 
 ## Fonts
@@ -40,15 +41,18 @@ font. The layout is tested with the web fonts blocked and with wide fallback fon
 
 ## What is stored and sent
 
-Nothing you type leaves the browser. There is no server, no analytics, no cookies and no third-party request.
-The built page carries a Content Security Policy with `connect-src 'none'`, so it cannot send data even by mistake.
+Nothing leaves your browser unless you share. A shared link contains your plan, amounts and hospital dates; anyone
+with the link can read them. There is no server, no analytics, no cookies and no third-party request. The built page
+carries a Content Security Policy with `connect-src 'none'`, so it cannot send data even by mistake.
 
 - The only thing kept between visits is your light or dark choice, in `localStorage` under `kb-theme`.
-- A share link holds the policy chosen, the cover and deductible amounts, the start date, each stay's dates and
-  eligible amount, the next bill, and, for "Another super top-up", your three answers. No name or other personal
-  detail. It is in the part of the address after `#`, which browsers do not send to the web server.
-  Links are checked strictly when opened; anything unexpected is refused.
+- A share link holds: example or your own; the plan (and the policy length for SBI Pro); for other super top-ups,
+  your answers about the rules; the start date, base cover and deductible; your answers to the age question (HDFC)
+  and the earlier-stays question; each stay's dates, eligible amount and still-in-hospital answer; and the next bill.
+  No name or other personal detail. It sits after `#`, which browsers do not send to the web server.
+  Links are checked by the same validator as the form; anything unexpected is refused. Links made before the
+  current version are refused with a message asking you to enter the details again.
 - The share image is drawn in the browser and leaves only if you share or download it yourself.
 
-Results are calculations from the insurers' published wording, or from your answers, on eligible amounts.
-They are not advice and not a promise of payment.
+Results are calculations from the insurers' published wording, or from your answers, on eligible amounts and base
+cover only. They are not advice and not a promise of payment.

@@ -233,7 +233,7 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
         {notice && <p className="notice" role="status">{notice}</p>}
       </div>
 
-      <div className="sim-grid">
+      <div className={`sim-grid${draft.mode === "example" ? " is-example" : ""}`}>
         <div className="sim-setup">
           <fieldset className="plans">
             <legend><span className="step-no">1</span> Your super top-up <span className="muted">(insurers listed alphabetically; we do not rank plans)</span></legend>
@@ -255,7 +255,7 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
               </span>
             </label>
           </fieldset>
-          {policyKnown && <p className="plan-detail">{policyKnown.insurer}, {policyKnown.product}{policyKnown.plan ? `, ${policyKnown.plan}` : ""}. UIN {policyKnown.uin}. {resetWords(policyKnown)}</p>}
+          {policyKnown && <p className="plan-detail">{policyKnown.insurer}, {policyKnown.product}{policyKnown.plan ? `, ${policyKnown.plan}` : ""}{needsLength(draft) && draft.proYears ? `, ${draft.proYears}-year policy` : ""}. UIN {policyKnown.uin}. {resetWords(variants[0]?.policy ?? policyKnown)}</p>}
           {needsLength(draft) && (
             <Choice name="pro-years" legend="How long is your policy period?" hint="On your policy schedule: the years from the start date to the end date. This plan’s deductible runs for the whole period."
               value={draft.proYears} onChange={(v) => set({ proYears: v })}
@@ -361,7 +361,9 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
                       const admOk = startOk && isIsoDate(s.admission);
                       const askStill = admOk && !s.discharge && nearAnniversary(draft.start, s.admission);
                       const afterNext = admOk && nextDate !== null && s.admission > nextDate;
-                      const counts = !!(main && nextDate && admOk && per(main.policy, policyYearOf(draft.start, s.admission)) === per(main.policy, policyYearOf(draft.start, nextDate)));
+                      const countsFor = (run: Run | undefined) => !!(run && nextDate && admOk && per(run.policy, policyYearOf(draft.start, s.admission)) === per(run.policy, policyYearOf(draft.start, nextDate)));
+                      const counts = countsFor(main);
+                      const countsSplit = !!alt && counts !== countsFor(alt);
                       return (
                         <li key={s.id} className="stay">
                           <div className="stay-head">
@@ -394,7 +396,9 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
                                 <p className="stay-status">
                                   {r.status === "cannot_say" ? plainReason(r.reason, names)
                                     : differs ? `${main!.label}: ${lower(payText(r))}. ${alt!.label}: ${r2.payout === null ? "cannot say" : lower(payText(r2))}.`
-                                      : statusLine(r, parseRupees(s.eligible) ?? 0, counts)}
+                                      : countsSplit && r.status === "below_deductible"
+                                        ? `Paid ₹0. All of it went towards the deductible. It still counts for the next bill only ${countsFor(main) ? main!.label!.toLowerCase().replace(/^if/, "if") : alt!.label!.toLowerCase()}.`
+                                        : statusLine(r, parseRupees(s.eligible) ?? 0, counts)}
                                 </p>
                               </div>
                             </div>
