@@ -4,8 +4,10 @@ import { grouped, parseAmount, words } from "../format.ts";
 import { isIsoDate, showDate } from "../dates.ts";
 import { MAX_AMOUNT } from "../scenario.ts";
 
-export function AmountField({ label, hint, value, onChange, min = 0, compact = false }: {
+export function AmountField({ label, hint, value, onChange, min = 0, compact = false, suggestions }: {
   label: React.ReactNode; hint?: React.ReactNode; value: Rupees; onChange: (n: Rupees) => void; min?: number; compact?: boolean;
+  /** Amounts printed in the document, offered as one-tap choices. */
+  suggestions?: readonly Rupees[];
 }) {
   const id = useId();
   const [focused, setFocused] = useState(false);
@@ -30,6 +32,14 @@ export function AmountField({ label, hint, value, onChange, min = 0, compact = f
           }} />
       </div>
       <p id={`${id}-h`} className="field-hint">{error && focused ? <span className="err">{error}</span> : <>{words(value)}{hint ? <> · {hint}</> : null}</>}</p>
+      {suggestions && suggestions.length > 0 && (
+        <div className="chips" role="group" aria-label="Amounts printed in the document">
+          <span className="chips-label">In the document:</span>
+          {suggestions.map((v) => (
+            <button type="button" key={v} className={`chip${v === value ? " is-on" : ""}`} aria-pressed={v === value} onClick={() => onChange(v)}>₹{words(v)}</button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

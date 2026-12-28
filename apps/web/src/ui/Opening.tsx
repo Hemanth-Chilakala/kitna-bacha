@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { getPolicy, simulate } from "../engine-adapter.ts";
 import { QUIZ } from "../scenario.ts";
 import { rs, rsWords } from "../format.ts";
 import { Bar } from "./Bar.tsx";
 import { useProof } from "./Proof.tsx";
+import { Advice } from "./Advice.tsx";
 import type { StayResult } from "../types.ts";
 
 const L = 100_000;
@@ -20,6 +21,7 @@ export function Opening({ onDone }: { onDone: () => void }) {
   const proof = useProof();
   const [pick, setPick] = useState<number | null>(null);
   const [phase, setPhase] = useState<Phase>("ask");
+  const stage = useRef<HTMLDivElement>(null);
 
   const base = { policyId: QUIZ.policyId, start: QUIZ.start, sumInsured: QUIZ.sumInsured, deductible: QUIZ.deductible };
   const both = useMemo(() => simulate(policy, { ...base, stays: [QUIZ.march, QUIZ.august] }), [policy]);
@@ -38,7 +40,9 @@ export function Opening({ onDone }: { onDone: () => void }) {
 
   function choose(v: number) {
     setPick(v);
-    setPhase(prefersReducedMotion() ? "august" : "march");
+    const calm = prefersReducedMotion();
+    setPhase(calm ? "august" : "march");
+    requestAnimationFrame(() => stage.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }));
   }
 
   const full = { deductible: QUIZ.deductible, cover: QUIZ.sumInsured };
@@ -56,8 +60,10 @@ export function Opening({ onDone }: { onDone: () => void }) {
 
   return (
     <section className="opening" aria-labelledby="q-title">
-      <p className="eyebrow">One question first</p>
-      <h2 id="q-title" className="q-title">Your top-up policy has <span className="hl-cov">₹8 lakh</span> of cover. It starts paying only after <span className="hl-ded">₹2 lakh</span> of bills in the policy year.</h2>
+      <h2 id="q-title" className="headline">Your last hospital bill paid you nothing. It could still save you <span className="hl-cov">{rsWords(gain)}</span> on the next one.</h2>
+      <p className="q-lead"><span className="eyebrow">Try it</span> A super top-up policy has <span className="hl-cov">₹8 lakh</span> of cover. It pays only after <span className="hl-ded">₹2 lakh</span> of bills in the policy year.</p>
+      <div className="q-grid">
+      <div className="q-ask">
       <ol className="q-story">
         <li className={phase === "without" ? "is-struck" : ""}>
           <span className="q-when">March</span>
@@ -80,14 +86,21 @@ export function Opening({ onDone }: { onDone: () => void }) {
           ))}
         </div>
       </fieldset>
+      <div className="q-foot">
+        <button type="button" className={revealed ? "btn btn-primary" : "btn-link"} onClick={onDone}>
+          {revealed ? "Try it with your own bills" : "Skip to the calculator"}
+        </button>
+      </div>
+      </div>
 
-      <div className={`q-stage${revealed ? " is-on" : ""}`}>
+      <div ref={stage} className={`q-stage${revealed ? " is-on" : ""}`}>
         <div className="q-bar-labels" aria-hidden="true">
-          <span className="lab-ded">You pay first: ₹2 lakh</span>
-          <span className="lab-cov">Policy pays: up to ₹8 lakh</span>
+          <span className="lab-ded">You pay first ₹2 lakh</span>
+          <span className="lab-cov">Then it pays up to ₹8 lakh</span>
         </div>
         <Bar model={model} />
         <div aria-live="polite" className="q-live">
+          {phase === "ask" && <p className="q-cap">Each bill pours in from the left. It first fills what you pay yourself. Only what passes the gate is paid by the policy. Pick an answer to watch March and August go in.</p>}
           {phase === "march" && <p className="q-cap">March: the ₹1.5 lakh bill goes towards the ₹2 lakh. Nothing passes the gate, so it pays ₹0. But now only <strong>₹50,000</strong> is left to cross.</p>}
           {phase === "august" && (
             <>
@@ -116,13 +129,9 @@ export function Opening({ onDone }: { onDone: () => void }) {
             <button type="button" className="btn-link" onClick={() => show(marchR, "How March pays ₹0", QUIZ.march.eligible, QUIZ.march.admission)}>Why March paid ₹0</button>
           </div>
         )}
+        {phase === "without" && <Advice />}
         {revealed && <p className="source-line">Numbers from HDFC ERGO’s published illustration for my:health Medisure Super Top Up. The ₹1 lakh without the March bill is our calculation from the policy wording.</p>}
       </div>
-
-      <div className="q-foot">
-        <button type="button" className={revealed ? "btn btn-primary" : "btn-link"} onClick={onDone}>
-          {revealed ? "Try it with your own bills" : "Skip to the calculator"}
-        </button>
       </div>
     </section>
   );

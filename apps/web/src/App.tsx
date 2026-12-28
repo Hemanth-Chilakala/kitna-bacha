@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { USING_FIXTURES } from "./engine-adapter.ts";
 import { decodeState, defaultState, type AppState } from "./scenario.ts";
 import { Opening } from "./ui/Opening.tsx";
 import { Simulator } from "./ui/Simulator.tsx";
@@ -84,7 +83,6 @@ export function App() {
         <div className="wrap">
           <p><strong>Not advice.</strong> Not affiliated with, or endorsed by, any insurer. The results match the insurers’ own published examples, but a real claim can differ: the insurer decides what is eligible, and other terms of your policy apply.</p>
           <p>No login, no server, no trackers. Everything you type stays in this browser tab.</p>
-          {USING_FIXTURES && <p className="muted">Preview: the cover and deductible lists on offer are placeholders until the checked policy files are added.</p>}
         </div>
       </footer>
       <ProofDialog target={proof} onClose={() => setProof(null)} />

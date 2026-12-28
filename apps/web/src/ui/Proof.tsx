@@ -18,8 +18,18 @@ export interface ProofTarget {
 export const ProofContext = createContext<(t: ProofTarget) => void>(() => {});
 export const useProof = () => useContext(ProofContext);
 
+/** "HDFC ERGO", "Care Health", "SBI General": the legal suffix dropped. */
+export function insurerName(p: PolicyConfig): string {
+  return p.insurer.replace(/ Insurance( Company)? Limited$/i, "").replace(/^HDFC ERGO General$/, "HDFC ERGO");
+}
+
+/** "my:health Medisure Super Top Up", "Health Super Top-Up" */
+export function productName(p: PolicyConfig): string {
+  return p.product.replace(/^SBIG /, "").replace(/ Insurance$/i, "");
+}
+
 export function policyName(p: PolicyConfig): string {
-  return `${p.insurer} ${p.product}${p.plan ? ` ${p.plan}` : ""}`;
+  return `${insurerName(p)} ${productName(p)}${p.plan ? ` ${p.plan}` : ""}`;
 }
 
 function clausesFor(t: ProofTarget, rules: RuleKey[]): ClauseRef[] {
@@ -35,7 +45,7 @@ function clausesFor(t: ProofTarget, rules: RuleKey[]): ClauseRef[] {
   return out;
 }
 
-function Quote({ clause, policy }: { clause: ClauseRef; policy: PolicyConfig }) {
+export function Quote({ clause, policy }: { clause: ClauseRef; policy: PolicyConfig }) {
   const doc = policy.sources.find((s) => s.id === clause.sourceId);
   return (
     <blockquote className="quote">
@@ -96,6 +106,17 @@ export function Working({ t }: { t: ProofTarget }) {
   return (
     <>
       {head}
+      {r.mayAdd.length > 0 && (
+        <div className="may">
+          <p className="may-title">Why “at least”</p>
+          <p>The cover left limited this payout. This policy has features that can only add cover, and we cannot tell from here whether they apply to you. If one does, it pays more.</p>
+          <ul className="may-list">
+            {r.mayAdd.map((m, i) => (
+              <li key={i}><p>{m.summary}</p>{m.clauses.map((c, j) => <Quote key={j} clause={c} policy={p} />)}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <Bar size="md" model={{ deductible: t.deductible, cover: t.sumInsured, dedLeft: r.deductibleBefore, coverLeft: r.coverBefore, bill: t.eligible }} />
       <ol className="steps">
         <Step n={1} title={<>It falls in policy year {y + 1}: {showDate(yearStart)} to {showDate(yearEnd)}.</>} clauses={clausesFor(t, ["claimDate"])} policy={p} />
@@ -109,7 +130,7 @@ export function Working({ t }: { t: ProofTarget }) {
           <p className="calc">smaller of {rs(t.eligible)} and {rs(r.deductibleBefore)} = {rs(r.deductibleUsed)}</p>
         </Step>
         <Step n={4} title={<>Cover left this policy year: <strong>{rs(r.coverBefore)}</strong>.</>} clauses={clausesFor(t, ["coverReset"])} policy={p} />
-        <Step n={5} title={<>The policy pays <strong>{rs(r.payout)}</strong>.</>} clauses={clausesFor(t, ["coverLimit"])} policy={p}>
+        <Step n={5} title={<>The policy pays {r.mayAdd.length ? "at least " : ""}<strong>{rs(r.payout)}</strong>.</>} clauses={clausesFor(t, ["coverLimit"])} policy={p}>
           <p className="calc">smaller of ({rs(t.eligible)} − {rs(r.deductibleUsed)} = {rs(rest)}) and {rs(r.coverBefore)} = {rs(r.payout)}</p>
           {r.notPaid !== null && r.notPaid > 0 && <p>Not paid by this policy: {rs(r.notPaid)}. Your base policy or your own money would cover that.</p>}
         </Step>
@@ -133,7 +154,7 @@ export function ProofDialog({ target, onClose }: { target: ProofTarget | null; o
         <div className="proof-inner">
           <div className="proof-head">
             <h2 id="proof-title">{target.title}</h2>
-            <button type="button" className="btn-plain" onClick={onClose} autoFocus>Close</button>
+            <button type="button" className="btn-plain proof-close" onClick={onClose} autoFocus>Close</button>
           </div>
           <Working t={target} />
           <p className="small muted">The working follows the policy wording quoted above. A real claim also depends on what the insurer accepts as eligible.</p>
