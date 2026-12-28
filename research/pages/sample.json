@@ -1,0 +1,2331 @@
+{
+ "date": "2026-12-28",
+ "sample_rule_notes": [
+  "Guides: queries 1-5 in query then rank order; site = registered domain; first page per site meeting the include rule; if excluded, the same site's next page in order was tried. 32 sites; 9 excluded; 23 guides (< 30, so no cut).",
+  "Calculators: every page from queries 6-8 and every guide page opened was checked; a calculator = visitor can enter numbers and get a figure back about top-up/super top-up cover. Quote/lead forms counted separately.",
+  "Addresses compared ignoring 'www.' and trailing slash: 146 result rows -> 90 unique addresses (lead counted 91)."
+ ],
+ "guides": [
+  {
+   "id": "p01",
+   "url": "https://joinditto.in/articles/health-insurance/super-top-up-health-insurance",
+   "final_url": "https://joinditto.in/articles/health-insurance/best-super-top-up-plans/",
+   "title": "Best Super Top Health Insurance Plans in India - Dec 2026",
+   "site": "joinditto.in",
+   "site_type": "advisor/broker",
+   "status": "included",
+   "date": "2026-12-28T03:50:37Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p02",
+   "url": "https://www.hdfc.bank.in/health-and-accident-insurance/top-up",
+   "final_url": "https://www.hdfc.bank.in/health-and-accident-insurance/top-up",
+   "title": "Super Top-up (Health)",
+   "site": "hdfc.bank.in",
+   "site_type": "bank (distributor)",
+   "status": "included",
+   "date": "2026-12-28T03:50:42Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p04",
+   "url": "https://www.godigit.com/health-insurance/top-up",
+   "final_url": "https://www.godigit.com/health-insurance/super-top-up-health-insurance",
+   "title": "Buy Super Top Up Health Insurance Policy Online with Digit",
+   "site": "godigit.com",
+   "site_type": "insurer",
+   "status": "included",
+   "date": "2026-12-28T03:50:47Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p05",
+   "url": "https://ackogeneralinsurance.freshdesk.com/support/solutions/articles/35000210857-how-does-super-top-up-health-insurance-work-",
+   "final_url": "https://ackogeneralinsurance.freshdesk.com/support/solutions/articles/35000210857-how-does-super-top-up-health-insurance-work-",
+   "title": "How does Super Top-up health insurance work? : Acko General",
+   "site": "freshdesk.com",
+   "site_type": "insurer help centre (Acko, on freshdesk.com)",
+   "status": "included",
+   "date": "2026-12-28T03:50:52Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p06",
+   "url": "https://www.manipalcigna.com/answers/how-do-top-up-and-super-top-up-health-insurance-plans-work",
+   "final_url": "https://www.manipalcigna.com/answers/how-do-top-up-and-super-top-up-health-insurance-plans-work",
+   "title": "How Do Top-Up and Super Top-Up Health Plans Work?",
+   "site": "manipalcigna.com",
+   "site_type": "insurer",
+   "status": "included",
+   "date": "2026-12-28T03:50:58Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p07",
+   "url": "https://www.bajajfinserv.in/insurance/super-top-up-health-insurance",
+   "final_url": "https://www.bajajfinserv.in/insurance/super-top-up-health-insurance",
+   "title": "Buy Super Top-up Health Insurance Plan for Extra Coverage",
+   "site": "bajajfinserv.in",
+   "site_type": "financial services/distributor",
+   "status": "included",
+   "date": "2026-12-28T03:51:03Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p11",
+   "url": "https://jioinsure.in/health-insurance/super-top-up",
+   "final_url": "https://jioinsure.in/health-insurance/super-top-up",
+   "title": "Buy Super Top-up Health Insurance Plan Online | JioInsure",
+   "site": "jioinsure.in",
+   "site_type": "broker",
+   "status": "included",
+   "date": "2026-12-28T03:51:19Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p12",
+   "url": "https://newsable.asianetnews.com/pr-spot/super-top-up-health-insurance-affordable-way-to-increase-coverage-articleshow-ppx0xk4",
+   "final_url": "https://newsable.asianetnews.com/pr-spot/super-top-up-health-insurance-affordable-way-to-increase-coverage-articleshow-ppx0xk4",
+   "title": "Super Top-Up Health Insurance: Affordable Way to Increase Coverage | Asianet Newsable",
+   "site": "asianetnews.com",
+   "site_type": "news site, sponsored 'pr-spot' section",
+   "status": "included",
+   "date": "2026-12-28T03:51:24Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p13",
+   "url": "https://acko.com/health-insurance/super-top-up-health-insurance",
+   "final_url": "https://www.acko.com/health-insurance/super-top-up-health-insurance/",
+   "title": "Buy Online Super Top-up Health Insurance Plan in India | ACKO",
+   "site": "acko.com",
+   "site_type": "insurer",
+   "status": "included",
+   "date": "2026-12-28T03:51:30Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p15",
+   "url": "https://deshgujarat.com/2024/11/29/why-super-top-up-health-insurance-is-essential-for-comprehensive-medical-coverage-in-india/",
+   "final_url": "https://deshgujarat.com/2024/11/29/why-super-top-up-health-insurance-is-essential-for-comprehensive-medical-coverage-in-india/",
+   "title": "Why Super Top-Up Health Insurance is Essential for Comprehensive Medical Coverage in India - DeshGujarat",
+   "site": "deshgujarat.com",
+   "site_type": "news site",
+   "status": "included",
+   "date": "2026-12-28T03:51:41Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p16",
+   "url": "https://freefincal.com/?p=195368",
+   "final_url": "https://freefincal.com/super-top-up-health-insurance-plans-in-india-faqs/",
+   "title": "Super Top-up Health Insurance Plans in India – FAQs",
+   "site": "freefincal.com",
+   "site_type": "independent blog",
+   "status": "included",
+   "date": "2026-12-28T03:51:46Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p17",
+   "url": "https://www.policybazaar.com/health-insurance/general-info/articles/should-you-buy-a-super-top-up-health-insurance-policy",
+   "final_url": "https://www.policybazaar.com/health-insurance/general-info/articles/should-you-buy-a-super-top-up-health-insurance-policy/",
+   "title": "Should You Buy a Super Top-up Health Insurance Policy?",
+   "site": "policybazaar.com",
+   "site_type": "aggregator/broker",
+   "status": "included",
+   "date": "2026-12-28T03:51:51Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p20",
+   "url": "https://www.iffcotokio.co.in/health-insurance/super-top-up",
+   "final_url": "https://www.iffcotokio.co.in/health-insurance/super-top-up",
+   "title": "Buy Super Top-up Health Insurance Plan in India",
+   "site": "iffcotokio.co.in",
+   "site_type": "insurer",
+   "status": "included",
+   "date": "2026-12-28T03:51:57Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p23",
+   "url": "https://assets.thehansindia.com/life-style/what-is-deductible-in-super-top-up-health-insurance-999167",
+   "final_url": "https://assets.thehansindia.com/life-style/what-is-deductible-in-super-top-up-health-insurance-999167",
+   "title": "What is Deductible in Super Top Up Health Insurance?",
+   "site": "thehansindia.com",
+   "site_type": "news site",
+   "status": "included",
+   "date": "2026-12-28T03:52:02Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p26",
+   "url": "https://lifeinsurance.adityabirlacapital.com/articles/health-insurance/super-top-up-health-insurance-plan-and-its-benefits/",
+   "final_url": "https://lifeinsurance.adityabirlacapital.com/articles/health-insurance/super-top-up-health-insurance-plan-and-its-benefits/",
+   "title": "Super Top-Up Health Insurance and How Deductibles Work",
+   "site": "adityabirlacapital.com",
+   "site_type": "insurer (life insurer site of Aditya Birla Capital group)",
+   "status": "included",
+   "date": "2026-12-28T03:52:12Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p34",
+   "url": "https://www.tataaig.com/health-insurance/top-up-vs-super-top-up-health-insurance",
+   "final_url": "https://www.tataaig.com/health-insurance/top-up-vs-super-top-up-health-insurance",
+   "title": "A Guide to Top Up Vs Super Top Up Health Insurance | Tata AIG",
+   "site": "tataaig.com",
+   "site_type": "insurer",
+   "status": "included",
+   "date": "2026-12-28T03:52:22Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p37",
+   "url": "https://www.beshak.org/insurance/health-insurance/articles/top-up-vs-super-top-up-plan/",
+   "final_url": "https://www.beshak.org/insurance/health-insurance/articles/top-up-vs-super-top-up-plan/",
+   "title": "Top Up Vs Super Top Up Health Insurance: Key Differences Explained",
+   "site": "beshak.org",
+   "site_type": "independent advisor",
+   "status": "included",
+   "date": "2026-12-28T03:52:28Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p41",
+   "url": "https://www.hdfcergo.com/blogs/health-insurance/difference-between-top-up-and-super-top-up-health-plans",
+   "final_url": "https://www.hdfcergo.com/blogs/health-insurance/difference-between-top-up-and-super-top-up-health-plans",
+   "title": "Difference between Top-up and Super Top-up Health Plans",
+   "site": "hdfcergo.com",
+   "site_type": "insurer",
+   "status": "included",
+   "date": "2026-12-28T03:52:33Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p44",
+   "url": "https://hackmd.io/@indiainvestments/BJEzJFBHu",
+   "final_url": "https://hackmd.io/@indiainvestments/BJEzJFBHu",
+   "title": "Top-up vs Super Top-up - HackMD",
+   "site": "hackmd.io",
+   "site_type": "community wiki (r/IndiaInvestments, on hackmd.io)",
+   "status": "included",
+   "date": "2026-12-28T03:52:39Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p45",
+   "url": "https://www.business-standard.com/finance/personal-finance/super-top-ups-in-health-insurance-match-deductible-with-base-sum-insured-125112000972_1.html",
+   "final_url": "https://www.business-standard.com/finance/personal-finance/super-top-ups-in-health-insurance-match-deductible-with-base-sum-insured-125112000972_1.html",
+   "title": "Super top-ups in health insurance: Match deductible with base sum insured | Personal Finance - Business Standard",
+   "site": "business-standard.com",
+   "site_type": "news site",
+   "status": "included",
+   "date": "2026-12-28T03:52:45Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p48",
+   "url": "https://www.outlookmoney.com/personal-finance/top-up-vs-super-top-up-the-add-on-most-people-get-wrong",
+   "final_url": "https://www.outlookmoney.com/personal-finance/top-up-vs-super-top-up-the-add-on-most-people-get-wrong",
+   "title": "Top-Up vs Super Top-Up: The Add-On Most People Get Wrong - Outlook Money",
+   "site": "outlookmoney.com",
+   "site_type": "news site",
+   "status": "included",
+   "date": "2026-12-28T03:52:55Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p55",
+   "url": "https://www.finnovate.in/learn/blog/top-up-vs-super-top-up-health-insurance",
+   "final_url": "https://www.finnovate.in/learn/blog/top-up-vs-super-top-up-health-insurance",
+   "title": "Top-Up vs Super Top-Up Health Insurance: Which Is Better?",
+   "site": "finnovate.in",
+   "site_type": "financial advisor blog",
+   "status": "included",
+   "date": "2026-12-28T03:53:12Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  },
+  {
+   "id": "p61",
+   "url": "https://indiainvestments.gitbook.io/faqs/insurance/top-up-vs-super-top-up",
+   "final_url": "https://www.indiainvestments.wiki/faqs/insurance/top-up-vs-super-top-up/",
+   "title": "Should I take top-up policy or super top-up? · r/IndiaInvestments Wiki",
+   "site": "gitbook.io",
+   "site_type": "community wiki (r/IndiaInvestments; gitbook.io address redirects to indiainvestments.wiki)",
+   "status": "included",
+   "date": "2026-12-28T03:53:22Z",
+   "text_source": "plain fetch, all DOM text incl. folded sections; scripts/styles removed"
+  }
+ ],
+ "calculators": [
+  {
+   "id": "p69",
+   "url": "https://sum.money/in/health-insurance-calculator/",
+   "title": "Health Insurance Calculator India — Cover Needed & Premium Estimate | sum.money",
+   "site": "sum.money",
+   "site_type": "calculator site",
+   "status": "included",
+   "date": "2026-12-28T04:08:10.952Z",
+   "text_source": "Chrome (Playwright) render, all DOM text incl. hidden sections",
+   "linked_from": null,
+   "fields": [
+    {
+     "tag": "input",
+     "type": "text",
+     "label": "Number of adults",
+     "value": "2",
+     "options": null
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "label": "Number of children",
+     "value": "1",
+     "options": null
+    },
+    {
+     "tag": "select",
+     "type": "select-one",
+     "label": "City type",
+     "value": "metro",
+     "options": [
+      "Metro (Mumbai, Delhi, Bengaluru, Hyderabad, Chennai, Kolkata)",
+      "Tier-2 (Pune, Ahmedabad, Jaipur, Lucknow, Surat, etc.)",
+      "Tier-3 / Semi-urban / Rural"
+     ]
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "label": "Annual income",
+     "value": "15,00,000",
+     "options": null
+    },
+    {
+     "tag": "input",
+     "type": "checkbox",
+     "label": "Any chronic conditions (diabetes, BP, heart, etc.)",
+     "value": "on",
+     "options": null
+    }
+   ]
+  },
+  {
+   "id": "p82",
+   "url": "https://www.oquilia.com/calculators/insurance/top-up",
+   "title": "Top-Up Health Insurance Calculator — Estimate Premium and Coverage Online | Oquilia",
+   "site": "oquilia.com",
+   "site_type": "news/calculator site",
+   "status": "included",
+   "date": "2026-12-28T04:11:41.887Z",
+   "text_source": "Chrome (Playwright) render, all DOM text incl. hidden sections",
+   "linked_from": null,
+   "fields": [
+    {
+     "tag": "input",
+     "type": "range",
+     "label": "Your Age\n35 yrs\n18\n65",
+     "value": "35",
+     "options": null
+    },
+    {
+     "tag": "select",
+     "type": "select-one",
+     "label": "Base Cover\n₹3 Lakh\n₹5 Lakh\n₹10 Lakh\n₹15 Lakh\n₹25 Lakh\n₹50 Lakh\n\nYour existing health insurance sum insured",
+     "value": "500000",
+     "options": [
+      "₹3 Lakh",
+      "₹5 Lakh",
+      "₹10 Lakh",
+      "₹15 Lakh",
+      "₹25 Lakh",
+      "₹50 Lakh"
+     ]
+    },
+    {
+     "tag": "select",
+     "type": "select-one",
+     "label": "Deductible\n₹3 Lakh\n₹5 Lakh\n₹10 Lakh\n₹15 Lakh\n\nTop-up triggers when a single claim exceeds this",
+     "value": "500000",
+     "options": [
+      "₹3 Lakh",
+      "₹5 Lakh",
+      "₹10 Lakh",
+      "₹15 Lakh"
+     ]
+    },
+    {
+     "tag": "select",
+     "type": "select-one",
+     "label": "Top-Up Sum Insured\n₹10 Lakh\n₹15 Lakh\n₹25 Lakh\n₹50 Lakh\n₹1 Crore",
+     "value": "2500000",
+     "options": [
+      "₹10 Lakh",
+      "₹15 Lakh",
+      "₹25 Lakh",
+      "₹50 Lakh",
+      "₹1 Crore"
+     ]
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "label": "Email address",
+     "value": "",
+     "options": null
+    }
+   ]
+  }
+ ],
+ "linked_from_found_page": [
+  {
+   "id": "L1",
+   "url": "https://www.oquilia.com/calculators/insurance/super-top-up",
+   "title": "Super Top-Up Health Insurance Calculator — Aggregate Deductible Analysis | Oquilia",
+   "site": "oquilia.com",
+   "site_type": "news/calculator site",
+   "status": "included",
+   "date": "2026-12-28T04:14:22.338Z",
+   "text_source": "Chrome (Playwright) render, all DOM text incl. hidden sections",
+   "linked_from": "p82",
+   "fields": [
+    {
+     "tag": "input",
+     "type": "range",
+     "label": "Your Age\n35 yrs\n18\n65",
+     "value": "35",
+     "options": null
+    },
+    {
+     "tag": "input",
+     "type": "range",
+     "label": "Family Size\n2\n1\n6",
+     "value": "2",
+     "options": null
+    },
+    {
+     "tag": "select",
+     "type": "select-one",
+     "label": "Aggregate Deductible\n₹3 Lakh\n₹5 Lakh\n₹7 Lakh\n₹10 Lakh\n₹15 Lakh\n\nCumulative claims in a year must exceed this",
+     "value": "500000",
+     "options": [
+      "₹3 Lakh",
+      "₹5 Lakh",
+      "₹7 Lakh",
+      "₹10 Lakh",
+      "₹15 Lakh"
+     ]
+    },
+    {
+     "tag": "select",
+     "type": "select-one",
+     "label": "Super Top-Up Sum Insured\n₹10 Lakh\n₹25 Lakh\n₹50 Lakh\n₹1 Crore",
+     "value": "2500000",
+     "options": [
+      "₹10 Lakh",
+      "₹25 Lakh",
+      "₹50 Lakh",
+      "₹1 Crore"
+     ]
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "label": "Email address",
+     "value": "",
+     "options": null
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "url": "https://www.oquilia.com/calculators/insurance/claim-estimator",
+   "title": "Health Insurance Claim Amount Estimator — How Much Will Insurance Pay? | Oquilia",
+   "site": "oquilia.com",
+   "site_type": "news/calculator site",
+   "status": "included",
+   "date": "2026-12-28T04:14:43.345Z",
+   "text_source": "Chrome (Playwright) render, all DOM text incl. hidden sections",
+   "linked_from": "p82",
+   "fields": [
+    {
+     "tag": "input",
+     "type": "number",
+     "label": "₹",
+     "value": "400000",
+     "options": null
+    },
+    {
+     "tag": "input",
+     "type": "range",
+     "label": "Hospitalisation Days\n5 days",
+     "value": "5",
+     "options": null
+    },
+    {
+     "tag": "input",
+     "type": "number",
+     "label": "₹",
+     "value": "8000",
+     "options": null
+    },
+    {
+     "tag": "input",
+     "type": "number",
+     "label": "₹",
+     "value": "5000",
+     "options": null
+    },
+    {
+     "tag": "select",
+     "type": "select-one",
+     "label": "Surgery Type\nGeneral Surgery (Appendix, Hernia)\nCardiac Bypass Surgery\nJoint Replacement\nCataract Surgery\nCancer Surgery",
+     "value": "0",
+     "options": [
+      "General Surgery (Appendix, Hernia)",
+      "Cardiac Bypass Surgery",
+      "Joint Replacement",
+      "Cataract Surgery",
+      "Cancer Surgery",
+      "Angioplasty",
+      "C-Section Delivery",
+      "Other / Custom"
+     ]
+    },
+    {
+     "tag": "input",
+     "type": "range",
+     "label": "ICU Days\n0 days",
+     "value": "0",
+     "options": null
+    },
+    {
+     "tag": "input",
+     "type": "range",
+     "label": "Co-payment\n0%\n0%\n30%",
+     "value": "0",
+     "options": null
+    },
+    {
+     "tag": "input",
+     "type": "number",
+     "label": "₹",
+     "value": "0",
+     "options": null
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "label": "Email address",
+     "value": "",
+     "options": null
+    }
+   ]
+  }
+ ],
+ "quote_forms": [
+  {
+   "id": "p04",
+   "url": "https://www.godigit.com/health-insurance/top-up",
+   "site": "godigit.com",
+   "fields_needed": "pincode + mobile number"
+  },
+  {
+   "id": "p06",
+   "url": "https://www.manipalcigna.com/answers/how-do-top-up-and-super-top-up-health-insurance-plans-work",
+   "site": "manipalcigna.com",
+   "fields_needed": "name + mobile number"
+  },
+  {
+   "id": "p11",
+   "url": "https://jioinsure.in/health-insurance/super-top-up",
+   "site": "jioinsure.in",
+   "fields_needed": "mobile number"
+  },
+  {
+   "id": "p13",
+   "url": "https://acko.com/health-insurance/super-top-up-health-insurance",
+   "site": "acko.com",
+   "fields_needed": "age of eldest + phone + pincode ('Check prices')"
+  },
+  {
+   "id": "p20",
+   "url": "https://www.iffcotokio.co.in/health-insurance/super-top-up",
+   "site": "iffcotokio.co.in",
+   "fields_needed": "name + mobile + OTP ('VIEW PRICE')"
+  },
+  {
+   "id": "p26",
+   "url": "https://lifeinsurance.adityabirlacapital.com/articles/health-insurance/super-top-up-health-insurance-plan-and-its-benefits/",
+   "site": "adityabirlacapital.com",
+   "fields_needed": "name + phone (call-back form)"
+  },
+  {
+   "id": "p53",
+   "url": "https://www.adityabirlacapital.com/abcd/health-insurance/top-up-plans/super-top-up-plus-plan-b",
+   "site": "adityabirlacapital.com",
+   "fields_needed": "name + phone number"
+  },
+  {
+   "id": "p70",
+   "url": "https://Insurancedekho.com/health-insurance/manipalcigna/super-top-up-policy",
+   "site": "insurancedekho.com",
+   "fields_needed": "age, pincode, coverage, name"
+  },
+  {
+   "id": "p73",
+   "url": "https://www.insurancedekho.com/health-insurance/new-india/top-up-super-top-up-plan",
+   "site": "insurancedekho.com",
+   "fields_needed": "age, pincode, coverage, name"
+  },
+  {
+   "id": "p85",
+   "url": "https://www.insurancedekho.com:443/health-insurance/new-india/top-up-mediclaim-policy/wording",
+   "site": "insurancedekho.com",
+   "fields_needed": "age, pincode, coverage, name (on a policy-wording page)"
+  },
+  {
+   "id": "p90",
+   "url": "https://jioinsure.in/health-insurance/top-up",
+   "site": "jioinsure.in",
+   "fields_needed": "mobile number"
+  },
+  {
+   "id": "p17",
+   "url": "https://www.policybazaar.com/health-insurance/general-info/articles/should-you-buy-a-super-top-up-health-insurance-policy",
+   "site": "policybazaar.com",
+   "fields_needed": "name, email, mobile, family members (static HTML; browser visit refused)"
+  },
+  {
+   "id": "p31",
+   "url": "https://www.policybazaar.com/health-insurance/general-info/news/super-top-up-plan-by-new-india-assurance/",
+   "site": "policybazaar.com",
+   "fields_needed": "same Policybazaar form (static HTML; browser refused)"
+  },
+  {
+   "id": "p66",
+   "url": "https://www.policybazaar.com/health-insurance/articles/a-handbook-to-understand-top-up-and-super-top-up-plans",
+   "site": "policybazaar.com",
+   "fields_needed": "same Policybazaar form (static HTML; browser refused)"
+  },
+  {
+   "id": "p71",
+   "url": "https://policybazaar.com/insurance-companies/bajaj-allianz-health-insurance/top-up",
+   "site": "policybazaar.com",
+   "fields_needed": "same Policybazaar form (static HTML; browser refused)"
+  },
+  {
+   "id": "p72",
+   "url": "https://www.policybazaar.com/insurance-companies/united-india-health-insurance/super-top-up-health-plan/",
+   "site": "policybazaar.com",
+   "fields_needed": "same Policybazaar form (static HTML; browser refused)"
+  },
+  {
+   "id": "p74",
+   "url": "https://www.policybazaar.com/insurance-companies/max-bupa-health-insurance/top-up",
+   "site": "policybazaar.com",
+   "fields_needed": "same Policybazaar form (static HTML; browser refused)"
+  },
+  {
+   "id": "p75",
+   "url": "https://www.policybazaar.com/insurance-companies/national-health-insurance/super-top-up",
+   "site": "policybazaar.com",
+   "fields_needed": "same Policybazaar form (static HTML; browser refused)"
+  },
+  {
+   "id": "p76",
+   "url": "https://www.policybazaar.com/health-insurance/super-top-up",
+   "site": "policybazaar.com",
+   "fields_needed": "same Policybazaar form (static HTML; browser refused)"
+  },
+  {
+   "id": "p84",
+   "url": "https://www.policybazaar.com/health-insurance/top-up",
+   "site": "policybazaar.com",
+   "fields_needed": "same Policybazaar form (static HTML; browser refused)"
+  }
+ ],
+ "all_addresses": [
+  {
+   "id": "p01",
+   "url": "https://joinditto.in/articles/health-insurance/super-top-up-health-insurance",
+   "site": "joinditto.in",
+   "seen_at": [
+    [
+     1,
+     1
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:50:37Z",
+    "code": "200",
+    "final_url": "https://joinditto.in/articles/health-insurance/best-super-top-up-plans/"
+   },
+   "status": "included: guide"
+  },
+  {
+   "id": "p02",
+   "url": "https://www.hdfc.bank.in/health-and-accident-insurance/top-up",
+   "site": "hdfc.bank.in",
+   "seen_at": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:50:42Z",
+    "code": "200",
+    "final_url": "https://www.hdfc.bank.in/health-and-accident-insurance/top-up"
+   },
+   "status": "included: guide (also checked as calculator page)"
+  },
+  {
+   "id": "p03",
+   "url": "https://joinditto.in/articles/health-insurance/best-super-top-up-plans",
+   "site": "joinditto.in",
+   "seen_at": [
+    [
+     1,
+     3
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p04",
+   "url": "https://www.godigit.com/health-insurance/top-up",
+   "site": "godigit.com",
+   "seen_at": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     11
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     10
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:50:47Z",
+    "code": "200",
+    "final_url": "https://www.godigit.com/health-insurance/super-top-up-health-insurance"
+   },
+   "status": "included: guide (also checked as calculator page); page also has a quote form"
+  },
+  {
+   "id": "p05",
+   "url": "https://ackogeneralinsurance.freshdesk.com/support/solutions/articles/35000210857-how-does-super-top-up-health-insurance-work-",
+   "site": "freshdesk.com",
+   "seen_at": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:50:52Z",
+    "code": "200",
+    "final_url": "https://ackogeneralinsurance.freshdesk.com/support/solutions/articles/35000210857-how-does-super-top-up-health-insurance-work-"
+   },
+   "status": "included: guide"
+  },
+  {
+   "id": "p06",
+   "url": "https://www.manipalcigna.com/answers/how-do-top-up-and-super-top-up-health-insurance-plans-work",
+   "site": "manipalcigna.com",
+   "seen_at": [
+    [
+     1,
+     6
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:50:58Z",
+    "code": "200",
+    "final_url": "https://www.manipalcigna.com/answers/how-do-top-up-and-super-top-up-health-insurance-plans-work"
+   },
+   "status": "included: guide; page also has a quote form"
+  },
+  {
+   "id": "p07",
+   "url": "https://www.bajajfinserv.in/insurance/super-top-up-health-insurance",
+   "site": "bajajfinserv.in",
+   "seen_at": [
+    [
+     1,
+     7
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:51:03Z",
+    "code": "200",
+    "final_url": "https://www.bajajfinserv.in/insurance/super-top-up-health-insurance"
+   },
+   "status": "included: guide"
+  },
+  {
+   "id": "p08",
+   "url": "https://www.careinsurance.com/health-insurance/top-up-medical-insurance-policy",
+   "site": "careinsurance.com",
+   "seen_at": [
+    [
+     1,
+     8
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     4
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:51:08Z",
+    "code": "403",
+    "final_url": "https://www.careinsurance.com/health-insurance/top-up-medical-insurance-policy"
+   },
+   "status": "excluded: HTTP 403 (refused)"
+  },
+  {
+   "id": "p09",
+   "url": "https://www.manipalcigna.com/answers/top-up-and-super-top-up-health-insurance-plans-how-do-they-work",
+   "site": "manipalcigna.com",
+   "seen_at": [
+    [
+     1,
+     9
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p10",
+   "url": "https://www.pressreader.com/india/business-standard/20180425/282170766755713",
+   "site": "pressreader.com",
+   "seen_at": [
+    [
+     1,
+     10
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:51:13Z",
+    "code": "200",
+    "final_url": "https://www.pressreader.com/india/business-standard/20180425/282170766755713"
+   },
+   "status": "excluded: article text needs sign-in ('READ THIS ARTICLE'; 'This feature is currently not available in your region')"
+  },
+  {
+   "id": "p11",
+   "url": "https://jioinsure.in/health-insurance/super-top-up",
+   "site": "jioinsure.in",
+   "seen_at": [
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     6,
+     19
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:51:19Z",
+    "code": "200",
+    "final_url": "https://jioinsure.in/health-insurance/super-top-up"
+   },
+   "status": "included: guide (also checked as calculator page); page also has a quote form"
+  },
+  {
+   "id": "p12",
+   "url": "https://newsable.asianetnews.com/pr-spot/super-top-up-health-insurance-affordable-way-to-increase-coverage-articleshow-ppx0xk4",
+   "site": "asianetnews.com",
+   "seen_at": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     13
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:51:24Z",
+    "code": "200",
+    "final_url": "https://newsable.asianetnews.com/pr-spot/super-top-up-health-insurance-affordable-way-to-increase-coverage-articleshow-ppx0xk4"
+   },
+   "status": "included: guide"
+  },
+  {
+   "id": "p13",
+   "url": "https://acko.com/health-insurance/super-top-up-health-insurance",
+   "site": "acko.com",
+   "seen_at": [
+    [
+     1,
+     13
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     4,
+     15
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:51:30Z",
+    "code": "200",
+    "final_url": "https://www.acko.com/health-insurance/super-top-up-health-insurance/"
+   },
+   "status": "included: guide; page also has a quote form"
+  },
+  {
+   "id": "p14",
+   "url": "https://www.nivabupa.com/health-insurance-articles/what-is-top-up-health-insurance-in-india-and-how-does-it-work.html",
+   "site": "nivabupa.com",
+   "seen_at": [
+    [
+     1,
+     14
+    ],
+    [
+     7,
+     15
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:51:35Z",
+    "code": "404",
+    "final_url": "https://www.nivabupa.com/health-insurance-articles/what-is-top-up-health-insurance-in-india-and-how-does-it-work.html"
+   },
+   "status": "excluded: HTTP 404"
+  },
+  {
+   "id": "p15",
+   "url": "https://deshgujarat.com/2024/11/29/why-super-top-up-health-insurance-is-essential-for-comprehensive-medical-coverage-in-india/",
+   "site": "deshgujarat.com",
+   "seen_at": [
+    [
+     1,
+     15
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:51:41Z",
+    "code": "200",
+    "final_url": "https://deshgujarat.com/2024/11/29/why-super-top-up-health-insurance-is-essential-for-comprehensive-medical-coverage-in-india/"
+   },
+   "status": "included: guide"
+  },
+  {
+   "id": "p16",
+   "url": "https://freefincal.com/?p=195368",
+   "site": "freefincal.com",
+   "seen_at": [
+    [
+     1,
+     16
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:51:46Z",
+    "code": "200",
+    "final_url": "https://freefincal.com/super-top-up-health-insurance-plans-in-india-faqs/"
+   },
+   "status": "included: guide (also checked as calculator page)"
+  },
+  {
+   "id": "p17",
+   "url": "https://www.policybazaar.com/health-insurance/general-info/articles/should-you-buy-a-super-top-up-health-insurance-policy",
+   "site": "policybazaar.com",
+   "seen_at": [
+    [
+     1,
+     17
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     12
+    ],
+    [
+     6,
+     18
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:51:51Z",
+    "code": "200",
+    "final_url": "https://www.policybazaar.com/health-insurance/general-info/articles/should-you-buy-a-super-top-up-health-insurance-policy/"
+   },
+   "status": "included: guide (also checked as calculator page); page also has a quote form"
+  },
+  {
+   "id": "p18",
+   "url": "https://policybazaar.com/health-insurance/general-info/articles/top-up-vs-super-top-up",
+   "site": "policybazaar.com",
+   "seen_at": [
+    [
+     1,
+     18
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     5,
+     14
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p19",
+   "url": "https://www.godigit.com/health-insurance-policy/super-top-up-health-insurance",
+   "site": "godigit.com",
+   "seen_at": [
+    [
+     2,
+     1
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p20",
+   "url": "https://www.iffcotokio.co.in/health-insurance/super-top-up",
+   "site": "iffcotokio.co.in",
+   "seen_at": [
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     7,
+     5
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:51:57Z",
+    "code": "200",
+    "final_url": "https://www.iffcotokio.co.in/health-insurance/super-top-up"
+   },
+   "status": "included: guide (also checked as calculator page); page also has a quote form"
+  },
+  {
+   "id": "p21",
+   "url": "https://joinditto.in/articles/health-insurance/what-is-top-up-in-health-insurance",
+   "site": "joinditto.in",
+   "seen_at": [
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:54:42Z",
+    "code": "200",
+    "final_url": "https://joinditto.in/articles/health-insurance/top-up-health-insurance/"
+   },
+   "status": "opened (calculator list): article; no calculator"
+  },
+  {
+   "id": "p22",
+   "url": "https://www.bajajfinserv.in/hindi/insurance/super-top-up-health-insurance",
+   "site": "bajajfinserv.in",
+   "seen_at": [
+    [
+     2,
+     4
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:54:48Z",
+    "code": "200",
+    "final_url": "https://www.bajajfinserv.in/hindi/insurance/super-top-up-health-insurance"
+   },
+   "status": "excluded: not English (Hindi)"
+  },
+  {
+   "id": "p23",
+   "url": "https://assets.thehansindia.com/life-style/what-is-deductible-in-super-top-up-health-insurance-999167",
+   "site": "thehansindia.com",
+   "seen_at": [
+    [
+     2,
+     7
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:52:02Z",
+    "code": "200",
+    "final_url": "https://assets.thehansindia.com/life-style/what-is-deductible-in-super-top-up-health-insurance-999167"
+   },
+   "status": "included: guide"
+  },
+  {
+   "id": "p24",
+   "url": "https://www.careinsurance.com/blog/insurance-guide-articles/what-is-top-up-in-health-insurance-benefits-and-differences",
+   "site": "careinsurance.com",
+   "seen_at": [
+    [
+     2,
+     8
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:57:50Z",
+    "code": "403",
+    "final_url": "https://www.careinsurance.com/blog/insurance-guide-articles/what-is-top-up-in-health-insurance-benefits-and-differences"
+   },
+   "status": "excluded: HTTP 403 (refused)"
+  },
+  {
+   "id": "p25",
+   "url": "https://www.bajajgeneralinsurance.com/download-documents/news/nov-2025/28.11.2025_Outlook-Money.pdf",
+   "site": "bajajgeneralinsurance.com",
+   "seen_at": [
+    [
+     2,
+     9
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     7,
+     13
+    ]
+   ],
+   "fetch": null,
+   "status": "excluded: PDF (not opened)"
+  },
+  {
+   "id": "p26",
+   "url": "https://lifeinsurance.adityabirlacapital.com/articles/health-insurance/super-top-up-health-insurance-plan-and-its-benefits/",
+   "site": "adityabirlacapital.com",
+   "seen_at": [
+    [
+     2,
+     10
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:52:12Z",
+    "code": "200",
+    "final_url": "https://lifeinsurance.adityabirlacapital.com/articles/health-insurance/super-top-up-health-insurance-plan-and-its-benefits/"
+   },
+   "status": "included: guide; page also has a quote form"
+  },
+  {
+   "id": "p27",
+   "url": "https://freefincal.com/faq-super-top-up-health-insurance-policy/",
+   "site": "freefincal.com",
+   "seen_at": [
+    [
+     2,
+     11
+    ],
+    [
+     4,
+     13
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p28",
+   "url": "https://godigit.com/health-insurance/super-top-up-health-insurance.amp.html",
+   "site": "godigit.com",
+   "seen_at": [
+    [
+     2,
+     14
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p29",
+   "url": "https://www.bajajgeneralinsurance.com/blog/health-insurance-articles/what-is-deductible-in-super-top-up.html",
+   "site": "bajajgeneralinsurance.com",
+   "seen_at": [
+    [
+     2,
+     17
+    ],
+    [
+     5,
+     12
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:52:07Z",
+    "code": "410",
+    "final_url": "https://www.bajajgeneralinsurance.com/blog/health-insurance-articles/what-is-deductible-in-super-top-up.html"
+   },
+   "status": "excluded: HTTP 410"
+  },
+  {
+   "id": "p30",
+   "url": "https://www.axismaxlife.com/blog/health-insurance/top-up-in-health-insurance",
+   "site": "axismaxlife.com",
+   "seen_at": [
+    [
+     2,
+     18
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:52:17Z",
+    "code": "404",
+    "final_url": "https://www.axismaxlife.com/blog/health-insurance/top-up-in-health-insurance"
+   },
+   "status": "excluded: HTTP 404"
+  },
+  {
+   "id": "p31",
+   "url": "https://www.policybazaar.com/health-insurance/general-info/news/super-top-up-plan-by-new-india-assurance/",
+   "site": "policybazaar.com",
+   "seen_at": [
+    [
+     2,
+     19
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     16
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:55:09Z",
+    "code": "200",
+    "final_url": "https://www.policybazaar.com/health-insurance/general-info/news/super-top-up-plan-by-new-india-assurance/"
+   },
+   "status": "quote form, not a calculator"
+  },
+  {
+   "id": "p32",
+   "url": "https://www.bajajfinserv.in/insurance/topup-vs-super-topup",
+   "site": "bajajfinserv.in",
+   "seen_at": [
+    [
+     3,
+     1
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p33",
+   "url": "https://www.nivabupa.com/health-insurance-articles/super-top-up-vs-top-up-health-insurance.html",
+   "site": "nivabupa.com",
+   "seen_at": [
+    [
+     3,
+     3
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:57:55Z",
+    "code": "200",
+    "final_url": "https://www.nivabupa.com/health-insurance-articles.html"
+   },
+   "status": "excluded: redirects to the articles index, not the article"
+  },
+  {
+   "id": "p34",
+   "url": "https://www.tataaig.com/health-insurance/top-up-vs-super-top-up-health-insurance",
+   "site": "tataaig.com",
+   "seen_at": [
+    [
+     3,
+     4
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:52:22Z",
+    "code": "200",
+    "final_url": "https://www.tataaig.com/health-insurance/top-up-vs-super-top-up-health-insurance"
+   },
+   "status": "included: guide"
+  },
+  {
+   "id": "p35",
+   "url": "https://www.acko.com/health-insurance/blogs/difference-between-super-top-up-and-top-up-health-insurance/",
+   "site": "acko.com",
+   "seen_at": [
+    [
+     3,
+     5
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p36",
+   "url": "https://www.careinsurance.com/health-insurance/top-up-vs-super-top-up",
+   "site": "careinsurance.com",
+   "seen_at": [
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:54:37Z",
+    "code": "403",
+    "final_url": "https://www.careinsurance.com/health-insurance/top-up-vs-super-top-up"
+   },
+   "status": "excluded: HTTP 403 (refused)"
+  },
+  {
+   "id": "p37",
+   "url": "https://www.beshak.org/insurance/health-insurance/articles/top-up-vs-super-top-up-plan/",
+   "site": "beshak.org",
+   "seen_at": [
+    [
+     3,
+     7
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:52:28Z",
+    "code": "200",
+    "final_url": "https://www.beshak.org/insurance/health-insurance/articles/top-up-vs-super-top-up-plan/"
+   },
+   "status": "included: guide"
+  },
+  {
+   "id": "p38",
+   "url": "https://joinditto.in/articles/health-insurance/difference-between-top-up-and-super-top-up-health-insurance/",
+   "site": "joinditto.in",
+   "seen_at": [
+    [
+     3,
+     8
+    ],
+    [
+     5,
+     11
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p39",
+   "url": "https://joinditto.in/articles/health-insurance/top-up-super-topup-in-health-insurance",
+   "site": "joinditto.in",
+   "seen_at": [
+    [
+     3,
+     9
+    ],
+    [
+     7,
+     11
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:54:53Z",
+    "code": "200",
+    "final_url": "https://joinditto.in/articles/health-insurance/difference-between-top-up-and-super-top-up-health-insurance/"
+   },
+   "status": "opened (calculator list): article; no calculator"
+  },
+  {
+   "id": "p40",
+   "url": "https://joinditto.in/articles/health-insurance/top-up-vs-super-top-up-vs-high-sum-insured-in-health-insurance/",
+   "site": "joinditto.in",
+   "seen_at": [
+    [
+     3,
+     10
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p41",
+   "url": "https://www.hdfcergo.com/blogs/health-insurance/difference-between-top-up-and-super-top-up-health-plans",
+   "site": "hdfcergo.com",
+   "seen_at": [
+    [
+     3,
+     11
+    ],
+    [
+     5,
+     8
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:52:33Z",
+    "code": "200",
+    "final_url": "https://www.hdfcergo.com/blogs/health-insurance/difference-between-top-up-and-super-top-up-health-plans"
+   },
+   "status": "included: guide"
+  },
+  {
+   "id": "p42",
+   "url": "https://acko.com/health-insurance/top-up-vs-super-top-up-plan",
+   "site": "acko.com",
+   "seen_at": [
+    [
+     3,
+     13
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p43",
+   "url": "https://nivabupa.com/health-insurance-articles/top-up-vs-super-top-up-health-insurance.html",
+   "site": "nivabupa.com",
+   "seen_at": [
+    [
+     3,
+     14
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:58:14Z",
+    "code": "000",
+    "final_url": "https://nivabupa.com/health-insurance-articles/top-up-vs-super-top-up-health-insurance.html"
+   },
+   "status": "excluded: does not open: TLS certificate does not match nivabupa.com"
+  },
+  {
+   "id": "p44",
+   "url": "https://hackmd.io/@indiainvestments/BJEzJFBHu",
+   "site": "hackmd.io",
+   "seen_at": [
+    [
+     3,
+     16
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:52:39Z",
+    "code": "200",
+    "final_url": "https://hackmd.io/@indiainvestments/BJEzJFBHu"
+   },
+   "status": "included: guide"
+  },
+  {
+   "id": "p45",
+   "url": "https://www.business-standard.com/finance/personal-finance/super-top-ups-in-health-insurance-match-deductible-with-base-sum-insured-125112000972_1.html",
+   "site": "business-standard.com",
+   "seen_at": [
+    [
+     3,
+     17
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:52:45Z",
+    "code": "200",
+    "final_url": "https://www.business-standard.com/finance/personal-finance/super-top-ups-in-health-insurance-match-deductible-with-base-sum-insured-125112000972_1.html"
+   },
+   "status": "included: guide"
+  },
+  {
+   "id": "p46",
+   "url": "https://www.manipalcigna.com/answers/what-is-the-difference-between-top-up-and-super-top-up-health-insurance",
+   "site": "manipalcigna.com",
+   "seen_at": [
+    [
+     3,
+     18
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p47",
+   "url": "https://www.bajajfinservhealth.in/articles/super-top-up-vs-top-up-health-insurance-plans",
+   "site": "bajajfinservhealth.in",
+   "seen_at": [
+    [
+     3,
+     19
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:52:50Z",
+    "code": "404",
+    "final_url": "https://www.bajajfinservhealth.in/articles/super-top-up-vs-top-up-health-insurance-plans"
+   },
+   "status": "excluded: HTTP 404"
+  },
+  {
+   "id": "p48",
+   "url": "https://www.outlookmoney.com/personal-finance/top-up-vs-super-top-up-the-add-on-most-people-get-wrong",
+   "site": "outlookmoney.com",
+   "seen_at": [
+    [
+     3,
+     20
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:52:55Z",
+    "code": "200",
+    "final_url": "https://www.outlookmoney.com/personal-finance/top-up-vs-super-top-up-the-add-on-most-people-get-wrong"
+   },
+   "status": "included: guide"
+  },
+  {
+   "id": "p49",
+   "url": "https://lemonn.co.in/blog/glossary/super-top-up-health-plan/",
+   "site": "lemonn.co.in",
+   "seen_at": [
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     15
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:53:01Z",
+    "code": "404",
+    "final_url": "https://lemonn.co.in/blog/glossary/super-top-up-health-plan/"
+   },
+   "status": "excluded: HTTP 404"
+  },
+  {
+   "id": "p50",
+   "url": "https://freefincal.com/super-top-up-health-insurance-policy/",
+   "site": "freefincal.com",
+   "seen_at": [
+    [
+     4,
+     5
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p51",
+   "url": "https://www.adityabirlacapital.com/abc-of-money/super-top-up-health-insurance",
+   "site": "adityabirlacapital.com",
+   "seen_at": [
+    [
+     4,
+     6
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p52",
+   "url": "https://bajajallianz.com/blog/?p=11638",
+   "site": "bajajallianz.com",
+   "seen_at": [
+    [
+     4,
+     7
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:53:06Z",
+    "code": "404",
+    "final_url": "https://www.bajajgeneralinsurance.com/blog/?p=11638"
+   },
+   "status": "excluded: redirects to bajajgeneralinsurance.com, HTTP 404"
+  },
+  {
+   "id": "p53",
+   "url": "https://www.adityabirlacapital.com/abcd/health-insurance/top-up-plans/super-top-up-plus-plan-b",
+   "site": "adityabirlacapital.com",
+   "seen_at": [
+    [
+     4,
+     8
+    ],
+    [
+     7,
+     14
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:55:03Z",
+    "code": "200",
+    "final_url": "https://www.adityabirlacapital.com/abcd/health-insurance/top-up-plans/super-top-up-plus-plan-b"
+   },
+   "status": "quote form, not a calculator"
+  },
+  {
+   "id": "p54",
+   "url": "https://joinditto.in/articles/health-insurance/super-top-up-health-insurance-review/",
+   "site": "joinditto.in",
+   "seen_at": [
+    [
+     4,
+     17
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p55",
+   "url": "https://www.finnovate.in/learn/blog/top-up-vs-super-top-up-health-insurance",
+   "site": "finnovate.in",
+   "seen_at": [
+    [
+     4,
+     18
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:53:12Z",
+    "code": "200",
+    "final_url": "https://www.finnovate.in/learn/blog/top-up-vs-super-top-up-health-insurance"
+   },
+   "status": "included: guide"
+  },
+  {
+   "id": "p56",
+   "url": "https://www.coverfox.com/health-insurance/articles/what-are-the-additional-benefits-of-super-top-up-health-insurance",
+   "site": "coverfox.com",
+   "seen_at": [
+    [
+     4,
+     19
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:53:17Z",
+    "code": "403",
+    "final_url": "https://www.coverfox.com/health-insurance/articles/what-are-the-additional-benefits-of-super-top-up-health-insurance"
+   },
+   "status": "excluded: HTTP 403 (refused)"
+  },
+  {
+   "id": "p57",
+   "url": "https://joinditto.in/articles/health-insurance/niva-bupa-health-recharge/",
+   "site": "joinditto.in",
+   "seen_at": [
+    [
+     5,
+     2
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p58",
+   "url": "https://www.nivabupa.com/health-insurance-articles/health-insurance-plan-deductible-simple-explanation.html",
+   "site": "nivabupa.com",
+   "seen_at": [
+    [
+     5,
+     4
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:58:37Z",
+    "code": "404",
+    "final_url": "https://www.nivabupa.com/health-insurance-articles/health-insurance-plan-deductible-simple-explanation.html"
+   },
+   "status": "excluded: HTTP 404"
+  },
+  {
+   "id": "p59",
+   "url": "https://www.bajajgeneralinsurance.com/hindi/blog/health-insurance-articles/what-is-deductible-in-super-top-up.html",
+   "site": "bajajgeneralinsurance.com",
+   "seen_at": [
+    [
+     5,
+     5
+    ],
+    [
+     7,
+     17
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:55:15Z",
+    "code": "410",
+    "final_url": "https://www.bajajgeneralinsurance.com/hindi/blog/health-insurance-articles/what-is-deductible-in-super-top-up.html"
+   },
+   "status": "excluded: HTTP 410; Hindi"
+  },
+  {
+   "id": "p60",
+   "url": "https://www.careinsurance.com/buy-top-up-medical-insurance-policy.html",
+   "site": "careinsurance.com",
+   "seen_at": [
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     12
+    ],
+    [
+     7,
+     9
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:54:05Z",
+    "code": "403",
+    "final_url": "https://www.careinsurance.com/buy-top-up-medical-insurance-policy.html"
+   },
+   "status": "excluded: HTTP 403 (refused)"
+  },
+  {
+   "id": "p61",
+   "url": "https://indiainvestments.gitbook.io/faqs/insurance/top-up-vs-super-top-up",
+   "site": "gitbook.io",
+   "seen_at": [
+    [
+     5,
+     9
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:53:22Z",
+    "code": "200",
+    "final_url": "https://www.indiainvestments.wiki/faqs/insurance/top-up-vs-super-top-up/"
+   },
+   "status": "included: guide"
+  },
+  {
+   "id": "p62",
+   "url": "https://bajajallianz.com/blog/?p=11662",
+   "site": "bajajallianz.com",
+   "seen_at": [
+    [
+     5,
+     10
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:58:00Z",
+    "code": "404",
+    "final_url": "https://www.bajajgeneralinsurance.com/blog/?p=11662"
+   },
+   "status": "excluded: redirects to bajajgeneralinsurance.com, HTTP 404"
+  },
+  {
+   "id": "p63",
+   "url": "https://www.bajajgeneralinsurance.com/malayalam/blog/health-insurance-articles/what-is-deductible-in-super-top-up.html",
+   "site": "bajajgeneralinsurance.com",
+   "seen_at": [
+    [
+     5,
+     16
+    ]
+   ],
+   "fetch": null,
+   "status": "excluded: not opened: Malayalam-language folder (not English); site's English pages gone"
+  },
+  {
+   "id": "p64",
+   "url": "https://bajajallianz.com/gujarati/blog/health-insurance-articles/what-is-deductible-in-super-top-up.html",
+   "site": "bajajallianz.com",
+   "seen_at": [
+    [
+     5,
+     17
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:58:19Z",
+    "code": "410",
+    "final_url": "https://www.bajajgeneralinsurance.com/gujarati/blog/health-insurance-articles/what-is-deductible-in-super-top-up.html"
+   },
+   "status": "excluded: Gujarati folder; redirects to bajajgeneralinsurance.com, HTTP 410"
+  },
+  {
+   "id": "p65",
+   "url": "https://www.manipalcigna.com/faqs/gst/-/categories/37837",
+   "site": "manipalcigna.com",
+   "seen_at": [
+    [
+     5,
+     18
+    ]
+   ],
+   "fetch": null,
+   "status": "not opened: guide list only, and its site already has a page in the sample"
+  },
+  {
+   "id": "p66",
+   "url": "https://www.policybazaar.com/health-insurance/articles/a-handbook-to-understand-top-up-and-super-top-up-plans",
+   "site": "policybazaar.com",
+   "seen_at": [
+    [
+     6,
+     2
+    ],
+    [
+     8,
+     3
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:53:28Z",
+    "code": "200",
+    "final_url": "https://www.policybazaar.com/health-insurance/articles/a-handbook-to-understand-top-up-and-super-top-up-plans/"
+   },
+   "status": "quote form, not a calculator"
+  },
+  {
+   "id": "p67",
+   "url": "https://freefincal.com/super-top-up-health-insurance-plans-in-india-faqs/",
+   "site": "freefincal.com",
+   "seen_at": [
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:53:33Z",
+    "code": "200",
+    "final_url": "https://freefincal.com/super-top-up-health-insurance-plans-in-india-faqs/"
+   },
+   "status": "opened (calculator list): same final page as p16"
+  },
+  {
+   "id": "p68",
+   "url": "https://www.careinsurance.com/te/health-insurance/top-up-medical-insurance-policy",
+   "site": "careinsurance.com",
+   "seen_at": [
+    [
+     6,
+     7
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:53:38Z",
+    "code": "403",
+    "final_url": "https://www.careinsurance.com/te/health-insurance/top-up-medical-insurance-policy"
+   },
+   "status": "excluded: HTTP 403 (refused)"
+  },
+  {
+   "id": "p69",
+   "url": "https://sum.money/in/health-insurance-calculator/",
+   "site": "sum.money",
+   "seen_at": [
+    [
+     6,
+     8
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:53:44Z",
+    "code": "200",
+    "final_url": "https://sum.money/in/health-insurance-calculator/"
+   },
+   "status": "included: calculator"
+  },
+  {
+   "id": "p70",
+   "url": "https://Insurancedekho.com/health-insurance/manipalcigna/super-top-up-policy",
+   "site": "insurancedekho.com",
+   "seen_at": [
+    [
+     6,
+     9
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:53:49Z",
+    "code": "200",
+    "final_url": "https://www.insurancedekho.com:443/health-insurance/manipalcigna/super-top-up-policy"
+   },
+   "status": "quote form, not a calculator"
+  },
+  {
+   "id": "p71",
+   "url": "https://policybazaar.com/insurance-companies/bajaj-allianz-health-insurance/top-up",
+   "site": "policybazaar.com",
+   "seen_at": [
+    [
+     6,
+     10
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:53:54Z",
+    "code": "200",
+    "final_url": "https://www.policybazaar.com/insurance-companies/bajaj-allianz-health-insurance/top-up/"
+   },
+   "status": "quote form, not a calculator"
+  },
+  {
+   "id": "p72",
+   "url": "https://www.policybazaar.com/insurance-companies/united-india-health-insurance/super-top-up-health-plan/",
+   "site": "policybazaar.com",
+   "seen_at": [
+    [
+     6,
+     11
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:54:00Z",
+    "code": "200",
+    "final_url": "https://www.policybazaar.com/insurance-companies/united-india-health-insurance/super-top-up/"
+   },
+   "status": "quote form, not a calculator"
+  },
+  {
+   "id": "p73",
+   "url": "https://www.insurancedekho.com/health-insurance/new-india/top-up-super-top-up-plan",
+   "site": "insurancedekho.com",
+   "seen_at": [
+    [
+     6,
+     13
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:54:10Z",
+    "code": "200",
+    "final_url": "https://www.insurancedekho.com/health-insurance/new-india/top-up-super-top-up-plan"
+   },
+   "status": "quote form, not a calculator"
+  },
+  {
+   "id": "p74",
+   "url": "https://www.policybazaar.com/insurance-companies/max-bupa-health-insurance/top-up",
+   "site": "policybazaar.com",
+   "seen_at": [
+    [
+     6,
+     14
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:54:16Z",
+    "code": "200",
+    "final_url": "https://www.policybazaar.com/insurance-companies/max-bupa-health-insurance/top-up/"
+   },
+   "status": "quote form, not a calculator"
+  },
+  {
+   "id": "p75",
+   "url": "https://www.policybazaar.com/insurance-companies/national-health-insurance/super-top-up",
+   "site": "policybazaar.com",
+   "seen_at": [
+    [
+     6,
+     15
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:54:21Z",
+    "code": "200",
+    "final_url": "https://www.policybazaar.com/insurance-companies/national-health-insurance/super-top-up/"
+   },
+   "status": "quote form, not a calculator"
+  },
+  {
+   "id": "p76",
+   "url": "https://www.policybazaar.com/health-insurance/super-top-up",
+   "site": "policybazaar.com",
+   "seen_at": [
+    [
+     6,
+     16
+    ],
+    [
+     8,
+     14
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:54:26Z",
+    "code": "200",
+    "final_url": "https://www.policybazaar.com/health-insurance/super-top-up/"
+   },
+   "status": "quote form, not a calculator"
+  },
+  {
+   "id": "p77",
+   "url": "https://www.coverfox.com/health-insurance/articles/why-should-you-buy-a-super-top-up-health-insurance",
+   "site": "coverfox.com",
+   "seen_at": [
+    [
+     6,
+     17
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:54:32Z",
+    "code": "403",
+    "final_url": "https://www.coverfox.com/health-insurance/articles/why-should-you-buy-a-super-top-up-health-insurance"
+   },
+   "status": "excluded: HTTP 403 (refused)"
+  },
+  {
+   "id": "p78",
+   "url": "https://bajajallianz.com/blog/health-insurance-articles/what-is-super-top-up-health-insurance.html",
+   "site": "bajajallianz.com",
+   "seen_at": [
+    [
+     7,
+     12
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:54:58Z",
+    "code": "410",
+    "final_url": "https://www.bajajgeneralinsurance.com/blog/health-insurance-articles/what-is-super-top-up-health-insurance.html"
+   },
+   "status": "excluded: HTTP 410"
+  },
+  {
+   "id": "p79",
+   "url": "https://www.bajajfinserv.in/top-up-health-insurance",
+   "site": "bajajfinserv.in",
+   "seen_at": [
+    [
+     8,
+     2
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:55:20Z",
+    "code": "200",
+    "final_url": "https://www.bajajfinserv.in/insurance/top-up-health-insurance"
+   },
+   "status": "opened (calculator list): article; links to a premium calculator elsewhere, none on page"
+  },
+  {
+   "id": "p80",
+   "url": "https://www.bajajfinserv.in/kannada/top-up-health-insurance",
+   "site": "bajajfinserv.in",
+   "seen_at": [
+    [
+     8,
+     4
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:55:25Z",
+    "code": "200",
+    "final_url": "https://www.bajajfinserv.in/insurance/top-up-health-insurance"
+   },
+   "status": "opened (calculator list): redirects to same page as p79"
+  },
+  {
+   "id": "p81",
+   "url": "https://www.bajajfinserv.in/insurance/top-up-health-insurance",
+   "site": "bajajfinserv.in",
+   "seen_at": [
+    [
+     8,
+     5
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:55:31Z",
+    "code": "200",
+    "final_url": "https://www.bajajfinserv.in/insurance/top-up-health-insurance"
+   },
+   "status": "opened (calculator list): redirects to same page as p79"
+  },
+  {
+   "id": "p82",
+   "url": "https://www.oquilia.com/calculators/insurance/top-up",
+   "site": "oquilia.com",
+   "seen_at": [
+    [
+     8,
+     6
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:55:36Z",
+    "code": "200",
+    "final_url": "https://www.oquilia.com/calculators/insurance/top-up"
+   },
+   "status": "included: calculator"
+  },
+  {
+   "id": "p83",
+   "url": "https://navi.com/blog/?p=8081",
+   "site": "navi.com",
+   "seen_at": [
+    [
+     8,
+     7
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:55:42Z",
+    "code": "200",
+    "final_url": "https://navi.com/blog/?p=8081"
+   },
+   "status": "opened (calculator list): article about using a top-up premium calculator; no calculator on page"
+  },
+  {
+   "id": "p84",
+   "url": "https://www.policybazaar.com/health-insurance/top-up",
+   "site": "policybazaar.com",
+   "seen_at": [
+    [
+     8,
+     9
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:55:47Z",
+    "code": "200",
+    "final_url": "https://www.policybazaar.com/health-insurance/top-up/"
+   },
+   "status": "quote form, not a calculator"
+  },
+  {
+   "id": "p85",
+   "url": "https://www.insurancedekho.com:443/health-insurance/new-india/top-up-mediclaim-policy/wording",
+   "site": "insurancedekho.com",
+   "seen_at": [
+    [
+     8,
+     10
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:55:53Z",
+    "code": "200",
+    "final_url": "https://www.insurancedekho.com:443/health-insurance/new-india/top-up-mediclaim-policy/wording"
+   },
+   "status": "quote form, not a calculator"
+  },
+  {
+   "id": "p86",
+   "url": "https://www.policybazaar.com/health-insurance/individual-health-insurance/articles/top-up-your-medical-insurance/",
+   "site": "policybazaar.com",
+   "seen_at": [
+    [
+     8,
+     11
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:55:58Z",
+    "code": "200",
+    "final_url": "https://www.policybazaar.com/health-insurance/top-up/"
+   },
+   "status": "opened (calculator list): redirects to same page as p84"
+  },
+  {
+   "id": "p87",
+   "url": "https://www.icicilombard.com/blogs/health-insurance/hi/top-up-health-insurance-premium-calculator",
+   "site": "icicilombard.com",
+   "seen_at": [
+    [
+     8,
+     12
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:56:04Z",
+    "code": "403",
+    "final_url": "https://www.icicilombard.com/blogs/health-insurance/hi/top-up-health-insurance-premium-calculator"
+   },
+   "status": "excluded: HTTP 403 (refused)"
+  },
+  {
+   "id": "p88",
+   "url": "https://www.icicilombard.com/health-insurance/health-booster/blogs/top-up-health-insurance-premium-calculator",
+   "site": "icicilombard.com",
+   "seen_at": [
+    [
+     8,
+     13
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:56:09Z",
+    "code": "403",
+    "final_url": "https://www.icicilombard.com/health-insurance/health-booster/blogs/top-up-health-insurance-premium-calculator"
+   },
+   "status": "excluded: HTTP 403 (refused)"
+  },
+  {
+   "id": "p89",
+   "url": "https://www.bajajallianz.com/tamil/health-insurance-plans/top-up-health-insurance.html",
+   "site": "bajajallianz.com",
+   "seen_at": [
+    [
+     8,
+     15
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:56:14Z",
+    "code": "200",
+    "final_url": "https://www.bajajgeneralinsurance.com/tamil/health-insurance-plans/top-up-health-insurance.html"
+   },
+   "status": "excluded: not English (Tamil)"
+  },
+  {
+   "id": "p90",
+   "url": "https://jioinsure.in/health-insurance/top-up",
+   "site": "jioinsure.in",
+   "seen_at": [
+    [
+     8,
+     16
+    ]
+   ],
+   "fetch": {
+    "time": "2026-12-28T03:56:20Z",
+    "code": "200",
+    "final_url": "https://jioinsure.in/health-insurance/top-up"
+   },
+   "status": "quote form, not a calculator"
+  }
+ ]
+}

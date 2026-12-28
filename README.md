@@ -54,8 +54,9 @@ Two separate readings of each policy are recorded and reconciled on a blackboard
 | Policy data | 384 checks of consistency, file hashes, pages and word-for-word quotes |
 | AI tools given the policy and the full history | 4 tools, 12 timelines each, every payout right on the first try |
 | The same tools asked the way a family member might, without the earlier bill | 8 replies: the first payout given is always the lower one; 7 mention earlier bills somewhere, 1 does not |
+| Public guides and calculators, marked by two separate readers | 23 guides: 12 explain that smaller bills add up, 4 show a ₹0 bill raising a later payout. 4 calculators: none asks for earlier bills |
 
-The last rows shaped the product. The sum is not hard once the facts are known. Our hypothesis is that the fact most easily left out is a bill that paid nothing, so the calculator asks for it. We have not tested that with real policyholders. Methods, raw answers and limits are in [eval](eval).
+The last rows shaped the product. The sum is not hard once the facts are known. Our hypothesis is that the fact most easily left out is a bill that paid nothing, so the calculator asks for it. We have not tested that with real policyholders. Methods, raw answers and limits are in [eval](eval) and [research/pages](research/pages).
 
 Insurer illustrations are published reference examples. Matching them shows consistency with those examples, not complete policy correctness, legal entitlement or an actual settlement.
 
@@ -79,6 +80,7 @@ npm run simulate -- packages/engine/examples/sbi-pro.policy.json packages/engine
 | [packages/knowledge](packages/knowledge) | policy readings on the blackboard: ingest, challenge, resolve, export, revise |
 | [data](data) | policy rules with clauses and pages, printed examples, the separate reference model |
 | [eval](eval) | questions, frozen answers, raw replies and scores |
+| [research/pages](research/pages) | what public guides and calculators say, with every quote |
 | [docs/CONTRACT.md](docs/CONTRACT.md) | the ten rules everything follows |
 
 **Adding a plan** starts with one JSON file in `data/policies` with a quote and page for each rule. `data/check.py` refuses it if a quote is not on its page.
