@@ -1,0 +1,14 @@
+{
+  "item": "deductibleReset",
+  "value": "policy_period",
+  "by": "lead",
+  "note": "The wording sets a three-year period; the brochure line is about annual plans.",
+  "quotes": [
+    {
+      "sourceId": "fx-wording",
+      "page": 2,
+      "section": "4",
+      "quote": "The deductible is restored at the start of each new Policy Period of three years."
+    }
+  ]
+}

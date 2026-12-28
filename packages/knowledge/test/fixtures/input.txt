@@ -1,0 +1,14 @@
+Made-up policy text for tests. It is not any insurer's wording.
+=== fx-wording page 1 ===
+Sample Top-Up Policy Wording
+1. Sum Insured. The Sum Insured is the maximum total liability of the Company for all claims during a Policy Year.
+2. Policy Year means a period of twelve months beginning on the start date or any anniversary of it.
+=== fx-wording page 2 ===
+3. Deductible. The deductible applies to the aggregate of all admissible claims in a Policy Period.
+4. The deductible is restored at the start of each new Policy Period of three years.
+5. The Sum Insured is restored in full at the start of every Policy Year.
+=== fx-wording page 3 ===
+6. A claim belongs to the Policy Year in which the date of admission falls.
+7. Cumulative bonus: at the end of each claim free Policy Year the Sum Insured is increased by ten percent.
+=== fx-brochure page 1 ===
+Sample Top-Up at a glance. The deductible is restored every Policy Year for annual plans.

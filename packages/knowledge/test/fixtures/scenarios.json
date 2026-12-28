@@ -1,0 +1,83 @@
+{
+  "cases": [
+    {
+      "id": "one-year",
+      "scenario": {
+        "policyId": "fixture-plan",
+        "start": "2026-01-01",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "A",
+            "admission": "2026-02-01",
+            "eligible": 150000
+          },
+          {
+            "id": "B",
+            "admission": "2026-06-01",
+            "eligible": 300000
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-years",
+      "scenario": {
+        "policyId": "fixture-plan",
+        "start": "2026-01-01",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "A",
+            "admission": "2026-02-01",
+            "eligible": 150000
+          },
+          {
+            "id": "B",
+            "admission": "2027-03-01",
+            "eligible": 300000
+          }
+        ]
+      }
+    },
+    {
+      "id": "new-term",
+      "scenario": {
+        "policyId": "fixture-plan",
+        "start": "2026-01-01",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "A",
+            "admission": "2026-02-01",
+            "eligible": 150000
+          },
+          {
+            "id": "B",
+            "admission": "2029-03-01",
+            "eligible": 300000
+          }
+        ]
+      }
+    },
+    {
+      "id": "cover-out",
+      "scenario": {
+        "policyId": "fixture-plan",
+        "start": "2026-01-01",
+        "sumInsured": 500000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "A",
+            "admission": "2026-02-01",
+            "eligible": 900000
+          }
+        ]
+      }
+    }
+  ]
+}

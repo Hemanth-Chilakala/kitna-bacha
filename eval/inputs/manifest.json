@@ -1,0 +1,108 @@
+{
+  "tool": "pdftotext version 24.02.0",
+  "marker": "[A worked numeric example was removed here.]",
+  "sources": {
+    "hdfc-wording": {
+      "pdfSha256": "eb4984bd31cc9b855cbf6772cb8d0e2176f3dbec6604c5b5144df9367d419d6c",
+      "pages": 35,
+      "cuts": 0
+    },
+    "hdfc-faq": {
+      "pdfSha256": "c74a1956645d01c12c159a9f0362bb9059e62bf8a662be95ec5c2b626d8fca75",
+      "pages": 24,
+      "cuts": 2
+    },
+    "care-enhance": {
+      "pdfSha256": "cac3d77cbd7fd3e518433844c14f905598f1b0e14d844875bf66fde406e0abab",
+      "pages": 49,
+      "cuts": 4
+    },
+    "sbi-super-top-up": {
+      "pdfSha256": "075d04b6e1395ad03788a6b3bc491922be71503d752e976cfdac5b795ace29b6",
+      "pages": 22,
+      "cuts": 2
+    }
+  },
+  "files": {
+    "hdfc-medisure-super-top-up.txt": {
+      "sources": [
+        "hdfc-wording",
+        "hdfc-faq"
+      ],
+      "sha256": "f7854a48721ec62c78982b08c5e9da629c1672944b18710147524f27ddaab7eb",
+      "bytes": 151269
+    },
+    "care-supreme-enhance-plan-a.txt": {
+      "sources": [
+        "care-enhance"
+      ],
+      "sha256": "62ae5757e0376a49130ac3f42817b0a0d512aa3c6d73fec283c65d01fccc0d01",
+      "bytes": 155140
+    },
+    "sbi-super-top-up.txt": {
+      "sources": [
+        "sbi-super-top-up"
+      ],
+      "sha256": "dc2aef3ae94724355b13f8dca19da6618244fd9ad1156c6246c2caab645d295b",
+      "bytes": 132076
+    }
+  },
+  "cuts": [
+    {
+      "sourceId": "hdfc-faq",
+      "page": 1,
+      "label": "Introduction, 'For Example' (Rs 2 lakhs existing cover, Rs 8 lakhs top-up)",
+      "removedChars": 864,
+      "removedSha256": "c6d3573634dfb65aba1529d276cd78e95bea476ee64999c2c13a3174cd835968"
+    },
+    {
+      "sourceId": "hdfc-faq",
+      "page": 3,
+      "label": "ILLUSTRATION: three claims against a Rs 2,00,000 aggregate deductible, text and table",
+      "removedChars": 1002,
+      "removedSha256": "b305d64181aada9fc38b8d007625b67c7fe05ff823eb79c542c4ac0ab25980a9"
+    },
+    {
+      "sourceId": "care-enhance",
+      "page": 29,
+      "label": "Plan B sub-limit example (Rs. 50,000)",
+      "removedChars": 371,
+      "removedSha256": "2657f922b4da7e267e6b659b862d4910937a0fc8efcab94861a641851a91c9f5"
+    },
+    {
+      "sourceId": "care-enhance",
+      "page": 29,
+      "label": "6.1.7 Illustration I (Plan A), cases 1-3: heading and table",
+      "removedChars": 512,
+      "removedSha256": "b99cba852b367c690dbe68704f2a841ebc8b8786ff518d3db325de58733d17a3"
+    },
+    {
+      "sourceId": "care-enhance",
+      "page": 29,
+      "label": "6.1.7 Illustration I (Plan A), last cells of case 3 that the text extraction places after the Illustration II heading",
+      "removedChars": 14,
+      "removedSha256": "cf4ea34544585522c76bb58414d199608dcf6458d6a193e733f964381791eca3"
+    },
+    {
+      "sourceId": "care-enhance",
+      "page": 30,
+      "label": "Illustration II (Plan B), (III): room rent and cataract examples; the notes after it are kept",
+      "removedChars": 1124,
+      "removedSha256": "93a85b08ee8c03570a4d97a25ff031d4a592ceed089d15e23beab395d76eb324"
+    },
+    {
+      "sourceId": "sbi-super-top-up",
+      "page": 20,
+      "label": "Section 7, Illustration: Application of Deductible, claims table; Notes 1-3 after it are kept",
+      "removedChars": 753,
+      "removedSha256": "f59a4bb38611a6fe9b01c93d78ef1d8e6d1fe24b351f1c34f175647df479b5b2"
+    },
+    {
+      "sourceId": "sbi-super-top-up",
+      "page": 20,
+      "label": "Section 7, Illustration: Application of Deductible, table heading that the text extraction places after the notes",
+      "removedChars": 170,
+      "removedSha256": "91657183b62af6d837d6f7ba97df6609accf1f4f900494f697cbc032c1d78062"
+    }
+  ]
+}

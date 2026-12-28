@@ -1,0 +1,28 @@
+{
+  "id": "fixture-plan",
+  "insurer": "Sample Insurance (made up)",
+  "product": "Sample Top-Up",
+  "plan": null,
+  "uin": "FIXTURE",
+  "sources": [
+    { "id": "fx-wording", "title": "Sample wording", "url": "", "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "retrieved": "2026-12-28" },
+    { "id": "fx-brochure", "title": "Sample brochure", "url": "", "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "retrieved": "2026-12-28" }
+  ],
+  "termYears": 3,
+  "coverReset": "policy_year",
+  "deductibleScope": "aggregate",
+  "deductibleReset": "policy_term",
+  "options": { "sumInsured": [500000], "deductible": [200000], "complete": false },
+  "coverAdditions": [
+    { "kind": "claim_free_bonus", "summary": "Cover grows after a claim-free year.", "clauses": [
+      { "sourceId": "fx-wording", "page": 3, "section": "7", "quote": "at the end of each claim free Policy Year the Sum Insured is increased by ten percent" } ] }
+  ],
+  "clauses": {
+    "coverLimit": [ { "sourceId": "fx-wording", "page": 1, "section": "1", "quote": "The Sum Insured is the maximum total liability of the Company for all claims during a Policy Year." } ],
+    "coverReset": [ { "sourceId": "fx-wording", "page": 2, "section": "5", "quote": "The Sum Insured is restored in full at the start of every Policy Year." } ],
+    "deductibleScope": [ { "sourceId": "fx-wording", "page": 2, "section": "3", "quote": "The deductible applies to the aggregate of all admissible claims in a Policy Period." } ],
+    "deductibleReset": [ { "sourceId": "fx-wording", "page": 2, "section": "4", "quote": "The deductible is restored at the start of each new Policy Period of three years." } ],
+    "claimDate": [ { "sourceId": "fx-wording", "page": 3, "section": "6", "quote": "A claim belongs to the Policy Year in which the date of admission falls." } ]
+  },
+  "notes": []
+}

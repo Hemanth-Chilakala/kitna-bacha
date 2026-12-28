@@ -1,0 +1,22 @@
+{
+  "policyId": "fixture-plan",
+  "reader": "reader-1",
+  "rules": {
+    "coverLimit": { "value": "aggregate", "confidence": 0.9, "quotes": [
+      { "sourceId": "fx-wording", "page": 1, "section": "1", "quote": "The Sum Insured is the maximum total liability of the Company for all claims during a Policy Year." },
+      { "sourceId": "fx-wording", "page": 2, "section": "1", "quote": "maximum total liability of the Company for all claims" } ] },
+    "coverReset": { "value": "policy_year", "confidence": 0.9, "quotes": [
+      { "sourceId": "fx-wording", "page": 2, "section": "5", "quote": "The Sum Insured is restored in full at the start of every Policy Year." } ] },
+    "deductibleScope": { "value": "aggregate", "confidence": 0.9, "quotes": [
+      { "sourceId": "fx-wording", "page": 2, "section": "3", "quote": "The deductible applies to the aggregate of all admissible claims in a Policy Period." } ] },
+    "deductibleReset": { "value": "policy_period", "confidence": 0.8, "quotes": [
+      { "sourceId": "fx-wording", "page": 2, "section": "4", "quote": "The deductible is restored at the start of each new Policy Period of three years." } ] },
+    "claimDate": { "value": "admission", "confidence": 0.7, "quotes": [
+      { "sourceId": "fx-wording", "page": 3, "section": "6", "quote": "A claim belongs to the Policy Year in which the date of admission falls." } ] }
+  },
+  "coverAdditions": [
+    { "kind": "claim_free_bonus", "summary": "Cover grows after a claim-free year.", "confidence": 0.8, "quotes": [
+      { "sourceId": "fx-wording", "page": 3, "section": "7", "quote": "at the end of each claim free Policy Year the Sum Insured is increased by ten percent" } ] }
+  ],
+  "openQuestions": [ { "rule": "claimDate", "question": "Does a stay that runs across an anniversary belong to the year of admission?" } ]
+}
