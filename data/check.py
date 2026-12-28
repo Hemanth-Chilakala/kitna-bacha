@@ -250,6 +250,42 @@ def check_cases(policies, referee):
             check(cav == c.get("caveats", {}), "%s: stored caveats equal the referee model" % w)
 
 
+def check_supplement(policies):
+    """data/supplement.json: facts added beside the frozen policy files. Returns its clauses for the quote check."""
+    path = os.path.join(DATA, "supplement.json")
+    if not os.path.exists(path):
+        report("SKIP", "supplement.json not present")
+        return []
+    sup = load(path)
+    refs = []
+    for pid, t in sorted(sup.get("termYearsOffered", {}).items()):
+        w = "supplement termYearsOffered %s" % pid
+        pol = policies.get(pid)
+        if not check(pol is not None, "%s: policy id exists" % w):
+            continue
+        years = t.get("years")
+        check(isinstance(years, list) and years and years == sorted(set(years)) and all(y in (1, 2, 3) for y in years),
+              "%s: years are sorted, unique and 1, 2 or 3" % w)
+        check(isinstance(years, list) and pol["termYears"] in years,
+              "%s: frozen termYears %s is among the offered years %s" % (w, pol["termYears"], years))
+        check(isinstance(t.get("why"), str) and t["why"].strip() != "", "%s: says why" % w)
+        if check_clause(w, t.get("clause"), {s["id"] for s in pol["sources"]}):
+            refs.append((w, t["clause"]))
+    for i, c in enumerate(sup.get("corrections", [])):
+        w = "supplement corrections[%d]" % i
+        pol = policies.get(c.get("policyId"))
+        if not check(pol is not None, "%s: policy id %s exists" % (w, c.get("policyId"))):
+            continue
+        if not check(c.get("rule") in RULE_KEYS, "%s: rule %s is a RuleKey" % (w, c.get("rule"))):
+            continue
+        check(is_date(c.get("added")), "%s: added is a date" % w)
+        check(isinstance(c.get("is"), str) and c["is"].strip() != "" and c.get("is") != c.get("was"), "%s: gives a new label" % w)
+        labels = [x["section"] for x in pol["clauses"][c["rule"]] if x["page"] == c.get("page")]
+        check(c.get("was") in labels, "%s: 'was' (%s) is the label of a %s clause on p.%s of %s (labels there: %s)"
+              % (w, c.get("was"), c["rule"], c.get("page"), pol["id"], labels))
+    return refs
+
+
 def main():
     folder = sys.argv[1] if len(sys.argv) > 1 else None
     spec = importlib.util.spec_from_file_location("referee", os.path.join(DATA, "referee", "referee.py"))
@@ -268,6 +304,7 @@ def main():
         if check(os.path.exists(path), "examples/%s.json exists" % pid):
             check_example_file(path, policies, referee)
     check_cases(policies, referee)
+    supplement_refs = check_supplement(policies)
 
     sources = {}
     for p in policies.values():
@@ -296,6 +333,7 @@ def main():
             path = os.path.join(DATA, "examples", pid + ".json")
             if os.path.exists(path):
                 refs += [("examples/%s#%s" % (pid, e["id"]), e) for e in load(path)["examples"]]
+        refs += supplement_refs
         for where, c in refs:
             found = quote_found(pages, c["sourceId"], c["page"], c["quote"])
             label = "%s: quote on %s p.%d: \"%s\"" % (where, c["sourceId"], c["page"], c["quote"][:60])
