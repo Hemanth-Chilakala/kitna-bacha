@@ -1,0 +1,60 @@
+{
+  "about": "Every span removed from the reader inputs. A span starts at `start` and ends just before `end` (or at the end of the page when `end` is null), both on the stated PDF page, matched with any run of whitespace standing for any other. Spans on one page are removed in order. The policy: remove every worked numeric example of how a claim is paid or limited, keep rule sentences without amounts even when they sit next to an example, keep premium tables and option tables.",
+  "marker": "[A worked numeric example was removed here.]",
+  "files": {
+    "hdfc-medisure-super-top-up.txt": ["hdfc-wording", "hdfc-faq"],
+    "care-supreme-enhance-plan-a.txt": ["care-enhance"],
+    "sbi-super-top-up.txt": ["sbi-super-top-up"]
+  },
+  "cuts": [
+    {
+      "sourceId": "care-enhance", "page": 29, "label": "Plan B sub-limit example (Rs. 50,000)",
+      "start": "For example- if the Policy specifies a sub-limit",
+      "end": "The Deductible shall be applied on per claim"
+    },
+    {
+      "sourceId": "care-enhance", "page": 29, "label": "6.1.7 Illustration I (Plan A), cases 1-3: heading and table",
+      "start": "Illustration for applicability of Deductible in the same Policy Year:",
+      "end": "Illustration II (Applicable for Plan B)"
+    },
+    {
+      "sourceId": "care-enhance", "page": 29, "label": "6.1.7 Illustration I (Plan A), last cells of case 3 that the text extraction places after the Illustration II heading",
+      "start": "3 25,00,000",
+      "end": "(I)"
+    },
+    {
+      "sourceId": "care-enhance", "page": 30, "label": "Illustration II (Plan B), (III): room rent and cataract examples; the notes after it are kept",
+      "start": "Illustration for applicability of Deductible in the same Policy Year:",
+      "end": "Note:"
+    },
+    {
+      "sourceId": "hdfc-faq", "page": 1, "label": "Introduction, 'For Example' (Rs 2 lakhs existing cover, Rs 8 lakhs top-up)",
+      "start": "For Example: If you have an existing health insurance cover",
+      "end": "A simple and affordable solution"
+    },
+    {
+      "sourceId": "hdfc-faq", "page": 3, "label": "ILLUSTRATION: three claims against a Rs 2,00,000 aggregate deductible, text and table",
+      "start": "ILLUSTRATION",
+      "end": "Add on"
+    },
+    {
+      "sourceId": "sbi-super-top-up", "page": 20, "label": "Section 7, Illustration: Application of Deductible, claims table; Notes 1-3 after it are kept",
+      "start": "Illustration: Application of Deductible",
+      "end": "Note:"
+    },
+    {
+      "sourceId": "sbi-super-top-up", "page": 20, "label": "Section 7, Illustration: Application of Deductible, table heading that the text extraction places after the notes",
+      "start": "Deductible Working for both the Plans is explained below:",
+      "end": "Madhya Pradesh,"
+    }
+  ],
+  "kept": [
+    { "sourceId": "care-enhance", "page": 29, "what": "6.1.6 Plan A (i) and (ii), the rule sentences just before Illustration I" },
+    { "sourceId": "care-enhance", "page": 30, "what": "Notes after Illustration II: no amounts" },
+    { "sourceId": "care-enhance", "page": 47, "what": "Annexure VI, Benefit / Premium illustration No. 1: premium amounts, no claim" },
+    { "sourceId": "care-enhance", "page": 48, "what": "Annexure VI, Benefit / Premium illustration No. 2: premium amounts, no claim" },
+    { "sourceId": "hdfc-faq", "page": 3, "what": "Table of deductibles and the sums insured sold with each" },
+    { "sourceId": "hdfc-faq", "page": 16, "what": "Premium charts, pages 16 to 19" },
+    { "sourceId": "sbi-super-top-up", "page": 20, "what": "Notes 1 to 3 under the illustration. They state rules in words and contain no amounts; note 3 says which plan pays more." }
+  ]
+}
