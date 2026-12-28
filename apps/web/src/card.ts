@@ -3,6 +3,7 @@ import type { PolicyConfig, StayResult } from "./types.ts";
 import type { AppState } from "./scenario.ts";
 import { rs, words } from "./format.ts";
 import { dedShare, split } from "./ui/Bar.tsx";
+import { policyName } from "./ui/Proof.tsx";
 
 const W = 1200, H = 630;
 const SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif';
@@ -39,7 +40,7 @@ export function drawCard(state: AppState, policy: PolicyConfig, next: StayResult
   g.fillStyle = C.ink; g.font = `600 64px ${SERIF}`; g.fillText("Kitna Bacha?", 72, 118);
   g.fillStyle = C.ink2; g.font = `28px ${SANS}`; g.fillText("What will my next hospital bill cost me?", 72, 162);
   g.font = `24px ${SANS}`;
-  g.fillText(`${policy.insurer} ${policy.product}${policy.plan ? ` ${policy.plan}` : ""} · cover ₹${words(sc.sumInsured)} · deductible ₹${words(sc.deductible)}`, 72, 214);
+  g.fillText(`${policyName(policy)} · cover ₹${words(sc.sumInsured)} · deductible ₹${words(sc.deductible)}`, 72, 214, W - 144);
 
   const known = next.payout !== null && next.deductibleBefore !== null && next.coverBefore !== null;
   const x = 72, y = 300, w = W - 144, h = 64;
@@ -73,8 +74,8 @@ export function drawCard(state: AppState, policy: PolicyConfig, next: StayResult
   g.fillText(known ? rs(next.coverBefore!) : "?", x + w, y + h + 62); g.textAlign = "left";
 
   g.fillStyle = C.ink; g.font = `600 34px ${SANS}`;
-  const line = known ? `A ₹${words(state.next.eligible)} bill now would pay ${rs(next.payout!)}` : "Next bill: cannot say from the documents";
-  g.fillText(line, x, 500);
+  const line = known ? `A ₹${words(state.next.eligible)} bill now would pay ${next.mayAdd.length ? "at least " : ""}${rs(next.payout!)}` : "Next bill: cannot say from the documents";
+  g.fillText(line, x, 500, w);
   g.fillStyle = C.ink2; g.font = `20px ${SANS}`;
   g.fillText("Eligible amounts. Not advice. Not affiliated with any insurer.", x, 540);
   g.textAlign = "right"; g.fillText(url, x + w, 540); g.textAlign = "left";

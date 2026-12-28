@@ -1,23 +1,54 @@
-// Screenshots for visual review: node tests/shots.mjs <baseUrl> <outDir> [tag]
+// Screenshots for review: node tests/shots.mjs <baseUrl> <outDir>
 import { chromium } from "@playwright/test";
-const [base = "http://127.0.0.1:4173/", out = "/tmp/shots", tag = "r"] = process.argv.slice(2);
+import { writeFile } from "node:fs/promises";
+const [base = "http://127.0.0.1:4173/", out = "/tmp/shots"] = process.argv.slice(2);
 const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
-for (const scheme of ["light", "dark"]) {
-  for (const width of [360, 768, 1280]) {
-    const ctx = await browser.newContext({ viewport: { width, height: 800 }, colorScheme: scheme, deviceScaleFactor: 1, reducedMotion: "reduce" });
-    const page = await ctx.newPage();
-    await page.goto(base);
-    await page.screenshot({ path: `${out}/${tag}-${width}-${scheme}-1top.png` });
-    await page.getByRole("button", { name: "₹1 lakh", exact: true }).click();
-    await page.getByRole("button", { name: "Take away the March bill" }).waitFor();
-    await page.locator(".opening").screenshot({ path: `${out}/${tag}-${width}-${scheme}-2quiz.png` });
-    await page.screenshot({ path: `${out}/${tag}-${width}-${scheme}-3full.png`, fullPage: true });
-    await page.locator(".pay-big").click();
-    await page.waitForTimeout(200);
-    await page.screenshot({ path: `${out}/${tag}-${width}-${scheme}-4proof.png` });
-    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
-    console.log(scheme, width, "scrollWidth", sw);
-    await ctx.close();
+const sizes = [{ name: "phone", width: 390, height: 844 }, { name: "desktop", width: 1280, height: 800 }];
+for (const scheme of ["light", "dark"]) for (const s of sizes) {
+  const ctx = await browser.newContext({ viewport: { width: s.width, height: s.height }, colorScheme: scheme, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  const shot = (n) => page.screenshot({ path: `${out}/${s.name}-${scheme}-${n}.png` });
+  await page.goto(base);
+  await shot("01-opening-before");
+  if (scheme === "dark" && s.name === "desktop") { /* dark: only key screens */ }
+  await page.getByRole("button", { name: "₹1 lakh", exact: true }).click();
+  await page.getByRole("button", { name: "Take away the March bill" }).waitFor();
+  await page.waitForTimeout(150);
+  await shot("02-opening-after");
+  await page.getByRole("button", { name: "Take away the March bill" }).click();
+  await page.waitForTimeout(150);
+  await shot("03-opening-without-march");
+  await page.getByRole("button", { name: "Try it with your own bills" }).click();
+  await page.waitForTimeout(300);
+  await shot("04-simulator");
+  const slider = page.getByRole("slider").nth(1);
+  await slider.focus();
+  for (let i = 0; i < 5; i++) await page.keyboard.press("PageUp");
+  await page.waitForTimeout(200);
+  await page.locator(".changed").scrollIntoViewIfNeeded();
+  await shot("05-moved-across-anniversary");
+  await page.locator(".pay-big").click();
+  await page.waitForTimeout(200);
+  await shot("06-proof");
+  await page.keyboard.press("Escape");
+  await page.locator(".two").scrollIntoViewIfNeeded();
+  await page.locator(".two").screenshot({ path: `${out}/${s.name}-${scheme}-07-two-plans.png` });
+  await page.getByRole("button", { name: "Make a card image" }).click();
+  await page.locator(".card-preview").waitFor();
+  await page.locator(".share").screenshot({ path: `${out}/${s.name}-${scheme}-08-share.png` });
+  if (scheme === "light" && s.name === "desktop") {
+    const b64 = await page.evaluate(() => {
+      const img = document.querySelector(".card-preview");
+      const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext("2d").drawImage(img, 0, 0); return c.toDataURL("image/png").split(",")[1];
+    });
+    await writeFile(`${out}/share-card.png`, Buffer.from(b64, "base64"));
   }
+  const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+  console.log(scheme, s.name, "scrollWidth", sw, errors.length ? errors : "no errors");
+  await ctx.close();
 }
 await browser.close();

@@ -1,6 +1,6 @@
 // App state, defaults and the share-link codec (strictly validated).
 import type { IsoDate, PolicyConfig, Rupees, Scenario, Stay } from "./types.ts";
-import { POLICIES, PRINTED, getPolicy, validate } from "./engine-adapter.ts";
+import { EXAMPLES, POLICIES, getPolicy, validate } from "./engine-adapter.ts";
 import { addDays, anniversary, isIsoDate } from "./dates.ts";
 
 export interface NextBill { eligible: Rupees; date: IsoDate }
@@ -30,14 +30,13 @@ export function defaultState(): AppState {
 }
 
 export function sbiState(policyId: string): AppState {
-  const p = PRINTED.sbiPage20;
-  return {
-    scenario: {
-      policyId, start: p.start, sumInsured: p.sumInsured, deductible: p.deductible,
-      stays: p.claims.map((c, i) => ({ id: `s${i + 1}`, admission: c.admission, eligible: c.eligible })),
-    },
-    next: { eligible: 2 * L, date: "2023-03-01" },
-  };
+  const ex = policyId === EXAMPLES.sbiPro.scenario.policyId ? EXAMPLES.sbiPro : EXAMPLES.sbiPlus;
+  return { scenario: structuredClone(ex.scenario), next: { eligible: 2 * L, date: "2023-03-01" } };
+}
+
+/** Cover amounts sold with this deductible, when the document pairs them. */
+export function coverOptions(policy: PolicyConfig, deductible: Rupees): readonly Rupees[] {
+  return policy.options.pairs?.find((p) => p.deductible === deductible)?.sumInsured ?? policy.options.sumInsured;
 }
 
 /** Pick the offered option closest to the wanted amount. */
@@ -49,14 +48,17 @@ export function nearest(options: readonly Rupees[], want: Rupees): Rupees {
 
 export function switchPolicy(state: AppState, policy: PolicyConfig): AppState {
   const s = state.scenario;
-  return {
-    ...state,
-    scenario: {
-      ...s, policyId: policy.id,
-      sumInsured: nearest(policy.options.sumInsured, s.sumInsured),
-      deductible: nearest(policy.options.deductible, s.deductible),
-    },
-  };
+  // Where the document lists every amount sold, snap to it. Otherwise keep what the user typed.
+  if (!policy.options.complete) return { ...state, scenario: { ...s, policyId: policy.id } };
+  const deductible = nearest(policy.options.deductible, s.deductible);
+  return { ...state, scenario: { ...s, policyId: policy.id, deductible, sumInsured: nearest(coverOptions(policy, deductible), s.sumInsured) } };
+}
+
+/** Change the deductible, keeping the cover sold with it where the document pairs them. */
+export function withDeductible(state: AppState, policy: PolicyConfig, deductible: Rupees): AppState {
+  const s = state.scenario;
+  const sumInsured = policy.options.complete ? nearest(coverOptions(policy, deductible), s.sumInsured) : s.sumInsured;
+  return { ...state, scenario: { ...s, deductible, sumInsured } };
 }
 
 export function newStayId(stays: readonly Stay[]): string {
@@ -115,7 +117,7 @@ export function decodeState(hash: string): AppState | null {
   if (typeof r.p !== "string") return null;
   const policy = getPolicy(r.p);
   if (!policy || !isIsoDate(r.s) || !isAmount(r.c) || !isAmount(r.d)) return null;
-  if (!policy.options.sumInsured.includes(r.c) || !policy.options.deductible.includes(r.d)) return null;
+  if (r.c < 1 || r.d < 1) return null;
   const latest = anniversary(r.s, 10);
   if (!Array.isArray(r.b) || r.b.length > MAX_STAYS) return null;
   const stays: Stay[] = [];
