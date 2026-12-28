@@ -20,11 +20,11 @@ for (const pair of FALLBACKS) {
     expect(await width(page)).toBeLessThanOrEqual(320);
     await page.getByRole("button", { name: "₹2.5 lakh", exact: true }).click();
     expect(await width(page)).toBeLessThanOrEqual(320);
-    await page.getByRole("button", { name: "Try it with your own bills" }).click();
+    await page.locator(".opening").getByRole("button", { name: "Work out my own" }).click();
     expect(await width(page)).toBeLessThanOrEqual(320);
-    await page.getByRole("radio", { name: /Another super top-up/ }).check();
-    await page.getByRole("radio", { name: "3 years", exact: true }).check();
-    await page.getByRole("radio", { name: "I’m not sure" }).check();
+    await page.locator(".sim").getByRole("radio", { name: /Other super top-ups/ }).check();
+    await page.locator(".sim").getByRole("radio", { name: "3 years", exact: true }).check();
+    await page.locator(".sim").getByRole("radio", { name: "I’m not sure" }).check();
     expect(await width(page)).toBeLessThanOrEqual(320);
     await ctx.close();
   });

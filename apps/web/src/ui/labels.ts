@@ -1,9 +1,9 @@
 import type { PolicyConfig, Stay, StayResult } from "../types.ts";
-import { rs, rsWords } from "../format.ts";
+import { grouped, rs } from "../format.ts";
 import { isIsoDate, showDate } from "../dates.ts";
 
 /** Stays are numbered in admission order, as the engine takes them. */
-export function numbering(stays: readonly Stay[]): Map<string, number> {
+export function numbering(stays: readonly { id: string; admission: string }[]): Map<string, number> {
   const sorted = stays.map((s, i) => ({ s, i })).sort((a, b) => (a.s.admission < b.s.admission ? -1 : a.s.admission > b.s.admission ? 1 : a.i - b.i));
   return new Map(sorted.map(({ s }, i) => [s.id, i + 1]));
 }
@@ -16,43 +16,53 @@ export function plainReason(reason: string | null, names: Map<string, number>): 
     .replace(/\b\d{4}-\d{2}-\d{2}\b/g, (d) => (isIsoDate(d) ? showDate(d) : d));
 }
 
-/** What happened to the rupees of one bill. Contract rule 8: "paid" is not "the whole bill was paid". */
-export function statusLine(r: StayResult, eligible: number): string {
+/**
+ * What happened to the rupees of one bill. Contract rule 8: "paid" is not "the whole bill was paid".
+ * countsForNext: whether the same deductible period is still running on the next bill's date.
+ */
+export function statusLine(r: StayResult, eligible: number, countsForNext: boolean): string {
   const ded = r.deductibleUsed ?? 0;
   const notPaid = r.notPaid ?? 0;
-  const more = r.mayAdd.length ? " It could be more: see the working." : "";
+  const more = r.mayAdd.length ? " Additional cover may apply: see the working." : "";
   switch (r.status) {
     case "paid":
       return ded > 0
-        ? `${rs(ded)} went towards the deductible. The policy paid the other ${rs(eligible - ded)}.`
-        : "The deductible was already used up, so the policy paid all of it.";
+        ? `${rs(ded)} went towards the deductible. The super top-up paid the other ${rs(eligible - ded)}.`
+        : "The deductible was already used up, so the super top-up paid all of it.";
     case "part_paid":
-      return `Cover ran out. ${ded > 0 ? `${rs(ded)} went towards the deductible and ` : ""}${rs(notPaid - ded)} was over the cover left.${more}`;
-    case "below_deductible": return "Paid ₹0. All of it went towards the deductible, so it still counts for the next bill.";
-    case "cover_exhausted": return `Paid ₹0. The cover for this policy year was already used up.${more}`;
+      return `Base cover ran out. ${ded > 0 ? `${rs(ded)} went towards the deductible and ` : ""}${rs(notPaid - ded)} was over the base cover left.${more}`;
+    case "below_deductible":
+      return countsForNext
+        ? "Paid ₹0. All of it went towards the deductible, which is still running on the next bill’s date, so it counts for the next bill."
+        : "Paid ₹0. All of it went towards the deductible for its period. That period has ended by the next bill’s date.";
+    case "cover_exhausted": return `Paid ₹0. The base cover for this policy year was already used up.${more}`;
     case "cannot_say": return "Cannot say.";
   }
 }
 
-/** "₹2,50,000", or "At least ₹2,50,000" when a bonus or refill could add to it (contract rule 9). */
+/** "₹2,50,000", or "Base calculation: ₹2,50,000" when a bonus or refill could add to it (contract rule 9). */
 export function payText(r: StayResult): string {
   if (r.payout === null) return "Cannot say";
-  return r.mayAdd.length ? `At least ${rs(r.payout)}` : rs(r.payout);
+  return r.mayAdd.length ? `Base calculation: ${rs(r.payout)}` : rs(r.payout);
 }
 
-export function payWords(r: StayResult): string {
-  if (r.payout === null) return "cannot say";
-  return r.mayAdd.length ? `at least ${rsWords(r.payout)}` : rsWords(r.payout);
+/** Exact rupees for screen readers and the dock: "2,50,000 rupees". */
+export function sayExact(n: number): string {
+  return `${grouped(n)} rupees`;
 }
 
-/** Totals that include an "at least" payout are "at least" too. */
-export function totalText(rs_: readonly StayResult[], total: number | null): string {
+/** Totals that include a base-calculation payout say so too. */
+export function totalText(results: readonly StayResult[], total: number | null): string {
   if (total === null) return "Cannot say";
-  return rs_.some((r) => r.mayAdd.length) ? `At least ${rs(total)}` : rs(total);
+  return results.some((r) => r.mayAdd.length) ? `Base calculation: ${rs(total)}` : rs(total);
 }
 
 export function resetWords(p: PolicyConfig): string {
   return p.deductibleReset === "policy_year"
     ? "Deductible starts again every policy year."
     : `Deductible starts again every ${p.termYears} years; cover refills every year.`;
+}
+
+export function hasDischarge(s: Stay): boolean {
+  return s.discharge !== undefined;
 }

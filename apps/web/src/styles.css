@@ -5,7 +5,7 @@
 @font-face { font-family: "KB Serif"; src: url("./fonts/NotoSerif-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "KB Serif"; src: url("./fonts/NotoSerif-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "KB Serif"; src: url("./fonts/NotoSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-/* Kitna Bacha? Calm paper, two dyes: haldi for what you pay first, neel for what the policy pays. */
+/* Kitna Bacha? Calm paper, two dyes: haldi for the deductible (paid by you or other cover), neel for what the super top-up pays. */
 :root {
   --paper: #f6f1e7; --surface: #fffcf5; --field: #ffffff; --ink: #1d2133; --ink-2: #4b4f60;
   --rule: #ddd2bd; --line: #8f8775;
@@ -361,7 +361,8 @@ section + section { border-top: 1px solid var(--rule); margin-top: 28px; }
   .plans legend { font-size: .95rem; }
   .plan { padding: 8px 10px; gap: 8px; align-items: center; min-height: 48px; }
   .plan input { margin: 0; }
-  .plan .plan-prod, .plan .plan-rule { display: none; }
+  /* Hidden on small screens but still read out with the radio. */
+  .plan .plan-prod, .plan .plan-rule { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .plan-name { font-size: .92rem; line-height: 1.25; }
   .plan-detail { display: block; font-size: .85rem; color: var(--ink-2); margin: -4px 0 12px; }
 }
@@ -395,3 +396,38 @@ fieldset { min-width: 0; }
 .choice { overflow-wrap: anywhere; }
 .lab-ded, .lab-cov { white-space: normal; max-width: 50%; }
 .proof-head { background: var(--surface); z-index: 2; padding: 6px 0 8px; margin: -6px 0 4px; border-bottom: 1px solid var(--rule); }
+
+/* round 5 */
+.mode-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 4px; }
+.mode { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; cursor: pointer; font-weight: 600; }
+.mode.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.example-tag { font-size: .9rem; color: var(--ink-2); border-left: 4px solid var(--ded); padding-left: 10px; margin: 8px 0 0; }
+.example-badge { display: inline-block; font: 700 .75rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; background: var(--ded-track); color: var(--ded-ink); border: 1.5px solid var(--ded); border-radius: 999px; padding: 5px 10px; margin-bottom: 8px; }
+.step-no { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 .85rem/1 var(--sans); margin-right: 6px; vertical-align: 2px; }
+.step-h { margin-top: 1.4rem; }
+.row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.row2 > * { min-width: 0; }
+.heart { border: 2px solid var(--ded); background: var(--ded-track); border-radius: 16px; padding: 14px 16px; margin: 18px 0 8px; }
+.heart-step { font: 700 .8rem/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ded-ink); margin-bottom: 6px; }
+.heart-q legend { font: 600 1.2rem/1.35 var(--serif); margin-bottom: 6px; }
+.heart .ask-opt { background: var(--surface); }
+.heart .hint { color: var(--ink); }
+.waiting { border: 1.5px dashed var(--line); border-radius: 12px; padding: 14px; }
+.waiting-title { font: 600 1.15rem var(--serif); margin-bottom: 4px; }
+.limits { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 10px; font-size: .88rem; }
+.limits-title { font-weight: 700; margin-bottom: 4px; }
+.limits ul { padding-left: 1.1rem; margin: 0; color: var(--ink-2); }
+.limits li { margin-bottom: 3px; }
+.if-earlier { font-size: .9rem; border-left: 3px solid var(--ded); padding-left: 10px; margin: 10px 0 0; }
+.warn { font-size: .9rem; color: var(--sindoor); font-weight: 600; margin: 6px 0 0; }
+.written-date { font-weight: 600; color: var(--ink); }
+.q-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.dock-two { flex-direction: column; }
+.proof-reading { border-top: 2px solid var(--rule); padding-top: 10px; margin-top: 10px; }
+.stay .ask { margin-top: 10px; }
+/* Phone: questions first, then the result (the dock carries the numbers while editing). */
+@media (max-width: 959px) { .sim-grid { grid-template-areas: "setup" "stays" "side"; } }
+.field > label .term { white-space: normal; }
+/* The example is already filled in, so on a phone its result comes first. */
+@media (max-width: 959px) { .sim-grid.is-example { grid-template-areas: "side" "setup" "stays"; } }
+@media (max-width: 420px) { .mode { padding: 8px 12px; font-size: .92rem; } .mode-bar { gap: 6px; } }

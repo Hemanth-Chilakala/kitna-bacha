@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { EXAMPLES, getPolicy, simulate } from "../engine-adapter.ts";
-import { sbiState, type AppState } from "../scenario.ts";
+import { EXAMPLES, PRO_ID, policyFor, simulate } from "../engine-adapter.ts";
+import { sbiExampleDraft, type Draft } from "../draft.ts";
 import { rs, rsWords } from "../format.ts";
 import { showDate } from "../dates.ts";
 import { Bar } from "./Bar.tsx";
@@ -8,14 +8,15 @@ import { useProof } from "./Proof.tsx";
 import { payText, totalText } from "./labels.ts";
 
 const IDS = ["sbi-super-top-up-plus", "sbi-super-top-up-pro"] as const;
+const printedScenario = (id: string) => (id === EXAMPLES.sbiPro.scenario.policyId ? EXAMPLES.sbiPro : EXAMPLES.sbiPlus).scenario;
 
-export function TwoPlans({ onOpen }: { onOpen: (s: AppState) => void }) {
+export function TwoPlans({ onOpen }: { onOpen: (d: Draft) => void }) {
   const proof = useProof();
   const runs = useMemo(() => IDS.map((id) => {
-    const policy = getPolicy(id)!;
-    const st = sbiState(id);
+    const policy = policyFor(id, id === PRO_ID ? 3 : null)!;
+    const st = sbiExampleDraft(id);
     const printed = id === EXAMPLES.sbiPro.scenario.policyId ? EXAMPLES.sbiPro : EXAMPLES.sbiPlus;
-    return { id, policy, st, printed, res: simulate(policy, st.scenario) };
+    return { id, policy, st, printed, res: simulate(policy, printedScenario(id)) };
   }), []);
   const ex = { ...runs[0]!.printed, ...runs[0]!.printed.scenario, claims: runs[0]!.printed.scenario.stays };
   const third = ex.claims[2]!;
@@ -52,7 +53,7 @@ export function TwoPlans({ onOpen }: { onOpen: (s: AppState) => void }) {
                       <span className="tw-date">{showDate(c.admission)}<span className="tw-year"> · year {(sr.policyYear ?? 0) + 1}</span></span>
                       <span className="tw-bill">{rsWords(c.eligible)} bill</span>
                       <button type="button" className="tw-pay" onClick={() => proof({ title: `${r.policy.plan}: the ${showDate(c.admission)} bill`, result: sr, eligible: c.eligible, admission: c.admission, policy: r.policy, start: ex.start, sumInsured: ex.sumInsured, deductible: ex.deductible })}>
-                        pays {payText(sr).replace("At least", "at least")}<span className="sr-only">, see the working</span>
+                        pays {payText(sr).replace("Base calculation: ", "base calculation ")}<span className="sr-only">, see the working</span>
                       </button>
                     </li>
                   );

@@ -1,8 +1,10 @@
 // The one visual idea: a single bar with a gate in it.
-// Left of the gate is what you pay first (the deductible); right of it is what the policy can pay (the cover).
+// Left of the gate is the deductible, paid by you or other cover; right of it is the base cover the super top-up can pay.
 // Every bill pours in from the left. Whatever passes the gate is what the policy pays.
 import type { Rupees } from "../types.ts";
-import { say } from "../format.ts";
+import { grouped } from "../format.ts";
+
+const sayExact = (n: number) => `${grouped(n)} rupees`;
 
 export interface BarModel {
   deductible: Rupees;
@@ -38,9 +40,9 @@ const pct = (part: number, whole: number) => `${whole > 0 ? Math.max(0, Math.min
 export function describe(m: BarModel): string {
   if (m.dedLeft === null || m.coverLeft === null) return "Balances not known.";
   const s = split(m);
-  const parts = [`${say(m.dedLeft)} left to pay before the policy starts paying, out of ${say(m.deductible)}.`,
-    `${say(m.coverLeft)} of cover left, out of ${say(m.cover)}.`];
-  if (m.bill !== undefined) parts.push(`A bill of ${say(m.bill)}: ${say(s.toDed)} goes towards the deductible, the policy pays ${say(s.toCover)}${s.over ? `, ${say(s.over)} is above the cover` : ""}.`);
+  const parts = [`Deductible left: ${sayExact(m.dedLeft)} of ${sayExact(m.deductible)}, paid by you or other cover.`,
+    `Base cover left: ${sayExact(m.coverLeft)} of ${sayExact(m.cover)}.`];
+  if (m.bill !== undefined) parts.push(`A bill of ${sayExact(m.bill)}: ${sayExact(s.toDed)} goes towards the deductible, the super top-up pays ${sayExact(s.toCover)}${s.over ? `, ${sayExact(s.over)} is above the base cover` : ""}.`);
   return parts.join(" ");
 }
 
@@ -77,9 +79,9 @@ export function Bar({ model, size = "lg", label }: { model: BarModel; size?: "lg
 export function BarLegend() {
   return (
     <ul className="legend" aria-label="How to read the bar">
-      <li><span className="sw sw-ded" aria-hidden="true" />You pay first <small>(deductible)</small></li>
-      <li><span className="sw sw-gate" aria-hidden="true" />The policy starts paying</li>
-      <li><span className="sw sw-cov" aria-hidden="true" />The policy pays <small>(cover)</small></li>
+      <li><span className="sw sw-ded" aria-hidden="true" />Deductible: paid by you or other cover</li>
+      <li><span className="sw sw-gate" aria-hidden="true" />The super top-up starts paying</li>
+      <li><span className="sw sw-cov" aria-hidden="true" />The super top-up pays <small>(base cover)</small></li>
       <li><span className="sw sw-used" aria-hidden="true" />Used by earlier bills</li>
     </ul>
   );

@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
-import type { PolicyConfig, StayResult } from "../types.ts";
-import { encodeState, type AppState } from "../scenario.ts";
+import type { IsoDate, PolicyConfig, Rupees, StayResult } from "../types.ts";
+import { encodeDraft, type Draft } from "../draft.ts";
 import { SITE_HOST, cardFontsReady, drawCard } from "../card.ts";
 
-function shareUrl(state: AppState): string {
-  return `${location.origin}${location.pathname}#${encodeState(state)}`;
-}
+export const PRIVACY = "Nothing leaves your browser unless you share. A shared link contains your plan, amounts and hospital dates; anyone with the link can read them.";
 
-export function Share({ state, policy, next, alt }: { state: AppState; policy: PolicyConfig; next: StayResult; alt?: StayResult }) {
+export function Share(props: {
+  draft: Draft; policy: PolicyConfig; next: StayResult; date: IsoDate; eligible: Rupees; cover: Rupees; deductible: Rupees;
+  label?: string; alt?: { label: string; result: StayResult };
+}) {
   const [img, setImg] = useState<{ url: string; blob: Blob } | null>(null);
   const [msg, setMsg] = useState("");
-  const link = shareUrl(state);
+  const link = `${location.origin}${location.pathname}#${encodeDraft(props.draft)}`;
   useEffect(() => () => { if (img) URL.revokeObjectURL(img.url); }, [img]);
   useEffect(() => { setImg(null); setMsg(""); }, [link]);
 
@@ -18,7 +19,7 @@ export function Share({ state, policy, next, alt }: { state: AppState; policy: P
     const local = /^(localhost|127\.|\[::1\])/.test(location.host) || location.protocol === "file:";
     const host = local ? SITE_HOST : `${location.host}${location.pathname}`.replace(/\/$/, "");
     await cardFontsReady();
-    const cv = drawCard(state, policy, next, host, alt);
+    const cv = drawCard({ ...props, url: host });
     const blob = await new Promise<Blob | null>((r) => cv.toBlob(r, "image/png"));
     if (!blob) { setMsg("Could not draw the image in this browser."); return; }
     setImg({ url: URL.createObjectURL(blob), blob });
@@ -31,7 +32,7 @@ export function Share({ state, policy, next, alt }: { state: AppState; policy: P
   async function nativeShare() {
     if (!img) return;
     const file = new File([img.blob], "kitna-bacha.png", { type: "image/png" });
-    const data: ShareData = { title: "Kitna Bacha?", text: "What will my next hospital bill cost me?", url: link };
+    const data: ShareData = { title: "Kitna Bacha?", text: "How much could my super top-up pay on the next bill?", url: link };
     try {
       if (navigator.canShare?.({ ...data, files: [file] })) await navigator.share({ ...data, files: [file] });
       else await navigator.share(data);
@@ -42,7 +43,7 @@ export function Share({ state, policy, next, alt }: { state: AppState; policy: P
   return (
     <div className="share">
       <h3 className="h3">Share this</h3>
-      <p className="small">The link holds the plan, amounts and dates on this page and opens the same picture. It has no name or other personal details, and nothing is sent anywhere until you share it yourself.</p>
+      <p className="small">{PRIVACY}</p>
       <label className="field">
         <span>Link</span>
         <input type="text" readOnly value={link} onFocus={(e) => e.currentTarget.select()} />
@@ -54,7 +55,7 @@ export function Share({ state, policy, next, alt }: { state: AppState; policy: P
         {img && canShare && <button type="button" className="btn btn-primary" onClick={nativeShare}>Share…</button>}
       </div>
       <p role="status" className="small">{msg}</p>
-      {img && <img className="card-preview" src={img.url} width={600} height={315} alt="Share card: the two balances and what the policy would pay on the next bill." />}
+      {img && <img className="card-preview" src={img.url} width={600} height={315} alt="Share card: the two balances and what the super top-up would pay on the next bill." />}
     </div>
   );
 }
