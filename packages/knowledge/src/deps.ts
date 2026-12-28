@@ -19,8 +19,17 @@ export function itemsUsed(_policy: PolicyConfig, result: ScenarioResult): Set<st
   return used;
 }
 
-/** A short fingerprint of what a result says: status, payout and mayAdd of each stay. */
+/**
+ * A short fingerprint of what a result says. For each stay: status, policy
+ * year and term, every balance (deductible before, used and after; cover
+ * before and after), payout, not paid, and the kinds in mayAdd; then the
+ * total payout. Reasons and trace steps are left out.
+ */
 export function digest(result: ScenarioResult): string {
-  const stays = result.stays.map((s) => [s.stayId, s.status, s.payout, s.mayAdd.map((a) => a.kind)]);
+  const stays = result.stays.map((s) => [
+    s.stayId, s.status, s.policyYear, s.policyTerm,
+    s.deductibleBefore, s.deductibleUsed, s.deductibleAfter, s.coverBefore, s.payout, s.coverAfter, s.notPaid,
+    s.mayAdd.map((a) => a.kind),
+  ]);
   return sha256(JSON.stringify([stays, result.totalPayout])).slice(0, 12);
 }

@@ -1,0 +1,20 @@
+{
+  "item": "deductibleReset",
+  "value": "policy_period",
+  "by": "lead",
+  "note": "Second look: the wording, not the brochure, decides; same value, better evidence.",
+  "quotes": [
+    {
+      "sourceId": "fx-wording",
+      "page": 2,
+      "section": "4",
+      "quote": "The deductible is restored at the start of each new Policy Period of three years."
+    },
+    {
+      "sourceId": "fx-wording",
+      "page": 2,
+      "section": "3",
+      "quote": "The deductible applies to the aggregate of all admissible claims in a Policy Period."
+    }
+  ]
+}

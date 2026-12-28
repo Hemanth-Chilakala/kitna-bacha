@@ -1,7 +1,7 @@
 {
   "policyId": "sbi-super-top-up-pro",
   "board": "8a6db851",
-  "exportedAt": "2026-12-28T03:26:50.871Z",
+  "exportedAt": "2026-12-28T03:50:02.793Z",
   "rules": {
     "termYears": 3,
     "coverReset": "policy_year",
@@ -197,7 +197,7 @@
           "sourceId": "sbi-super-top-up",
           "page": 5,
           "section": "Section 3, 3.1 In Patient Treatment",
-          "quote": "that requires Inpatient Treatment on the written advice"
+          "quote": "If any of the Insured Person, during the Policy Year, is diagnosed with any Illness or suffers any Injury that requires Inpatient Treatment"
         }
       ]
     },
@@ -210,7 +210,7 @@
       "deductibleScope: All admissible claims across the three years count towards one deductible. Only the excess is payable, and the deductible does not reduce the sum insured.",
       "deductibleReset: For Pro the deductible is consumed over the whole 3-year Policy Period and is reconstituted only at its end, i.e. it is full again at the start of a new Policy Period.",
       "deductibleReset: The deductible carries over into years two and three and resets at the start of the renewed three-year term.",
-      "claimDate: Both readers say no clause names the date that decides the policy year of a claim. The quoted sentence is about when the illness is diagnosed or the injury suffered, which decides whether the cover applies; it does not say how a stay is assigned to a year. The app therefore uses the admission date as a stated assumption and refuses stays that cross an anniversary.",
+      "claimDate: Decided by the lead: this is an open question about the wording, not something the wording settles. Section 3.1 (p.5) ties cover to an illness diagnosed or an injury suffered during the Policy Year, which points to the date the illness or injury began. The insurer's illustration on p.20 lists each claim by 'Date of admission', which points to the admission date; that table was cut from the reader input as a worked example, so it cannot be quoted here. Neither decides it: 3.1 says when the cover applies, not how a stay is placed in a year, and an illustration shows one way to lay out claims without stating a rule. Using the admission date is our calculation convention, not a reading of the policy; stays that cross an anniversary are refused.",
       "addition:claim_free_bonus: The Schedule of Benefits lists Cumulative Bonus under 'Renewal Benefits (Base Cover)', over and above the Sum Insured. The clause speaks of each claim-free Policy Year but also of the bonus being earned 'on the Policy Renewal', so for a 3-year Pro policy it is unclear whether it is added yearly or only at renewal of the Policy Period.",
       "addition:claim_free_bonus: The bonus applies to eligible claims under benefits 3.1 to 3.8 and 3.13.",
       "addition:optional_restore: Benefit 3.18 sits under Section 3B Optional Covers and the utilisation sequence lists it as 'Unlimited Restored Benefit (if opted)'. The restored amount is for subsequent claims only and at any time cannot exceed the Sum Insured.",
@@ -277,10 +277,10 @@
     "claimDate": {
       "value": "not_stated",
       "readings": [
-        "e60"
+        "e65"
       ],
       "quotes": [
-        "e61"
+        "e66"
       ]
     },
     "addition:yearly_bonus": {
@@ -331,5 +331,56 @@
         "e59"
       ]
     }
-  }
+  },
+  "openQuestions": [
+    {
+      "entry": "e27",
+      "signal": "s1",
+      "reader": "opus-5.5",
+      "item": "claimDate",
+      "question": "Which Policy Year does a claim count in when the illness is diagnosed in one Policy Year but the admission, or the expenses, fall in the next one (or a stay spans the policy-year boundary)? The wording ties In Patient Treatment to the diagnosis/injury date but other covers to expenses incurred during the Policy Year, and this decides which year's Sum Insured applies."
+    },
+    {
+      "entry": "e28",
+      "signal": "s2",
+      "reader": "opus-5.5",
+      "item": "coverReset",
+      "question": "Under Pro the deductible runs over the 3-year Policy Period while the Sum Insured refreshes each Policy Year; the file does not explain how claims in later years are counted against a deductible already partly used, beyond saying claims become payable once the aggregate deductible is crossed."
+    },
+    {
+      "entry": "e29",
+      "signal": "s3",
+      "reader": "opus-5.5",
+      "item": "coverAdditions",
+      "question": "For a 3-year Pro policy, is the Cumulative Bonus added after each claim-free Policy Year within the Policy Period, or only on renewal of the Policy Period? And does 'claim free' mean no claim made, no claim paid, or no admissible amount, given that claims below the long-term deductible are not paid?"
+    },
+    {
+      "entry": "e30",
+      "signal": "s4",
+      "reader": "opus-5.5",
+      "item": "coverAdditions",
+      "question": "The schedule table does not clearly show whether the optional Unlimited Restore Benefit is offered with the Pro plan specifically, and it does not say whether the deductible applies again to claims paid from the restored Sum Insured."
+    },
+    {
+      "entry": "e62",
+      "signal": "s6",
+      "reader": "astra-6.3",
+      "item": "claimDate",
+      "question": "If diagnosis, admission and discharge fall in different policy years, which year’s limits apply to the hospital bill?"
+    },
+    {
+      "entry": "e63",
+      "signal": "s7",
+      "reader": "astra-6.3",
+      "item": "coverAdditions",
+      "question": "On a three-year policy, can the insured use a claim-free year’s bonus in the next policy year within the same term, or only after renewal?"
+    },
+    {
+      "entry": "e64",
+      "signal": "s8",
+      "reader": "astra-6.3",
+      "item": "coverAdditions",
+      "question": "If Unlimited Restore was purchased, does the automatic termination provision on exhaustion of the sum insured and bonus leave restored cover available for subsequent claims that year?"
+    }
+  ]
 }

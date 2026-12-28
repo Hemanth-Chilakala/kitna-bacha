@@ -1,7 +1,7 @@
 {
   "policyId": "care-supreme-enhance-plan-a",
   "board": "ea89af0e",
-  "exportedAt": "2026-12-28T03:26:29.027Z",
+  "exportedAt": "2026-12-28T03:50:00.427Z",
   "rules": {
     "termYears": 1,
     "coverReset": "policy_year",
@@ -338,5 +338,49 @@
       ],
       "quotes": []
     }
-  }
+  },
+  "openQuestions": [
+    {
+      "entry": "e25",
+      "signal": "s1",
+      "reader": "opus-5.5",
+      "item": "deductibleScope",
+      "question": "Illustration I for Plan A says payment starts 'only when the Deductible on that Claim is exhausted', which sounds per claim, while the clauses around it say aggregate. The worked examples were removed, so they cannot settle it."
+    },
+    {
+      "entry": "e26",
+      "signal": "s2",
+      "reader": "opus-5.5",
+      "item": "claimDate",
+      "question": "If a hospitalisation spans a policy anniversary, does the claim count in the year of admission? 'Date of Loss = Date of Admission' is stated only for reimbursement claims; for cashless claims the file only says 'the Policy Year in which the Insured event ... occurs'."
+    },
+    {
+      "entry": "e27",
+      "signal": "s3",
+      "reader": "opus-5.5",
+      "item": "coverLimit",
+      "question": "Does the recharged amount also absorb part of the aggregate deductible, and does it apply to Global Coverage and Air Ambulance claims? Clause 3.1.4(iv) limits it to Hospitalization Expenses and Road Ambulance Cover."
+    },
+    {
+      "entry": "e28",
+      "signal": "s4",
+      "reader": "opus-5.5",
+      "item": null,
+      "question": "The optional 'Unlimited Care' benefit (3.2.9) removes the sum insured limit for one claim in the policy lifetime. It is neither a bonus nor a refill, and how it works with the deductible and the recharge is not spelled out."
+    },
+    {
+      "entry": "e63",
+      "signal": "s5",
+      "reader": "astra-6.3",
+      "item": "claimDate",
+      "question": "For a cashless hospital stay spanning renewal, does the insurer assign the entire stay to the admission year, as the reimbursement date-of-loss rule suggests?"
+    },
+    {
+      "entry": "e64",
+      "signal": "s6",
+      "reader": "astra-6.3",
+      "item": "coverLimit",
+      "question": "If a later claim exhausts the remaining base cover and bonus, can recharge pay the balance of that same claim within the single-claim ceiling, or only a subsequent claim?"
+    }
+  ]
 }

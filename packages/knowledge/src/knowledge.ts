@@ -198,6 +198,22 @@ function readingsFrom(output: ReaderOutput, reader: string, round: Round): Readi
   return [...rules, ...additions];
 }
 
+/** Records a reader's open questions as gaps; each question also becomes an open signal. */
+async function writeQuestions(board: Board, bb: string, questions: ReaderOutput["openQuestions"], reader: string): Promise<BoardEntry[]> {
+  return board.addEntries(
+    bb,
+    questions.map((q) => ({
+      type: "gap",
+      label: `Open question${q.rule ? `: ${q.rule}` : ""}`,
+      content: q.question,
+      confidence: 0.5,
+      tags: ["kb:question", ...(q.rule ? [`item:${q.rule}`] : []), `reader:${reader}`],
+      opens_questions: [q.question],
+    })),
+    reader,
+  );
+}
+
 export interface IngestReport {
   board: string;
   readings: { item: string; value: string; entry: string }[];
@@ -215,18 +231,7 @@ export async function ingest(board: Board, pages: Pages, output: ReaderOutput, r
   }
   const docs = await ensureDocuments(board, bb, pages, state);
   const { entries, outcomes } = await writeReadings(board, bb, pages, docs, readingsFrom(output, reader, "reader").map((reading) => ({ reading, links: {} })));
-  await board.addEntries(
-    bb,
-    output.openQuestions.map((q) => ({
-      type: "gap",
-      label: `Open question${q.rule ? `: ${q.rule}` : ""}`,
-      content: q.question,
-      confidence: 0.5,
-      tags: ["kb:question", ...(q.rule ? [`item:${q.rule}`] : []), `reader:${reader}`],
-      opens_questions: [q.question],
-    })),
-    reader,
-  );
+  await writeQuestions(board, bb, output.openQuestions, reader);
   await board.iterate(bb);
   await board.snapshot(bb, `after-reader-${reader}`);
   return {
@@ -241,6 +246,7 @@ export interface ChallengeReport {
   board: string;
   items: { item: string; first: string; second: string; outcome: "agree" | "conflict"; stated: string | null; entry: string; signal: string | null }[];
   quotes: QuoteOutcome[];
+  questions: number;
 }
 
 /** Brings in a second reading and records agreement or conflict for every item. */
@@ -285,9 +291,42 @@ export async function challenge(board: Board, pages: Pages, output: ReaderOutput
     }
     items.push({ item: x.reading.item, first: x.first, second: x.reading.value, outcome: x.agree ? "agree" : "conflict", stated: x.stated, entry: entry.id, signal });
   }
+  await writeQuestions(board, bb, output.openQuestions, challenger);
   await board.iterate(bb);
   await board.snapshot(bb, `after-challenger-${challenger}`);
-  return { board: bb, items, quotes: outcomes };
+  return { board: bb, items, quotes: outcomes, questions: output.openQuestions.length };
+}
+
+/**
+ * Adds the open questions of a reader whose readings are already on the board
+ * but whose questions are not (boards made before challenge recorded them).
+ * Writes nothing else.
+ */
+export async function addQuestions(board: Board, output: ReaderOutput, reader: string, base: PolicyConfig) {
+  if (output.policyId !== base.id) throw new Error(`The output is for ${output.policyId}, not ${base.id}.`);
+  const bb = await needBoard(board, base.id);
+  const state = await board.state(bb);
+  if (!state.entries.some((e) => isKind(e, "reading") && tag(e, "reader") === reader)) throw new Error(`No reading by ${reader} is on the board for ${base.id}.`);
+  if (state.entries.some((e) => isKind(e, "question") && tag(e, "reader") === reader)) throw new Error(`The questions of ${reader} are already on the board for ${base.id}.`);
+  const entries = await writeQuestions(board, bb, output.openQuestions, reader);
+  await board.snapshot(bb, `after-questions-${reader}`);
+  return { board: bb, entries: entries.map((e) => e.id) };
+}
+
+export interface OpenQuestion {
+  entry: string;
+  signal: string;
+  reader: string;
+  item: string | null;
+  question: string;
+}
+
+/** Questions still open on the board, one row per reader who asked them. */
+export function openQuestions(state: BoardState): OpenQuestion[] {
+  const open = new Map(state.openSignals.filter((s) => s.type === "question").map((s) => [s.content.toLowerCase(), s.id]));
+  return state.entries
+    .filter((e) => isKind(e, "question") && e.status === "active" && open.has(e.content.toLowerCase()))
+    .map((e) => ({ entry: e.id, signal: open.get(e.content.toLowerCase())!, reader: tag(e, "reader") ?? "", item: tag(e, "item") ?? null, question: e.content }));
 }
 
 function itemReading(r: ItemReading, round: Round): Reading {
@@ -304,13 +343,22 @@ function verifiedOrThrow(pages: Pages, r: ItemReading, what: string): QuoteOutco
   return outcomes;
 }
 
-/** Closes the open conflict on one item with a reading backed by evidence. */
+/**
+ * Closes the open conflict on one item with a reading backed by evidence, or
+ * replaces an earlier resolution of that item (it then supersedes that
+ * resolution and closes nothing). Every quote given must be on its page; a
+ * resolution to not_stated or absent may give none.
+ */
 export async function resolve(board: Board, pages: Pages, r: ItemReading, base: PolicyConfig) {
   const bb = await needBoard(board, base.id);
   const state = await board.state(bb);
   const conflicts = openConflicts(state).get(r.item) ?? [];
-  if (conflicts.length === 0) throw new Error(`There is no open conflict on ${r.item} for ${base.id}.`);
+  const current = currentReadings(state).get(r.item) ?? [];
+  const replacing = conflicts.length === 0 && current.length > 0 && current.every((e) => tag(e, "round") === "resolution");
+  if (conflicts.length === 0 && !replacing) throw new Error(`There is no open conflict or earlier resolution on ${r.item} for ${base.id}.`);
   const outcomes = verifiedOrThrow(pages, r, "resolution");
+  const bad = outcomes.filter((o) => !o.ok);
+  if (bad.length > 0) throw new Error(`Every quote in a resolution must be on its stated page. ${bad.map((o) => `"${o.quote.quote.slice(0, 50)}": ${o.reason}`).join("; ")}`);
   const docs = await ensureDocuments(board, bb, pages, state);
   const old = (currentReadings(state).get(r.item) ?? []).map((e) => e.id);
   const { entries } = await writeReadings(board, bb, pages, docs, [
@@ -318,7 +366,7 @@ export async function resolve(board: Board, pages: Pages, r: ItemReading, base: 
   ]);
   await board.iterate(bb);
   await board.snapshot(bb, `after-resolution-${r.item}`);
-  return { board: bb, entry: entries[0]!.id, superseded: old, closed: conflicts.map((s) => s.id), quotes: outcomes };
+  return { board: bb, entry: entries[0]!.id, superseded: old, closed: conflicts.map((s) => s.id), replaced: replacing, quotes: outcomes };
 }
 
 export type RulePart = Pick<PolicyConfig, "termYears" | "coverReset" | "deductibleScope" | "deductibleReset" | "coverAdditions" | "clauses" | "notes">;
@@ -330,7 +378,7 @@ export interface Evidence {
 }
 
 export type ExportResult =
-  | { ok: true; board: string; rules: RulePart; evidence: Record<string, Evidence> }
+  | { ok: true; board: string; rules: RulePart; evidence: Record<string, Evidence>; openQuestions: OpenQuestion[] }
   | { ok: false; board: string | null; problems: string[] };
 
 function mapValue(item: string, value: string, termYears: number): { value?: string; problem?: string } {
@@ -430,7 +478,7 @@ export async function exportRules(board: Board, base: PolicyConfig, opts: { requ
     clauses,
     notes,
   };
-  return { ok: true, board: bb, rules, evidence };
+  return { ok: true, board: bb, rules, evidence, openQuestions: openQuestions(state) };
 }
 
 export function withRules(base: PolicyConfig, rules: RulePart): PolicyConfig {
@@ -491,6 +539,8 @@ export interface ReviseReport {
   superseded: string[];
   rechecked: { scenario: string; old: string; new: string; changed: boolean; ms: number }[];
   leftAlone: string[];
+  /** Scenarios given that have no recorded result on the board; not rerun. */
+  notRecorded: string[];
   verified: { checked: number; mismatches: string[] } | null;
   ms: { lookup: number; stale: number; engine: number; write: number; total: number };
 }
@@ -514,6 +564,12 @@ export async function revise(
   const old = currentReadings(state).get(r.item) ?? [];
   if (old.length === 0) throw new Error(`There is no reading of ${r.item} to revise.`);
   verifiedOrThrow(pages, r, "revision");
+  // Every recorded result must be rerunnable or checkable, so refuse before writing anything.
+  const given = new Set(scenarios.map((s) => s.id));
+  const recorded = state.entries.filter((e) => isKind(e, "result") && e.status === "active").map((e) => tag(e, "scenario")!);
+  const missing = recorded.filter((id) => !given.has(id));
+  if (missing.length > 0) throw new Error(`The board has results for ${missing.length} scenario(s) that were not given: ${missing.join(", ")}. Give every scenario file; nothing was changed.`);
+  const notRecorded = scenarios.map((s) => s.id).filter((id) => !recorded.includes(id));
   const docs = await ensureDocuments(board, bb, pages, state);
   const oldIds = old.map((e) => e.id);
   const { entries } = await writeReadings(board, bb, pages, docs, [{ reading: itemReading(r, "revision"), links: { supersedes: oldIds } }]);
@@ -558,13 +614,14 @@ export async function revise(
   let verified: ReviseReport["verified"] = null;
   if (opts.verify) {
     const mismatches: string[] = [];
+    let checked = 0;
     for (const e of leftAlone) {
       const id = tag(e, "scenario")!;
-      const scenario = byId.get(id);
-      if (!scenario) continue;
+      const scenario = byId.get(id)!;
+      checked++;
       if (digest(simulate(policy, scenario)) !== tag(e, "digest")) mismatches.push(id);
     }
-    verified = { checked: leftAlone.length, mismatches };
+    verified = { checked, mismatches };
   }
   await board.iterate(bb);
   await board.snapshot(bb, `after-revision-${r.item}`);
@@ -577,13 +634,23 @@ export async function revise(
     superseded: oldIds,
     rechecked,
     leftAlone: leftAlone.map((e) => tag(e, "scenario")!),
+    notRecorded,
     verified,
     ms: { lookup: t2 - t1, stale: t3 - t2, engine: engineMs, write: writeMs, total: performance.now() - t0 },
   };
 }
 
+/**
+ * - compared: both values could differ, and they are compared;
+ * - fixed: the export gate lets only one value through and PolicyConfig allows
+ *   only that value, so the row matches by construction;
+ * - carried: copied from the configuration (termYears), not read by anyone.
+ */
+export type CompareKind = "compared" | "fixed" | "carried";
+
 export interface CompareRow {
   item: string;
+  kind: CompareKind;
   data: string;
   exported: string;
   same: boolean;
@@ -614,14 +681,16 @@ export function compareRules(exported: RulePart, data: PolicyConfig, boardClaimD
   const rows: CompareRow[] = RULES.map((rule) => {
     const d = value(data, rule);
     const e = rule === "claimDate" && boardClaimDate ? boardClaimDate : value(exported, rule);
-    return { item: rule, data: d, exported: e, same: d === e, dataPages: pagesOf(data.clauses[rule]), exportPages: pagesOf(exported.clauses[rule]), sharedQuote: sharesQuote(data.clauses[rule], exported.clauses[rule]) };
+    const kind: CompareKind = rule === "deductibleReset" || rule === "claimDate" ? "compared" : "fixed";
+    return { item: rule, kind, data: d, exported: e, same: d === e, dataPages: pagesOf(data.clauses[rule]), exportPages: pagesOf(exported.clauses[rule]), sharedQuote: sharesQuote(data.clauses[rule], exported.clauses[rule]) };
   });
-  rows.push({ item: "termYears", data: String(data.termYears), exported: String(exported.termYears), same: data.termYears === exported.termYears, dataPages: [], exportPages: [], sharedQuote: false });
+  rows.push({ item: "termYears", kind: "carried", data: String(data.termYears), exported: String(exported.termYears), same: data.termYears === exported.termYears, dataPages: [], exportPages: [], sharedQuote: false });
   for (const kind of KINDS) {
     const d = data.coverAdditions.find((a) => a.kind === kind);
     const e = exported.coverAdditions.find((a) => a.kind === kind);
     rows.push({
       item: `addition:${kind}`,
+      kind: "compared",
       data: d ? "present" : "absent",
       exported: e ? "present" : "absent",
       same: !!d === !!e,

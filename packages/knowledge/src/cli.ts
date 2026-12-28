@@ -5,6 +5,7 @@
  *   ingest     --store DIR --input FILE --output READER.json [--reader NAME]
  *   challenge  --store DIR --input FILE --output CHALLENGER.json [--reader NAME] [--independent]
  *   resolve    --store DIR --input FILE --reading RESOLUTION.json --policy ID
+ *   questions  --store DIR --output READER.json --reader NAME   (add a reader's open questions to an older board)
  *   export     --store DIR --policy ID [--out FILE] [--allow-unchallenged]
  *   compare    --export FILE [--data FILE]
  *   results    --store DIR --policy ID --scenarios FILE... [--allow-unchallenged]
@@ -21,7 +22,7 @@ import { Board } from "./board.ts";
 import { checkItemReading, checkOutput } from "./format.ts";
 import type { ItemReading, ReaderOutput } from "./format.ts";
 import {
-  challenge, compareRules, currentReadings, exportRules, findBoard, ingest, openConflicts, recordResults, resolve, revise, tag,
+  addQuestions, challenge, compareRules, currentReadings, exportRules, findBoard, ingest, openConflicts, recordResults, resolve, revise, tag,
 } from "./knowledge.ts";
 import type { NamedScenario, QuoteOutcome, RulePart } from "./knowledge.ts";
 import { parseInput } from "./text.ts";
@@ -98,10 +99,12 @@ async function main() {
     const rows = compareRules(rules, data, exp.evidence?.claimDate?.value);
     for (const r of rows) {
       const pages = r.item.startsWith("termYears") ? "" : `  data pages [${r.dataPages.join(", ")}]  export pages [${r.exportPages.join(", ")}]  shared quote: ${r.sharedQuote ? "yes" : "no"}`;
-      console.log(`${r.same ? "SAME" : "DIFF"}  ${r.item.padEnd(26)} data=${r.data}  export=${r.exported}${pages}`);
+      const mark = r.kind === "compared" ? (r.same ? "SAME   " : "DIFF   ") : r.kind === "fixed" ? "FIXED  " : "CARRIED";
+      console.log(`${mark}  ${r.item.padEnd(26)} data=${r.data}  export=${r.exported}${pages}`);
     }
-    const diffs = rows.filter((r) => !r.same).length;
-    console.log(`${data.id}: ${rows.length - diffs} same, ${diffs} different`);
+    const compared = rows.filter((r) => r.kind === "compared");
+    const diffs = compared.filter((r) => !r.same).length;
+    console.log(`${data.id}: ${compared.length} compared (${compared.length - diffs} same, ${diffs} different); ${rows.length - compared.length} not compared (fixed by the export gate or carried from the configuration)`);
     process.exitCode = diffs > 0 ? 1 : 0;
     return;
   }
@@ -136,8 +139,14 @@ async function main() {
       case "resolve": {
         const base = baseFor(need("policy"));
         const rep = await resolve(board, parseInput(readFileSync(need("input"), "utf8")), loadReading(need("reading")), base);
-        console.log(`resolved by ${rep.entry}: superseded ${rep.superseded.join(", ")}; closed ${rep.closed.join(", ")}`);
+        console.log(`resolved by ${rep.entry}: superseded ${rep.superseded.join(", ")}; ${rep.replaced ? "replaces an earlier resolution" : `closed ${rep.closed.join(", ")}`}`);
         printQuotes(rep.quotes);
+        break;
+      }
+      case "questions": {
+        const output = loadOutput(need("output"), "reader");
+        const rep = await addQuestions(board, output, need("reader"), baseFor(output.policyId));
+        console.log(`board ${rep.board}: added ${rep.entries.length} open questions (${rep.entries.join(", ") || "-"})`);
         break;
       }
       case "export": {
@@ -149,13 +158,14 @@ async function main() {
           process.exitCode = 1;
           break;
         }
-        const doc = { policyId: base.id, board: exp.board, exportedAt: new Date().toISOString(), rules: exp.rules, evidence: exp.evidence };
+        const doc = { policyId: base.id, board: exp.board, exportedAt: new Date().toISOString(), rules: exp.rules, evidence: exp.evidence, openQuestions: exp.openQuestions };
         const text = JSON.stringify(doc, null, 2) + "\n";
         if (opt.out) writeFileSync(opt.out, text);
         else process.stdout.write(text);
         if (opt.out) {
           console.log(`exported ${base.id} from board ${exp.board} to ${opt.out}`);
           for (const [item, e] of Object.entries(exp.evidence)) console.log(`  ${item.padEnd(26)} ${e.value.padEnd(14)} readings ${e.readings.join(",")}  quotes ${e.quotes.join(",") || "-"}`);
+          console.log(`  open questions still on the board: ${exp.openQuestions.length}`);
         }
         break;
       }
@@ -176,6 +186,7 @@ async function main() {
         console.log(`rechecked ${rep.rechecked.length} of ${rep.rechecked.length + rep.leftAlone.length} scenarios; ${changed} changed`);
         for (const r of rep.rechecked) console.log(`  ${r.changed ? "changed  " : "unchanged"} ${r.scenario}  ${r.old} -> ${r.new}  ${ms(r.ms)}`);
         console.log(`left alone ${rep.leftAlone.length}: ${rep.leftAlone.join(", ") || "-"}`);
+        if (rep.notRecorded.length) console.log(`given but with no result on the board (not run): ${rep.notRecorded.join(", ")}`);
         if (rep.verified) console.log(`verify: reran the ${rep.verified.checked} left alone with the new rules; ${rep.verified.mismatches.length} would change${rep.verified.mismatches.length ? ": " + rep.verified.mismatches.join(", ") : ""}`);
         console.log(`times: find dependents ${ms(rep.ms.lookup)}, mark stale ${ms(rep.ms.stale)}, engine ${ms(rep.ms.engine)}, write results ${ms(rep.ms.write)}, total ${ms(rep.ms.total)}`);
         if (rep.verified && rep.verified.mismatches.length) process.exitCode = 1;

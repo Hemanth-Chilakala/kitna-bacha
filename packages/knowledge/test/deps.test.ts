@@ -69,6 +69,13 @@ describe("dependencies read from the trace", () => {
     expect(itemsUsed(fixtureBase, result).has("deductibleReset")).toBe(true);
   });
 
+  it("digest changes when only a balance changes", () => {
+    const { scenario } = scenarios.find((s) => s.id === "one-year")!;
+    const result = simulate(fixtureBase, scenario);
+    const moved = { ...result, stays: result.stays.map((s, i) => (i === 0 ? { ...s, deductibleAfter: (s.deductibleAfter ?? 0) + 1 } : s)) };
+    expect(digest(moved)).not.toBe(digest(result));
+  });
+
   it("does not name deductibleReset or additions for one year with cover to spare", () => {
     const { scenario } = scenarios.find((s) => s.id === "one-year")!;
     expect([...itemsUsed(fixtureBase, simulate(fixtureBase, scenario))].sort()).toEqual(["coverLimit", "deductibleScope"]);

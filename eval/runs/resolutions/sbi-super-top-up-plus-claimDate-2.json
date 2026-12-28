@@ -1,0 +1,15 @@
+{
+  "item": "claimDate",
+  "value": "not_stated",
+  "by": "lead",
+  "supersedes": "eval/runs/resolutions/sbi-super-top-up-plus-claimDate.json, whose quote says nothing about which date picks the policy year",
+  "note": "Decided by the lead: this is an open question about the wording, not something the wording settles. Section 3.1 (p.5) ties cover to an illness diagnosed or an injury suffered during the Policy Year, which points to the date the illness or injury began. The insurer's illustration on p.20 lists each claim by 'Date of admission', which points to the admission date; that table was cut from the reader input as a worked example, so it cannot be quoted here. Neither decides it: 3.1 says when the cover applies, not how a stay is placed in a year, and an illustration shows one way to lay out claims without stating a rule. Using the admission date is our calculation convention, not a reading of the policy; stays that cross an anniversary are refused.",
+  "quotes": [
+    {
+      "sourceId": "sbi-super-top-up",
+      "page": 5,
+      "section": "Section 3, 3.1 In Patient Treatment",
+      "quote": "If any of the Insured Person, during the Policy Year, is diagnosed with any Illness or suffers any Injury that requires Inpatient Treatment"
+    }
+  ]
+}
