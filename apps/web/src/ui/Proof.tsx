@@ -3,9 +3,14 @@ import type { ClauseRef, IsoDate, PolicyConfig, Rupees, RuleKey, StayResult } fr
 import { rs, rsWords } from "../format.ts";
 import { addDays, anniversary, showDate } from "../dates.ts";
 import { Bar } from "./Bar.tsx";
+import { lengthsOffered } from "../engine-adapter.ts";
 
 export interface ProofTarget {
   title: string;
+  /** Which reading this is, when the visitor is not sure how the deductible resets. */
+  label?: string | null;
+  /** The other reading, shown beside it. */
+  alt?: { label: string; result: StayResult; policy: PolicyConfig } | undefined;
   result: StayResult;
   eligible: Rupees;
   admission: IsoDate;
@@ -31,6 +36,13 @@ export function productName(p: PolicyConfig): string {
 export function policyName(p: PolicyConfig): string {
   return [insurerName(p), productName(p), p.plan ?? ""].filter(Boolean).join(" ");
 }
+
+/** The name with the policy length, where the visitor chose it (SBI Pro). */
+export function planLabel(p: PolicyConfig): string {
+  return lengthsOffered(p.id) ? `${policyName(p)}, ${p.termYears}-year policy` : policyName(p);
+}
+
+export const ADMISSION_NOTE = "We use the admission date to choose the policy year. Your policy wording may not settle this.";
 
 /** A policy built from the visitor's answers has no document behind it. */
 export const fromAnswers = (p: PolicyConfig) => p.sources.length === 0;
@@ -97,7 +109,7 @@ export function Working({ t }: { t: ProofTarget }) {
     <>
     {fromAnswers(p) && <p className="from-answers">From your answers, not checked against a document. Bonuses, refills and other policy features are not counted.</p>}
     <p className="proof-context">
-      Bill of <strong>{rs(t.eligible)}</strong> <span className="muted">(eligible amount)</span>, admitted {showDate(t.admission)}, under {policyName(p)}: cover {rsWords(t.sumInsured)}, deductible {rsWords(t.deductible)}.
+      Bill of <strong>{rs(t.eligible)}</strong> <span className="muted">(eligible amount)</span>, admitted {showDate(t.admission)}, under {planLabel(p)}: base cover {rsWords(t.sumInsured)}, deductible {rsWords(t.deductible)}.
     </p>
     </>
   );
@@ -110,7 +122,9 @@ export function Working({ t }: { t: ProofTarget }) {
           <p>{r.reason ?? "The documents do not settle this case."}</p>
         </div>
         <ol className="steps">
-          <Step n={1} title="Which policy year counts the bill" clauses={clausesFor(t, ["claimDate"])} policy={p} />
+          <Step n={1} title="Which policy year counts the bill" clauses={clausesFor(t, ["claimDate"])} policy={p}>
+            <p className="muted">{ADMISSION_NOTE}</p>
+          </Step>
         </ol>
       </>
     );
@@ -126,18 +140,20 @@ export function Working({ t }: { t: ProofTarget }) {
       {head}
       {r.mayAdd.length > 0 && (
         <div className="may">
-          <p className="may-title">Why “at least”</p>
-          <p>The cover left limited this payout. This policy has features that can only add cover, and we cannot tell from here whether they apply to you. If one does, it pays more.</p>
+          <p className="may-title">Base calculation</p>
+          <p>The base cover left limited this payout. This policy has features that can add cover, and we cannot tell from here whether they apply to you.</p>
           <ul className="may-list">
             {r.mayAdd.map((m, i) => (
-              <li key={i}><p>{m.summary}</p>{m.clauses.map((c, j) => <Quote key={j} clause={c} policy={p} />)}</li>
+              <li key={i}><p>Additional cover may apply: {m.summary}</p>{m.clauses.map((c, j) => <Quote key={j} clause={c} policy={p} />)}</li>
             ))}
           </ul>
         </div>
       )}
       <Bar size="md" model={{ deductible: t.deductible, cover: t.sumInsured, dedLeft: r.deductibleBefore, coverLeft: r.coverBefore, bill: t.eligible }} />
       <ol className="steps">
-        <Step n={++n} title={<>It falls in policy year {y + 1}: {showDate(yearStart)} to {showDate(yearEnd)}.</>} clauses={clausesFor(t, ["claimDate"])} policy={p} />
+        <Step n={++n} title={<>It falls in policy year {y + 1}: {showDate(yearStart)} to {showDate(yearEnd)}.</>} clauses={clausesFor(t, ["claimDate"])} policy={p}>
+          <p className="muted">{ADMISSION_NOTE}</p>
+        </Step>
         {notReset && (
           <Step n={++n} title={<>A new policy year began, but this deductible runs for the whole policy period, so it did not start again.</>}
             clauses={clausesOfSteps(t, ["deductible_not_reset"], "deductibleReset")} policy={p}>
@@ -154,10 +170,10 @@ export function Working({ t }: { t: ProofTarget }) {
         <Step n={++n} title={<>This bill uses <strong>{rs(r.deductibleUsed)}</strong> of that.</>} clauses={clausesOfSteps(t, ["deductible_applied"], "deductibleScope")} policy={p}>
           <p className="calc">smaller of {rs(t.eligible)} and {rs(r.deductibleBefore)} = {rs(r.deductibleUsed)}</p>
         </Step>
-        <Step n={++n} title={<>Cover left this policy year: <strong>{rs(r.coverBefore)}</strong>.</>} clauses={clausesFor(t, ["coverReset"])} policy={p} />
-        <Step n={++n} title={<>The policy pays {r.mayAdd.length ? "at least " : ""}<strong>{rs(r.payout)}</strong>.</>} clauses={clausesFor(t, ["coverLimit"])} policy={p}>
+        <Step n={++n} title={<>Base cover left this policy year: <strong>{rs(r.coverBefore)}</strong>.</>} clauses={clausesFor(t, ["coverReset"])} policy={p} />
+        <Step n={++n} title={r.mayAdd.length ? <>Base calculation: the super top-up pays <strong>{rs(r.payout)}</strong>.</> : <>The super top-up pays <strong>{rs(r.payout)}</strong>.</>} clauses={clausesFor(t, ["coverLimit"])} policy={p}>
           <p className="calc">smaller of ({rs(t.eligible)} − {rs(r.deductibleUsed)} = {rs(rest)}) and {rs(r.coverBefore)} = {rs(r.payout)}</p>
-          {r.notPaid !== null && r.notPaid > 0 && <p>Not paid by this policy: {rs(r.notPaid)}. Your base policy or your own money would cover that.</p>}
+          {r.notPaid !== null && r.notPaid > 0 && <p>Not paid by this super top-up: {rs(r.notPaid)}. Your other cover or your own money would pay that.</p>}
         </Step>
       </ol>
     </>
@@ -181,7 +197,18 @@ export function ProofDialog({ target, onClose }: { target: ProofTarget | null; o
             <h2 id="proof-title">{target.title}</h2>
             <button type="button" className="btn-plain proof-close" onClick={onClose} autoFocus>Close</button>
           </div>
-          <Working t={target} />
+          {target.alt ? (
+            <>
+              <section className="proof-reading" aria-label={target.label ?? "First reading"}>
+                <p className="result-label">{target.label}</p>
+                <Working t={target} />
+              </section>
+              <section className="proof-reading" aria-label={target.alt.label}>
+                <p className="result-label">{target.alt.label}</p>
+                <Working t={{ ...target, result: target.alt.result, policy: target.alt.policy, alt: undefined }} />
+              </section>
+            </>
+          ) : <Working t={target} />}
           <p className="small muted">{fromAnswers(target.policy) ? "The working follows the rules you described." : "The working follows the policy wording quoted above."} A real claim also depends on what the insurer accepts as eligible.</p>
         </div>
       )}

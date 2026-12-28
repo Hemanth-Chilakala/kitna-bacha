@@ -1,7 +1,10 @@
 import { useRef } from "react";
-import type { IsoDate, PolicyConfig, Stay, StayResult } from "../types.ts";
+import type { IsoDate, PolicyConfig, StayResult } from "../types.ts";
+
+type Stay = { id: string; admission: IsoDate; eligible: number };
 import { anniversary, fromDay, sayDate, showDate, toDay } from "../dates.ts";
-import { rsWords, say } from "../format.ts";
+import { rs } from "../format.ts";
+import { sayExact } from "./labels.ts";
 
 interface Props {
   policy: PolicyConfig;
@@ -11,7 +14,7 @@ interface Props {
   years: number;
   stays: Stay[];
   results: Map<string, StayResult>;
-  next: { date: IsoDate; eligible: number };
+  next: { date: IsoDate; eligible: number } | null;
   onMove: (id: string, admission: IsoDate) => void;
 }
 
@@ -49,8 +52,10 @@ export function Timeline({ policy, altPolicy, start, years, stays, results, next
     let l = 0;
     while (lastAt[l] !== undefined && x - lastAt[l]! < 8) l++;
     lastAt[l] = x;
-    lane.set(s.id, Math.min(l, 2));
+    lane.set(s.id, l);
   }
+  // Every marker gets its own lane, so even many same-day stays never overlap; the track grows to fit.
+  const lanes = Math.max(3, lastAt.length);
   const order = new Map(sorted.map((s, i) => [s.id, i + 1]));
 
   function dayFromPointer(clientX: number): number {
@@ -74,7 +79,7 @@ export function Timeline({ policy, altPolicy, start, years, stays, results, next
 
   return (
     <div className="timeline">
-      <div className="tl-track" ref={track}>
+      <div className="tl-track" ref={track} style={{ height: `${50 + lanes * 46}px` }}>
         {Array.from({ length: years }, (_, k) => (
           <div key={k} className={`tl-year${k % 2 ? " is-alt" : ""}`} style={{ left: `${(k / years) * 100}%`, width: `${100 / years}%` }}>
             <span className="tl-year-label">Year {k + 1}</span>
@@ -83,7 +88,7 @@ export function Timeline({ policy, altPolicy, start, years, stays, results, next
         {Array.from({ length: years - 1 }, (_, i) => i + 1).map((k) => (
           <div key={k} className={`tl-line${resetsDeductible(k) && (!altPolicy || resetsFor(altPolicy)(k)) ? " is-reset" : ""}`} style={{ left: `${at(anniversary(start, k))}%` }} aria-hidden="true" />
         ))}
-        {next.date >= start && toDay(next.date) < d1 && (
+        {next && next.date >= start && toDay(next.date) < d1 && (
           <div className="tl-next" style={{ left: `${at(next.date)}%` }} aria-hidden="true" title={`Next bill, ${showDate(next.date)}`}>
             <span>?</span>
           </div>
@@ -92,11 +97,11 @@ export function Timeline({ policy, altPolicy, start, years, stays, results, next
           const r = results.get(s.id);
           const n = order.get(s.id) ?? 0;
           const cls = !r || r.status === "cannot_say" ? "is-unknown" : (r.payout ?? 0) > 0 ? "is-paid" : "is-zero";
-          const outcome = !r ? "" : r.status === "cannot_say" ? "cannot say" : `pays ${say(r.payout ?? 0)}`;
+          const outcome = !r ? "" : r.status === "cannot_say" ? "cannot say" : `super top-up pays ${sayExact(r.payout ?? 0)}`;
           return (
             <div key={s.id} role="slider" tabIndex={0}
-              className={`tl-stay ${cls} lane-${lane.get(s.id) ?? 0}`} style={{ left: `${at(s.admission)}%` }}
-              aria-label={`Stay ${n}, ${rsWords(s.eligible)}, ${outcome}. Admission date`}
+              className={`tl-stay ${cls}`} style={{ left: `${at(s.admission)}%`, bottom: `${6 + (lane.get(s.id) ?? 0) * 46}px` }}
+              aria-label={`Stay ${n}, ${rs(s.eligible)}, ${outcome}. Admission date`}
               aria-valuemin={0} aria-valuemax={span - 1} aria-valuenow={toDay(s.admission) - d0}
               aria-valuetext={sayDate(s.admission)}
               onKeyDown={(e) => onKey(e, s)}
