@@ -4,9 +4,11 @@
  * the page check, that export reproduces the policy file, and what a revision
  * reruns. Board state goes to STORE (outside the repository).
  *
- * node eval/dryrun.ts [STORE]   (default ~/irys/board-dryrun, emptied first)
+ * node eval/dryrun.ts [STORE]   (default: a new temporary folder; an existing
+ *                               folder must be empty, and is never deleted)
  */
-import { readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { PolicyConfig, RuleKey } from "@kitna-bacha/engine";
 import { Board } from "../packages/knowledge/src/board.ts";
@@ -18,7 +20,11 @@ import { parseInput } from "../packages/knowledge/src/text.ts";
 import { inputFor, POLICY_IDS } from "./briefs/render.ts";
 import { inputsDir, repo } from "./frozen.ts";
 
-const store = process.argv[2] ?? join(process.env.HOME ?? "", "irys/board-dryrun");
+const store = process.argv[2] ?? mkdtempSync(join(tmpdir(), "kb-dryrun-"));
+if (existsSync(store) && readdirSync(store).length > 0) {
+  console.error(`Refused: ${store} is not empty. Give an empty or new folder, or none for a temporary one.`);
+  process.exit(1);
+}
 const readJson = (p: string) => JSON.parse(readFileSync(join(repo, p), "utf8"));
 
 function asReader(p: PolicyConfig, name: string, challenger: boolean): ReaderOutput {
@@ -37,7 +43,6 @@ function asReader(p: PolicyConfig, name: string, challenger: boolean): ReaderOut
   return { policyId: p.id, reader: name, rules, coverAdditions: p.coverAdditions.map((a) => ({ kind: a.kind, summary: a.summary, quotes: a.clauses, confidence: 0.9 })), openQuestions: [] };
 }
 
-rmSync(store, { recursive: true, force: true });
 const board = await Board.open(store);
 const scenarios: NamedScenario[] = [...readJson("eval/questions/timelines.json").questions, ...readJson("data/referee/cases.json").cases];
 try {
@@ -79,7 +84,8 @@ try {
     mine,
     { verify: true },
   );
-  console.log(`\nrevise ${base.id} ${rep.item}: "${rep.from}" -> "${rep.to}"`);
+  console.log(`\nMUTATION TEST, not a reading: the Plus deductible clause was put on the Pro board on purpose, to show what a revision reruns.`);
+  console.log(`revise ${base.id} ${rep.item}: "${rep.from}" -> "${rep.to}"`);
   console.log(`  rechecked ${rep.rechecked.length} of ${rep.rechecked.length + rep.leftAlone.length}: ${rep.rechecked.map((r) => `${r.scenario}${r.changed ? " (changed)" : ""}`).join(", ")}`);
   console.log(`  left alone ${rep.leftAlone.length}: ${rep.leftAlone.join(", ")}`);
   console.log(`  verify: ${rep.verified!.mismatches.length} of the ${rep.verified!.checked} left alone would change`);
