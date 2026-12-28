@@ -32,6 +32,14 @@ jobs:
         with: { node-version: 26, cache: npm }
       - run: npm ci
       - run: npm test
+
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5.0.0
+      - uses: actions/setup-node@v5.0.0
+        with: { node-version: 26, cache: npm }
+      - run: npm ci
       - name: Build the app and run the browser smoke and accessibility tests
         run: |
           npm run build -w @kitna-bacha/web
@@ -49,7 +57,7 @@ jobs:
       - run: python3 data/check.py
 
   build:
-    needs: [typecheck, test, data]
+    needs: [typecheck, test, browser, data]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5.0.0

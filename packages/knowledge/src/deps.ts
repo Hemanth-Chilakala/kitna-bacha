@@ -4,23 +4,17 @@ import { ITEMS, KINDS } from "./format.ts";
 import { sha256 } from "./text.ts";
 
 /**
- * The rules named in the trace, plus two that the trace leaves implicit:
- * - a deductible carried into a new policy year depends on deductibleReset,
- *   although the trace step names only deductibleScope;
- * - a payout limited by cover depends on every cover addition, because each
- *   one decides whether the payout is marked "at least".
+ * The rules named in the trace, plus one that the trace leaves implicit: a
+ * payout limited by cover depends on every cover addition, because each one
+ * decides whether the payout is marked "at least".
  * A result with any cannot_say stay is treated as depending on everything.
  */
 export function itemsUsed(_policy: PolicyConfig, result: ScenarioResult): Set<string> {
   if (result.stays.some((s) => s.status === "cannot_say")) return new Set(ITEMS);
   const used = new Set<string>();
-  let lastYear: number | null = null;
   for (const stay of result.stays) {
     for (const t of stay.trace) used.add(t.rule);
     if (stay.trace.some((t) => t.step === "cover_limit_applied")) for (const k of KINDS) used.add(`addition:${k}`);
-    const carried = stay.trace.some((t) => t.step === "deductible_carried_forward");
-    if (carried && lastYear !== null && stay.policyYear !== lastYear) used.add("deductibleReset");
-    lastYear = stay.policyYear;
   }
   return used;
 }

@@ -65,7 +65,7 @@ describe("dependencies read from the trace", () => {
   it("names deductibleReset when the deductible is carried into a new policy year", () => {
     const { scenario } = scenarios.find((s) => s.id === "two-years")!;
     const result = simulate(fixtureBase, scenario);
-    expect(result.stays[1]!.trace.map((t) => t.rule)).not.toContain("deductibleReset");
+    expect(result.stays[1]!.trace.map((t) => t.step)).toContain("deductible_not_reset");
     expect(itemsUsed(fixtureBase, result).has("deductibleReset")).toBe(true);
   });
 

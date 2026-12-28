@@ -119,6 +119,8 @@ function openBalances(policy: PolicyConfig, scenario: Scenario, ledger: Ledger |
     trace.push(step(policy, "deductibleReset", "deductible_reset", deductible));
   } else {
     deductible = ledger.deductible;
+    // A new policy year began but the deductible did not start again: the reset rule explains why.
+    if (ledger.year !== placed.year) trace.push(step(policy, "deductibleReset", "deductible_not_reset", deductible));
     trace.push(step(policy, "deductibleScope", "deductible_carried_forward", deductible));
   }
 
