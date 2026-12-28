@@ -1,0 +1,26 @@
+{
+  "about": "Facts added after eval/FROZEN.json was written. The policy files are part of the freeze and stay as they were scored; the app and the checks read this file next to them. Nothing here changes a frozen rule value.",
+  "termYearsOffered": {
+    "sbi-super-top-up-pro": {
+      "years": [2, 3],
+      "why": "The Pro deductible runs over the whole policy period, so its length changes payouts. The frozen file holds 3, the length used in the insurer's illustration.",
+      "clause": {
+        "sourceId": "sbi-super-top-up",
+        "page": 19,
+        "section": "Section 7: Schedule of Benefits, Plans",
+        "quote": "Pro: Long Term Aggregate Deductible (applicable to 2 and 3 years policy period)"
+      }
+    }
+  },
+  "corrections": [
+    {
+      "policyId": "care-supreme-enhance-plan-a",
+      "added": "2026-12-28",
+      "rule": "claimDate",
+      "page": 27,
+      "was": "6.1.3 Claim intimation",
+      "is": "6.1.2 (b)(v)",
+      "note": "Section label only. The page and the quoted words were right."
+    }
+  ]
+}
