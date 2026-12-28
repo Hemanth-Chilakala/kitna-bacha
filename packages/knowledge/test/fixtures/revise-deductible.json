@@ -1,0 +1,14 @@
+{
+  "item": "deductibleReset",
+  "value": "policy_year",
+  "by": "lead",
+  "note": "Read as an annual plan.",
+  "quotes": [
+    {
+      "sourceId": "fx-brochure",
+      "page": 1,
+      "section": "At a glance",
+      "quote": "The deductible is restored every Policy Year for annual plans."
+    }
+  ]
+}
