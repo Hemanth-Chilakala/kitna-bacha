@@ -95,7 +95,7 @@ async function main() {
     const rules: RulePart = exp.rules ?? exp;
     const id = exp.policyId ?? opt.policy;
     const data: PolicyConfig = readJson(opt.data ?? dataPolicy(id).pathname);
-    const rows = compareRules(rules, data);
+    const rows = compareRules(rules, data, exp.evidence?.claimDate?.value);
     for (const r of rows) {
       const pages = r.item.startsWith("termYears") ? "" : `  data pages [${r.dataPages.join(", ")}]  export pages [${r.exportPages.join(", ")}]  shared quote: ${r.sharedQuote ? "yes" : "no"}`;
       console.log(`${r.same ? "SAME" : "DIFF"}  ${r.item.padEnd(26)} data=${r.data}  export=${r.exported}${pages}`);

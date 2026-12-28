@@ -1,0 +1,54 @@
+{
+  "policyId": "hdfc-medisure-super-top-up",
+  "rules": {
+    "coverLimit": {
+      "value": "aggregate",
+      "quotes": [
+        { "sourceId": "hdfc-wording", "page": 9, "section": "Def 6 Sum Insured", "quote": "the Sum Insured representing Our maximum liability for any or all claims during the Policy Period specified in the Schedule." },
+        { "sourceId": "hdfc-wording", "page": 9, "section": "Def 6 Sum Insured", "quote": "In the event of a claim being admitted under this Policy, the Sum Insured for the remaining Policy Period shall stand correspondingly reduced by the amount of claim paid (including ‘taxes’) or admitted" }
+      ],
+      "confidence": 0.95,
+      "note": "One sum insured covers all claims; each paid or admitted claim reduces what remains."
+    },
+    "coverReset": {
+      "value": "policy_year",
+      "quotes": [
+        { "sourceId": "hdfc-wording", "page": 9, "section": "Def 6 Sum Insured", "quote": "These limits will lapse at the end of the first year and fresh limits up to the full Sum Insured as opted will be available for the second/third year." },
+        { "sourceId": "hdfc-wording", "page": 10, "section": "Def 19 Policy Year", "quote": "Policy Year means a year following the Commencement Date and its subsequent annual anniversary." }
+      ],
+      "confidence": 0.8,
+      "note": "Def 6 says the limit applies for the Policy Period, but for multi-year policies fresh limits apply each year. For this one-year policy renewed without a break, the policy year and policy period start on the same date, so the full sum insured is available again at each annual renewal."
+    },
+    "deductibleScope": {
+      "value": "aggregate",
+      "quotes": [
+        { "sourceId": "hdfc-wording", "page": 9, "section": "Def 3 Aggregate Deductible", "quote": "The deductible is applicable in aggregate towards hospitalization expenses incurred which are admissible under this Policy (and not excluded) during the Policy Year period by Insured Person (individual policy)" },
+        { "sourceId": "hdfc-wording", "page": 3, "section": "Section A Preamble", "quote": "The liability of the Company to pay the admissible Claim under that Policy Year will commence only once Aggregate Deductible has been exhausted." }
+      ],
+      "confidence": 0.95,
+      "note": "The deductible is used up by the total of admissible expenses, not taken from each claim."
+    },
+    "deductibleReset": {
+      "value": "policy_year",
+      "quotes": [
+        { "sourceId": "hdfc-wording", "page": 9, "section": "Def 3 Aggregate Deductible", "quote": "The deductible is applicable in aggregate towards hospitalization expenses incurred which are admissible under this Policy (and not excluded) during the Policy Year period by Insured Person (individual policy)" },
+        { "sourceId": "hdfc-wording", "page": 3, "section": "Section A Preamble", "quote": "The liability of the Company to pay the admissible Claim under that Policy Year will commence only once Aggregate Deductible has been exhausted." }
+      ],
+      "confidence": 0.85,
+      "note": "The deductible is counted against expenses in each Policy Year, so it starts again at full amount each policy year. For a one-year policy this is the same as each renewal."
+    },
+    "claimDate": {
+      "value": "not_stated",
+      "quotes": [],
+      "confidence": 0.6,
+      "note": "I looked at the Preamble (Section A), Section C.1 (cover applies if an Illness or Accident happens 'during the Policy Period'), Def 3 (deductible counts expenses 'incurred ... during the Policy Year period'), Def 6, Def 19, and the claims procedure. None of them says whether the admission date, the discharge date, or the date the illness or injury began decides the policy year a hospitalisation counts in. Def 3 suggests it goes by when the expenses were incurred, and that is not one of the listed values."
+    }
+  },
+  "coverAdditions": [],
+  "openQuestions": [
+    { "rule": "claimDate", "question": "If a hospitalisation starts in one policy year and ends in the next, which year's sum insured and deductible apply: the year of admission, the year of discharge, or each year for the expenses incurred in it?" },
+    { "rule": "deductibleReset", "question": "Expenses are counted 'during the Policy Year period'. Are pre- and post-hospitalisation expenses that fall in a different policy year from the hospitalisation counted against that other year's deductible?" },
+    { "rule": "coverReset", "question": "Def 6 calls the sum insured the maximum liability 'during the Policy Period' and resets it each year only for two- and three-year policies. The wording does not say outright that the reset applies at a renewal of a one-year policy, though it would follow from issuing a new policy period." },
+    { "rule": null, "question": "The Withdrawal of Policy clause refers to carrying over 'Cumulative Bonus', but no bonus benefit is defined anywhere for this plan. Does any bonus apply?" }
+  ]
+}

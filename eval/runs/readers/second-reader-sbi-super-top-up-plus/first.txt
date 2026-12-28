@@ -1,0 +1,186 @@
+{
+  "policyId": "sbi-super-top-up-plus",
+  "rules": {
+    "coverLimit": {
+      "value": "aggregate",
+      "quotes": [
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 5,
+          "section": "Section 2, 21) Sum Insured",
+          "quote": "Sum Insured means the maximum, total and cumulative liability\nof the Company, excluding Cumulative Bonus, to pay the claims\nmade under the Policy in respect of that Insured Person (on\nIndividual basis)"
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 17,
+          "section": "Automatic change in Coverage under the policy, ii",
+          "quote": "Upon exhaustion of Sum Insured and Cumulative Bonus,\nfor the policy year."
+        }
+      ],
+      "confidence": 1,
+      "note": "All claims for the insured person share one annual limit. The cumulative bonus is separate."
+    },
+    "coverReset": {
+      "value": "policy_year",
+      "quotes": [
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 20,
+          "section": "Section 7, Note 1",
+          "quote": "The Sum Insured gets freshen every year."
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 5,
+          "section": "Section 2, 18) Policy Year",
+          "quote": "For the purpose of subsequent years,\nPolicy Year shall mean a period of 12 months commencing from\nthe end of previous Policy Year and lapsing on the last day of\nsuch 12month period"
+        }
+      ],
+      "confidence": 1,
+      "note": "The full base sum insured is available at the start of each of the three policy years and again at renewal."
+    },
+    "deductibleScope": {
+      "value": "aggregate",
+      "quotes": [
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 2,
+          "section": "Section 2, 15)(i) Deductible",
+          "quote": "Deductible applicable under this Policy for Plus plan is\nAnnual Aggregate Deductible."
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 2,
+          "section": "Section 2, 15)(i) Deductible",
+          "quote": "For a claim to become\npayable, the sum of all admissible claims under the Policy,\nsubject to Policy terms and conditions, in a given Policy\nYear has to exceed the Aggregate Deductible as\nmentioned in the Policy Schedule."
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 2,
+          "section": "Section 2, 15) Deductible",
+          "quote": "A Deductible does not reduce the Sum Insured."
+        }
+      ],
+      "confidence": 1,
+      "note": "Admissible claims accumulate within each policy year. Only the excess over the annual deductible is payable, and the deductible does not reduce the sum insured."
+    },
+    "deductibleReset": {
+      "value": "policy_year",
+      "quotes": [
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 20,
+          "section": "Section 7, Note 2",
+          "quote": "For Plan \u2018Plus\u2019, the Deductible reconstituted to every Policy Year\n(1 year)"
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 2,
+          "section": "Section 2, 15)(i) Deductible",
+          "quote": "the sum of all admissible claims under the Policy,\nsubject to Policy terms and conditions, in a given Policy\nYear has to exceed the Aggregate Deductible as\nmentioned in the Policy Schedule."
+        }
+      ],
+      "confidence": 1,
+      "note": "The deductible starts afresh every 12 months, including within the three-year term."
+    },
+    "claimDate": {
+      "value": "not_stated",
+      "quotes": [
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 5,
+          "section": "3.1 In Patient Treatment",
+          "quote": "If any of the Insured Person, during the Policy Year, is diagnosed with\nany Illness or su\ufffders any Injury that requires Inpatient Treatment on\nthe written advice of a Medical Practitioner"
+        }
+      ],
+      "confidence": 0.95,
+      "note": "Section 3.1 ties eligibility to diagnosis or injury during the policy year. Neither the definitions in Section 2 nor the claim procedures in Section 6 say which year a hospital stay spanning two years counts against."
+    }
+  },
+  "coverAdditions": [
+    {
+      "kind": "claim_free_bonus",
+      "summary": "With uninterrupted renewal, each claim-free year adds 10% of the previous year\u2019s sum insured, up to 100% of the current sum insured, and a claim leaves earlier bonuses intact.",
+      "quotes": [
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 11,
+          "section": "3.25 Cumulative Bonus",
+          "quote": "At the end of each completed and continuous claim free Policy Year,\nWe will provide Cumulative Bonus which will increase 10% of the\nSum Insured of immediate preceding Policy Year"
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 11,
+          "section": "3.25 Cumulative Bonus",
+          "quote": "provided the Policy\nis renewed with Us without a break, subject to maximum cap of 100%\nof the Sum Insured under the current Policy Year."
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 11,
+          "section": "3.25 Cumulative Bonus",
+          "quote": "If a claim is made in\nany particular Policy Year, the Cumulative Bonus accrued shall not be\nreduced and no Cumulative Bonus will be earned on the Policy\nRenewal."
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 11,
+          "section": "Specific Condition Applicable to 3.25 Cumulative Bonus",
+          "quote": "For a claim to be admissible under Cumulative Bonus it\nshould be admissible under the Bene\ufffdt 3.1 to 3.8 and 3.13."
+        }
+      ],
+      "confidence": 1,
+      "note": "The bonus applies to eligible claims under benefits 3.1 to 3.8 and 3.13."
+    },
+    {
+      "kind": "optional_restore",
+      "summary": "If you buy Unlimited Restore, the insurer refills your base cover after each eligible claim is settled, as often as needed for later claims involving the same or a different condition.",
+      "quotes": [
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 6,
+          "section": "3B. Optional Covers",
+          "quote": "The covers listed below are optional covers and are available to the\nInsured Persons, on payment of additional premium, subject to\nbelow mentioned terms, conditions, and exclusions."
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 10,
+          "section": "3.18 Unlimited Restore",
+          "quote": "the Sum Insured shall be restored to full extent\nimmediately after settlement of a claim under Bene\ufffdts 3.1\n(In Patient Treatment)"
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 10,
+          "section": "3.18 Unlimited Restore",
+          "quote": "The Restored Sum Insured shall be available only for all\nsubsequent claims.\nThe Restored Sum Insured can be utilized unlimited times\nfor subsequent claims for related or unrelated illness/\ninjury."
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 10,
+          "section": "3.18 Unlimited Restore",
+          "quote": "c. Unlimited Restored Bene\ufffdt (if opted)"
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 20,
+          "section": "Section 7, Optional Covers, Unlimited Restore",
+          "quote": "Unlimited restore up to\n100% of Sum Insured, for\nrelated and unrelated\nillness/ injury"
+        }
+      ],
+      "confidence": 1,
+      "note": "Clause 3.18 lists the base sum insured first, then the cumulative bonus, then restored cover. It provides for restoration after settlement without expressly requiring full exhaustion first."
+    }
+  ],
+  "openQuestions": [
+    {
+      "rule": "claimDate",
+      "question": "If diagnosis, admission and discharge fall in different policy years, which year\u2019s limits apply to the hospital bill?"
+    },
+    {
+      "rule": "coverAdditions",
+      "question": "On a three-year policy, can the insured use a claim-free year\u2019s bonus in the next policy year within the same term, or only after renewal?"
+    },
+    {
+      "rule": "coverAdditions",
+      "question": "If Unlimited Restore was purchased, does the automatic termination provision on exhaustion of the sum insured and bonus leave restored cover available for subsequent claims that year?"
+    }
+  ]
+}

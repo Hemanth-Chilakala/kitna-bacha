@@ -599,7 +599,8 @@ function sharesQuote(a: ClauseRef[], b: ClauseRef[]): boolean {
 }
 
 /** Compares an exported rule part with a policy file, rule by rule. Reports; never changes either side. */
-export function compareRules(exported: RulePart, data: PolicyConfig): CompareRow[] {
+export function compareRules(exported: RulePart, data: PolicyConfig, boardClaimDate?: string): CompareRow[] {
+  // A PolicyConfig has no claimDate value, only clauses, so without the board's own value a quoted clause is taken to mean admission.
   const claimDate = (p: RulePart) => (p.clauses.claimDate.length > 0 ? "admission" : "not_stated");
   const value = (p: RulePart, rule: RuleKey): string => {
     switch (rule) {
@@ -612,7 +613,7 @@ export function compareRules(exported: RulePart, data: PolicyConfig): CompareRow
   };
   const rows: CompareRow[] = RULES.map((rule) => {
     const d = value(data, rule);
-    const e = value(exported, rule);
+    const e = rule === "claimDate" && boardClaimDate ? boardClaimDate : value(exported, rule);
     return { item: rule, data: d, exported: e, same: d === e, dataPages: pagesOf(data.clauses[rule]), exportPages: pagesOf(exported.clauses[rule]), sharedQuote: sharesQuote(data.clauses[rule], exported.clauses[rule]) };
   });
   rows.push({ item: "termYears", data: String(data.termYears), exported: String(exported.termYears), same: data.termYears === exported.termYears, dataPages: [], exportPages: [], sharedQuote: false });

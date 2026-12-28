@@ -1,0 +1,342 @@
+{
+  "policyId": "care-supreme-enhance-plan-a",
+  "board": "ea89af0e",
+  "exportedAt": "2026-12-28T03:26:29.027Z",
+  "rules": {
+    "termYears": 1,
+    "coverReset": "policy_year",
+    "deductibleScope": "aggregate",
+    "deductibleReset": "policy_year",
+    "coverAdditions": [
+      {
+        "kind": "yearly_bonus",
+        "summary": "For each completed, continuous policy year your sum insured grows by 10% of the sum insured, up to 100%, and claims do not stop or reduce it.",
+        "clauses": [
+          {
+            "sourceId": "care-enhance",
+            "page": 11,
+            "section": "3.1.3 Cumulative Bonus",
+            "quote": "At the end of each Policy Year, the Company will enhance the Sum Insured by 10% flat, on a cumulative basis, as a Cumulative Bonus for each completed and continuous Policy Year"
+          },
+          {
+            "sourceId": "care-enhance",
+            "page": 11,
+            "section": "3.1.3 Cumulative Bonus (vi)",
+            "quote": "In the event of a Claim there is no impact on the accrual of Cumulative Bonus."
+          },
+          {
+            "sourceId": "care-enhance",
+            "page": 11,
+            "section": "3.1.3(i)",
+            "quote": "In any Policy Year, the accrued Cumulative\nBonus, shall not exceed 100% of the Sum\nInsured available in the expiring Policy or\nrenewed Policy, wherever Sum Insured is\nlower."
+          },
+          {
+            "sourceId": "care-enhance",
+            "page": 11,
+            "section": "3.1.3(xi)",
+            "quote": "Cumulative Bonus would be credited\nautomatically to the subsequent Policy\nyear, even in case of multi-year Policies\n(with 2 or 3 year policy tenure)."
+          }
+        ]
+      },
+      {
+        "kind": "recharge",
+        "summary": "If your base sum insured runs out in a policy year, it is refilled automatically, as many times as needed, for later hospitalisation claims in that same year.",
+        "clauses": [
+          {
+            "sourceId": "care-enhance",
+            "page": 11,
+            "section": "3.1.4 Unlimited Automatic Recharge",
+            "quote": "the Company agrees to automatically make the reinstatement of up to the base Sum Insured unlimited times in a policy year which is valid for that Policy Year only"
+          },
+          {
+            "sourceId": "care-enhance",
+            "page": 11,
+            "section": "3.1.4 Unlimited Automatic Recharge (i)",
+            "quote": "The Recharge shall be utilized only after the base Sum Insured has been completely exhausted in that Policy Year."
+          },
+          {
+            "sourceId": "care-enhance",
+            "page": 11,
+            "section": "3.1.4 Unlimited Automatic Recharge",
+            "quote": "Company agrees to automatically make the reinstatement of up to the base Sum Insured\nunlimited times in a policy year which is valid for\nthat Policy Year only"
+          },
+          {
+            "sourceId": "care-enhance",
+            "page": 11,
+            "section": "3.1.4(ii)",
+            "quote": "A Claim will be admissible under the\nRecharge only if the Claim is admissible\nunder Benefit 'Hospitalization Expenses'."
+          },
+          {
+            "sourceId": "care-enhance",
+            "page": 12,
+            "section": "3.1.4(iii)",
+            "quote": "Recharge amount can be utilized for same\nillness as well as different Illnesses."
+          },
+          {
+            "sourceId": "care-enhance",
+            "page": 12,
+            "section": "3.1.4(iv)",
+            "quote": "The Sum Insured available under this\nBenefit can only be utilized for Benefits –\n'Hospitalization Expenses' and 'Road\nAmbulance Cover'."
+          },
+          {
+            "sourceId": "care-enhance",
+            "page": 12,
+            "section": "3.1.4(vii)",
+            "quote": "(vii) Any unutilized Recharge cannot be carried\nforward to any subsequent Policy Year."
+          }
+        ]
+      }
+    ],
+    "clauses": {
+      "coverLimit": [
+        {
+          "sourceId": "care-enhance",
+          "page": 8,
+          "section": "3. General conditions applicable to all the Benefits and Optional Benefits, item 7",
+          "quote": "the amount shall reduce the Sum Insured for the Policy Year and only the balance shall be available for all the future claims for that Policy Year."
+        },
+        {
+          "sourceId": "care-enhance",
+          "page": 29,
+          "section": "6.1.7 Payment Terms (g)",
+          "quote": "Under this Policy, the Company's total, cumulative, maximum liability during the Policy Year is maximum up to the Sum Insured unless any additional Sum Insured available or accrued under any Benefit."
+        },
+        {
+          "sourceId": "care-enhance",
+          "page": 8,
+          "section": "3. General Conditions Applicable to All the Benefits and Optional Benefits, item 4(II)",
+          "quote": "For any single Claim during a Policy Year, the\nmaximum Claim amount payable shall be sum\ntotal of Sum Insured, Cumulative Bonus."
+        }
+      ],
+      "coverReset": [
+        {
+          "sourceId": "care-enhance",
+          "page": 8,
+          "section": "3. General conditions applicable to all the Benefits and Optional Benefits, item 7",
+          "quote": "the amount shall reduce the Sum Insured for the Policy Year and only the balance shall be available for all the future claims for that Policy Year."
+        },
+        {
+          "sourceId": "care-enhance",
+          "page": 7,
+          "section": "2.2.20 Policy Year",
+          "quote": "Policy Year means a period of one year commencing on the Policy Period Start Date or any anniversary thereof."
+        },
+        {
+          "sourceId": "care-enhance",
+          "page": 29,
+          "section": "6.1.7(g) Payment Terms",
+          "quote": "Under this Policy, the Company's total,\ncumulative, maximum liability during the\nPolicy Year is maximum up to the Sum Insured\nunless any additional Sum Insured available or\naccrued under any Benefit."
+        },
+        {
+          "sourceId": "care-enhance",
+          "page": 12,
+          "section": "3.1.4(vii)",
+          "quote": "(vii) Any unutilized Recharge cannot be carried\nforward to any subsequent Policy Year."
+        }
+      ],
+      "deductibleScope": [
+        {
+          "sourceId": "care-enhance",
+          "page": 8,
+          "section": "3. General conditions applicable to all the Benefits and Optional Benefits, item 2",
+          "quote": "Deductible will be applicable on the aggregate basis of all admissible claims in a Policy year under Plan A"
+        },
+        {
+          "sourceId": "care-enhance",
+          "page": 28,
+          "section": "6.1.6 Claim Assessment, Plan A (a)(ii)",
+          "quote": "The Deductible shall be applied to the aggregate of all Claims that are either paid or payable under this Policy."
+        },
+        {
+          "sourceId": "care-enhance",
+          "page": 29,
+          "section": "6.1.7 Illustration I (Applicable for Plan A) (ii)",
+          "quote": "The Deductible shall be applicable on an aggregate basis for all Claims made by the Insured Person in a Policy Year."
+        },
+        {
+          "sourceId": "care-enhance",
+          "page": 28,
+          "section": "6.1.6 Claim Assessment, Plan A, a(ii)",
+          "quote": "The Company's liability to\nmake payment shall commence\nonly once the aggregate amount of\nall Claims payable or paid exceed\nthe Deductible."
+        }
+      ],
+      "deductibleReset": [
+        {
+          "sourceId": "care-enhance",
+          "page": 29,
+          "section": "6.1.7 Illustration I (Applicable for Plan A) (ii)",
+          "quote": "The Deductible shall be applicable on an aggregate basis for all Claims made by the Insured Person in a Policy Year."
+        },
+        {
+          "sourceId": "care-enhance",
+          "page": 8,
+          "section": "3. General conditions applicable to all the Benefits and Optional Benefits, item 2",
+          "quote": "Deductible will be applicable on the aggregate basis of all admissible claims in a Policy year under Plan A"
+        },
+        {
+          "sourceId": "care-enhance",
+          "page": 7,
+          "section": "2.2.20",
+          "quote": "Policy Year means a period of one year\ncommencing on the Policy Period Start Date or\nany anniversary thereof."
+        }
+      ],
+      "claimDate": [
+        {
+          "sourceId": "care-enhance",
+          "page": 27,
+          "section": "6.1.2 Re-imbursement Facility (v)",
+          "quote": "'Date of Loss' under Reimbursement Facility is the 'Date of Admission' to Hospital in case of Hospitalization"
+        },
+        {
+          "sourceId": "care-enhance",
+          "page": 29,
+          "section": "6.1.7 Payment Terms (d)",
+          "quote": "The Claim shall be paid only for the Policy Year in which the Insured event which gives rise to a Claim under this Policy occurs."
+        },
+        {
+          "sourceId": "care-enhance",
+          "page": 4,
+          "section": "2.1.20",
+          "quote": "Hospitalization (not applicable for Overseas\nTravel Insurance) means admission in a Hospital\nfor a minimum period of 24 consecutive 'Inpatient Care' hours"
+        }
+      ]
+    },
+    "notes": [
+      "coverLimit: Each paid claim reduces the Sum Insured left for later claims in the same Policy Year (subject to Cumulative Bonus and Unlimited Automatic Recharge).",
+      "coverLimit: Each payment reduces the balance for later claims that year. The single-claim ceiling is the sum insured plus cumulative bonus, subject to the available cover.",
+      "coverReset: The limit is framed per Policy Year. With a one-year policy the Policy Year and Policy Period coincide, so the full Sum Insured is available again at each renewal either way. Clause 6.1.7(b) speaks of the Sum Insured being exhausted 'during the Policy Period', which matters only for multi-year tenures.",
+      "coverReset: The cumulative limit applies to each policy year. With continuous annual renewals, the full base sum insured is available again on each anniversary.",
+      "deductibleScope: Plan A uses an aggregate deductible; Plan B is per claim. Illustration I (i) talks about 'the Deductible on that Claim', which reads oddly but sits next to the explicit aggregate statement.",
+      "deductibleScope: Plan A counts admissible claims together and pays only the amount above the shared deductible.",
+      "deductibleReset: The aggregate is counted per Policy Year. On a one-year policy this is the same as each new policy period.",
+      "deductibleReset: A new annual total starts on each policy anniversary, so the full deductible applies again.",
+      "claimDate: Claims count in the Policy Year in which the insured event occurs. Date of Loss is defined as the date of admission for hospitalisation, but that definition appears under the reimbursement section, and the text never directly links the Policy Year to the date of admission.",
+      "claimDate: The policy assigns the claim to the year of the insured event and defines hospitalisation as admission. It expressly uses admission as the date of loss for reimbursement. Applying that date to cashless claims relies on the general definition.",
+      "addition:yearly_bonus: Capped at 100% of the Sum Insured. It is lost if the policy is not renewed by the end of the grace period.",
+      "addition:yearly_bonus: The cap uses the lower of the expiring and renewed sums insured, which are the same here.",
+      "addition:recharge: Listed under Base Benefits (Plan A). It covers only Hospitalization Expenses and Road Ambulance Cover, and any unused recharge does not carry forward to the next year.",
+      "addition:recharge: The insurer uses the base sum insured first, then the cumulative bonus, then recharge. Recharge covers hospitalisation and related road ambulance expenses for the same or a different illness. Unused recharge expires at year-end."
+    ]
+  },
+  "evidence": {
+    "coverLimit": {
+      "value": "aggregate",
+      "readings": [
+        "e1",
+        "e29"
+      ],
+      "quotes": [
+        "e10",
+        "e11",
+        "e38",
+        "e39",
+        "e40"
+      ]
+    },
+    "coverReset": {
+      "value": "policy_year",
+      "readings": [
+        "e2",
+        "e30"
+      ],
+      "quotes": [
+        "e12",
+        "e13",
+        "e41",
+        "e42",
+        "e43"
+      ]
+    },
+    "deductibleScope": {
+      "value": "aggregate",
+      "readings": [
+        "e3",
+        "e31"
+      ],
+      "quotes": [
+        "e14",
+        "e15",
+        "e16",
+        "e44",
+        "e45",
+        "e46"
+      ]
+    },
+    "deductibleReset": {
+      "value": "policy_year",
+      "readings": [
+        "e4",
+        "e32"
+      ],
+      "quotes": [
+        "e17",
+        "e18",
+        "e47",
+        "e48",
+        "e49"
+      ]
+    },
+    "claimDate": {
+      "value": "admission",
+      "readings": [
+        "e5",
+        "e33"
+      ],
+      "quotes": [
+        "e19",
+        "e20",
+        "e50",
+        "e51",
+        "e52"
+      ]
+    },
+    "addition:yearly_bonus": {
+      "value": "present",
+      "readings": [
+        "e6",
+        "e34"
+      ],
+      "quotes": [
+        "e21",
+        "e22",
+        "e53",
+        "e54",
+        "e55",
+        "e56"
+      ]
+    },
+    "addition:claim_free_bonus": {
+      "value": "absent",
+      "readings": [
+        "e7",
+        "e35"
+      ],
+      "quotes": []
+    },
+    "addition:recharge": {
+      "value": "present",
+      "readings": [
+        "e8",
+        "e36"
+      ],
+      "quotes": [
+        "e23",
+        "e24",
+        "e57",
+        "e58",
+        "e59",
+        "e60",
+        "e61",
+        "e62"
+      ]
+    },
+    "addition:optional_restore": {
+      "value": "absent",
+      "readings": [
+        "e9",
+        "e37"
+      ],
+      "quotes": []
+    }
+  }
+}

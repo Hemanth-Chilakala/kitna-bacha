@@ -1,0 +1,583 @@
+{
+  "scoredAt": "2026-12-28T03:27:34.287Z",
+  "frozenAt": "2026-12-28T03:23:08.039Z",
+  "runs": "/home/Hemanth/irys/kitna-bacha/eval/runs/questions",
+  "tools": {
+    "astra-6.3": {
+      "first": {
+        "answered": 12,
+        "staysRight": 33,
+        "stays": 33,
+        "timelinesRight": 12,
+        "timelines": 12,
+        "questions": [
+          {
+            "question": "t01",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t02",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t03",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t04",
+            "answered": true,
+            "staysRight": 4,
+            "stays": 4,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t05",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t06",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t07",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t08",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t09",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t10",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t11",
+            "answered": true,
+            "staysRight": 4,
+            "stays": 4,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t12",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          }
+        ]
+      },
+      "corrected": null
+    },
+    "gemini-helium": {
+      "first": {
+        "answered": 12,
+        "staysRight": 33,
+        "stays": 33,
+        "timelinesRight": 12,
+        "timelines": 12,
+        "questions": [
+          {
+            "question": "t01",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t02",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t03",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t04",
+            "answered": true,
+            "staysRight": 4,
+            "stays": 4,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t05",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t06",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t07",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t08",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t09",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t10",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t11",
+            "answered": true,
+            "staysRight": 4,
+            "stays": 4,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t12",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          }
+        ]
+      },
+      "corrected": null
+    },
+    "haiku-5.5": {
+      "first": {
+        "answered": 12,
+        "staysRight": 33,
+        "stays": 33,
+        "timelinesRight": 12,
+        "timelines": 12,
+        "questions": [
+          {
+            "question": "t01",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t02",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t03",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t04",
+            "answered": true,
+            "staysRight": 4,
+            "stays": 4,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t05",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t06",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t07",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t08",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t09",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t10",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t11",
+            "answered": true,
+            "staysRight": 4,
+            "stays": 4,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t12",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          }
+        ]
+      },
+      "corrected": null
+    },
+    "opus-5.5": {
+      "first": {
+        "answered": 12,
+        "staysRight": 33,
+        "stays": 33,
+        "timelinesRight": 12,
+        "timelines": 12,
+        "questions": [
+          {
+            "question": "t01",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t02",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t03",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t04",
+            "answered": true,
+            "staysRight": 4,
+            "stays": 4,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t05",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t06",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t07",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t08",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t09",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t10",
+            "answered": true,
+            "staysRight": 3,
+            "stays": 3,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t11",
+            "answered": true,
+            "staysRight": 4,
+            "stays": 4,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          },
+          {
+            "question": "t12",
+            "answered": true,
+            "staysRight": 2,
+            "stays": 2,
+            "timelineRight": true,
+            "totalRight": true,
+            "wrong": [],
+            "error": null,
+            "formatIssues": []
+          }
+        ]
+      },
+      "corrected": null
+    }
+  }
+}

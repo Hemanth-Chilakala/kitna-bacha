@@ -53,7 +53,7 @@ export interface ReaderOutput {
   reader?: string;
   rules: Record<RuleKey, RuleReading>;
   coverAdditions: AdditionReading[];
-  openQuestions: { rule: RuleKey | null; question: string }[];
+  openQuestions: { rule: RuleKey | "coverAdditions" | null; question: string }[];
 }
 
 /** A single new reading of one item, from a resolution or a revision. */
@@ -130,7 +130,8 @@ export function checkOutput(raw: unknown, role: "reader" | "challenger"): string
     raw.openQuestions.forEach((q, i) => {
       const w = `openQuestions[${i}]`;
       if (!isObj(q) || typeof q.question !== "string") return void errors.push(`${w}: must be an object with a question`);
-      if (q.rule !== null && q.rule !== undefined && !RULES.includes(q.rule as RuleKey)) errors.push(`${w}.rule: must be a rule name or null`);
+      if (q.rule !== null && q.rule !== undefined && q.rule !== "coverAdditions" && !RULES.includes(q.rule as RuleKey))
+        errors.push(`${w}.rule: must be a rule name, coverAdditions or null`);
     });
   return errors;
 }

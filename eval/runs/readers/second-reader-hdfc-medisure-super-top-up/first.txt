@@ -1,0 +1,114 @@
+{
+  "policyId": "hdfc-medisure-super-top-up",
+  "rules": {
+    "coverLimit": {
+      "value": "aggregate",
+      "quotes": [
+        {
+          "sourceId": "hdfc-wording",
+          "page": 9,
+          "section": "Section B.II, Def 6, Sum Insured",
+          "quote": "Sum Insured means, subject to terms, conditions and exclusions of this Policy, the Sum Insured\nrepresenting Our maximum liability for any or all claims during the Policy Period specified in the\nSchedule."
+        },
+        {
+          "sourceId": "hdfc-wording",
+          "page": 9,
+          "section": "Section B.II, Def 6, Sum Insured",
+          "quote": "In the event of a claim being admitted under this Policy, the Sum Insured for the remaining Policy\nPeriod shall stand correspondingly reduced by the amount of claim paid (including \u2018taxes\u2019) or\nadmitted and shall be reckoned accordingly."
+        }
+      ],
+      "confidence": 1,
+      "note": "All claims share one limit. Each amount paid or admitted reduces the balance available for subsequent claims."
+    },
+    "coverReset": {
+      "value": "policy_year",
+      "quotes": [
+        {
+          "sourceId": "hdfc-wording",
+          "page": 9,
+          "section": "Section B.II, Def 6, Sum Insured",
+          "quote": "In case of two/three year policies, the Sum Insured specified on the Policy is the limit for the first\nPolicy Year."
+        },
+        {
+          "sourceId": "hdfc-wording",
+          "page": 9,
+          "section": "Section B.II, Def 6, Sum Insured",
+          "quote": "These limits will lapse at the end of the first year and fresh limits up to the full Sum\nInsured as opted will be available for the second/third year."
+        },
+        {
+          "sourceId": "hdfc-wording",
+          "page": 10,
+          "section": "Section B.II, Def 19, Policy Year",
+          "quote": "Policy Year means a year following the Commencement Date and its subsequent annual\nanniversary."
+        }
+      ],
+      "confidence": 1,
+      "note": "The full limit returns each policy year, even within a multi-year policy. For this one-year policy, the anniversary coincides with renewal."
+    },
+    "deductibleScope": {
+      "value": "aggregate",
+      "quotes": [
+        {
+          "sourceId": "hdfc-wording",
+          "page": 9,
+          "section": "Section B.II, Def 3, Aggregate Deductible",
+          "quote": "The deductible is applicable in aggregate towards hospitalization expenses incurred\nwhich are admissible under this Policy (and not excluded) during the Policy Year period by Insured\nPerson (individual policy)"
+        },
+        {
+          "sourceId": "hdfc-wording",
+          "page": 3,
+          "section": "Section A. Preamble",
+          "quote": "The liability of the Company to pay the admissible Claim under that Policy Year will\ncommence only once Aggregate Deductible has been exhausted."
+        },
+        {
+          "sourceId": "hdfc-wording",
+          "page": 9,
+          "section": "Section B.II, Def 3, Aggregate Deductible",
+          "quote": "An Aggregate deductible does not reduce the\nSum Insured."
+        }
+      ],
+      "confidence": 1,
+      "note": "Admissible hospitalisation expenses accumulate toward one deductible. Only the excess is payable, and the deductible leaves the sum insured intact."
+    },
+    "deductibleReset": {
+      "value": "policy_year",
+      "quotes": [
+        {
+          "sourceId": "hdfc-wording",
+          "page": 9,
+          "section": "Section B.II, Def 3, Aggregate Deductible",
+          "quote": "The deductible is applicable in aggregate towards hospitalization expenses incurred\nwhich are admissible under this Policy (and not excluded) during the Policy Year period by Insured\nPerson (individual policy)"
+        },
+        {
+          "sourceId": "hdfc-wording",
+          "page": 10,
+          "section": "Section B.II, Def 19, Policy Year",
+          "quote": "Policy Year means a year following the Commencement Date and its subsequent annual\nanniversary."
+        }
+      ],
+      "confidence": 0.99,
+      "note": "The deductible applies to the total admissible expenses incurred in each policy year. That total starts again on each policy anniversary."
+    },
+    "claimDate": {
+      "value": "not_stated",
+      "quotes": [],
+      "confidence": 0.94,
+      "note": "Sections A and C.1 require illness or accident during the policy period. Section B defines illness, hospitalisation and the annual deductible. Section F.I requests admission and discharge dates for notification. None assigns the entire claim to a particular year when treatment spans renewal."
+    }
+  },
+  "coverAdditions": [],
+  "openQuestions": [
+    {
+      "rule": "claimDate",
+      "question": "If illness or injury, admission and discharge fall on different sides of renewal, which date determines the applicable sum insured and deductible, or are expenses split by the date incurred?"
+    },
+    {
+      "rule": null,
+      "question": "Does the 10% co-payment start at age 80 as suggested by the renewal guidance on page 13 of the sales literature, or at age 81 under the age-last-birthday wording on page 15 of the policy?"
+    },
+    {
+      "rule": null,
+      "question": "When the 10% co-payment applies, is it calculated on the whole admissible claim or only on the amount above the remaining deductible?"
+    }
+  ]
+}

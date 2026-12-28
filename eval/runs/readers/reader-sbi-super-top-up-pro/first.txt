@@ -1,0 +1,81 @@
+{
+  "policyId": "sbi-super-top-up-pro",
+  "rules": {
+    "coverLimit": {
+      "value": "aggregate",
+      "quotes": [
+        { "sourceId": "sbi-super-top-up", "page": 5, "section": "2.2 Specific Definitions - 21) Sum Insured", "quote": "Sum Insured means the maximum, total and cumulative liability of the Company, excluding Cumulative Bonus, to pay the claims made under the Policy in respect of that Insured Person (on Individual basis)" },
+        { "sourceId": "sbi-super-top-up", "page": 17, "section": "Automatic change in Coverage under the policy", "quote": "Upon exhaustion of Sum Insured and Cumulative Bonus, for the policy year." }
+      ],
+      "confidence": 0.9,
+      "note": "The Sum Insured is the total, cumulative liability for all claims of the insured person in the Policy Year; payments use it up (the optional Unlimited Restore benefit refills it after exhaustion). The definition is common to both plans."
+    },
+    "coverReset": {
+      "value": "policy_year",
+      "quotes": [
+        { "sourceId": "sbi-super-top-up", "page": 5, "section": "2.2 Specific Definitions - 21) Sum Insured", "quote": "to pay the claims made under the Policy in respect of that Insured Person (on Individual basis) or all Insured Persons (on Floater basis) during the Policy Year." },
+        { "sourceId": "sbi-super-top-up", "page": 20, "section": "Section 7: Schedule of Benefits - Note", "quote": "The Sum Insured gets freshen every year." }
+      ],
+      "confidence": 0.8,
+      "note": "Even under Pro, where the deductible runs over the whole 3-year Policy Period, the Sum Insured is defined per Policy Year and the schedule note says it is refreshed every year."
+    },
+    "deductibleScope": {
+      "value": "aggregate",
+      "quotes": [
+        { "sourceId": "sbi-super-top-up", "page": 2, "section": "2.1 Standard Definitions - 15) Deductible", "quote": "Deductible applicable under this Policy for Pro plan is Long Term Aggregate Deductible." },
+        { "sourceId": "sbi-super-top-up", "page": 2, "section": "2.1 Standard Definitions - 15) Deductible", "quote": "For a claim to become payable, the sum of all admissible claims under the Policy, subject to Policy terms and conditions, in a given Policy Period has to exceed the Aggregate Deductible" },
+        { "sourceId": "sbi-super-top-up", "page": 20, "section": "Section 7: Schedule of Benefits - Note", "quote": "The Claims become payable once aggregate Deductible crosses." }
+      ],
+      "confidence": 0.95,
+      "note": "Pro uses a Long Term Aggregate Deductible: the total of admissible claims across the Policy Period must exceed it before anything is paid."
+    },
+    "deductibleReset": {
+      "value": "policy_period",
+      "quotes": [
+        { "sourceId": "sbi-super-top-up", "page": 20, "section": "Section 7: Schedule of Benefits - Note", "quote": "whereas for Plan ‘Pro’ the Deductible gets reconstituted at the end of Policy Period (3 year)" },
+        { "sourceId": "sbi-super-top-up", "page": 2, "section": "2.1 Standard Definitions - 15) Deductible", "quote": "in a given Policy Period has to exceed the Aggregate Deductible as mentioned in the Policy Schedule." },
+        { "sourceId": "sbi-super-top-up", "page": 19, "section": "Section 7: Schedule of Benefits - Plans", "quote": "Pro: Long Term Aggregate Deductible (applicable to 2 and 3 years policy period)" }
+      ],
+      "confidence": 0.9,
+      "note": "For Pro the deductible is consumed over the whole 3-year Policy Period and is reconstituted only at its end, i.e. it is full again at the start of a new Policy Period."
+    },
+    "claimDate": {
+      "value": "illness_or_injury",
+      "quotes": [
+        { "sourceId": "sbi-super-top-up", "page": 5, "section": "3A. Hospitalization Covers - 3.1 In Patient Treatment", "quote": "If any of the Insured Person, during the Policy Year, is diagnosed with any Illness or su�ers any Injury that requires Inpatient Treatment" },
+        { "sourceId": "sbi-super-top-up", "page": 5, "section": "Section 3: Scope of Cover", "quote": "We will pay under below listed Covers on Medically Necessary Treatment of an Insured Person due to Illness or Injury sustained or contracted during the Policy Period." }
+      ],
+      "confidence": 0.4,
+      "note": "No clause explicitly says which date assigns a claim to a Policy Year. The In Patient Treatment cover ties the Policy Year to when the illness is diagnosed or the injury is suffered, which points to the illness/injury date (strictly, diagnosis date for illness). Other covers (e.g. 3.4, 3.6) refer instead to expenses incurred during the Policy Year, and admission/discharge dates are not used for this purpose. Under Pro this matters for the yearly Sum Insured, not for the deductible, which spans the whole Policy Period."
+    }
+  },
+  "coverAdditions": [
+    {
+      "kind": "claim_free_bonus",
+      "summary": "For each claim-free Policy Year renewed without a break, your cover grows by 10% of the Sum Insured, up to a maximum of 100%, and a claim does not reduce bonus already earned.",
+      "quotes": [
+        { "sourceId": "sbi-super-top-up", "page": 11, "section": "3D. Renewal Benefits - 3.25 Cumulative Bonus", "quote": "At the end of each completed and continuous claim free Policy Year, We will provide Cumulative Bonus which will increase 10% of the Sum Insured of immediate preceding Policy Year" },
+        { "sourceId": "sbi-super-top-up", "page": 11, "section": "3D. Renewal Benefits - 3.25 Cumulative Bonus", "quote": "If a claim is made in any particular Policy Year, the Cumulative Bonus accrued shall not be reduced and no Cumulative Bonus will be earned on the Policy Renewal." }
+      ],
+      "confidence": 0.8,
+      "note": "The Schedule of Benefits lists Cumulative Bonus under 'Renewal Benefits (Base Cover)', over and above the Sum Insured. The clause speaks of each claim-free Policy Year but also of the bonus being earned 'on the Policy Renewal', so for a 3-year Pro policy it is unclear whether it is added yearly or only at renewal of the Policy Period."
+    },
+    {
+      "kind": "optional_restore",
+      "summary": "If you buy the optional Unlimited Restore Benefit, your Sum Insured is refilled to its full amount after each claim is settled, any number of times within the Policy Year, for later claims.",
+      "quotes": [
+        { "sourceId": "sbi-super-top-up", "page": 10, "section": "3B. Optional Covers - 3.18 Unlimited Restore Benefit", "quote": "We shall restore the Base Sum Insured unlimited times during the Policy Year after occurrence and payment of claim amount under the Policy" },
+        { "sourceId": "sbi-super-top-up", "page": 6, "section": "3B. Optional Covers", "quote": "The covers listed below are optional covers and are available to the Insured Persons, on payment of additional premium" },
+        { "sourceId": "sbi-super-top-up", "page": 10, "section": "3B. Optional Covers - 3.18 Unlimited Restore Benefit", "quote": "If the Unlimited Restore Bene�t is not utilized in a Policy Year it shall not be carried forward to any subsequent Policy Year." }
+      ],
+      "confidence": 0.8,
+      "note": "Benefit 3.18 sits under Section 3B Optional Covers and the utilisation sequence lists it as 'Unlimited Restored Benefit (if opted)'. The restored amount is for subsequent claims only and at any time cannot exceed the Sum Insured."
+    }
+  ],
+  "openQuestions": [
+    { "rule": "claimDate", "question": "Which Policy Year does a claim count in when the illness is diagnosed in one Policy Year but the admission, or the expenses, fall in the next one (or a stay spans the policy-year boundary)? The wording ties In Patient Treatment to the diagnosis/injury date but other covers to expenses incurred during the Policy Year, and this decides which year's Sum Insured applies." },
+    { "rule": "coverReset", "question": "Under Pro the deductible runs over the 3-year Policy Period while the Sum Insured refreshes each Policy Year; the file does not explain how claims in later years are counted against a deductible already partly used, beyond saying claims become payable once the aggregate deductible is crossed." },
+    { "rule": "coverAdditions", "question": "For a 3-year Pro policy, is the Cumulative Bonus added after each claim-free Policy Year within the Policy Period, or only on renewal of the Policy Period? And does 'claim free' mean no claim made, no claim paid, or no admissible amount, given that claims below the long-term deductible are not paid?" },
+    { "rule": "coverAdditions", "question": "The schedule table does not clearly show whether the optional Unlimited Restore Benefit is offered with the Pro plan specifically, and it does not say whether the deductible applies again to claims paid from the restored Sum Insured." }
+  ]
+}

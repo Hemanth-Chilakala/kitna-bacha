@@ -1,0 +1,335 @@
+{
+  "policyId": "sbi-super-top-up-pro",
+  "board": "8a6db851",
+  "exportedAt": "2026-12-28T03:26:50.871Z",
+  "rules": {
+    "termYears": 3,
+    "coverReset": "policy_year",
+    "deductibleScope": "aggregate",
+    "deductibleReset": "policy_term",
+    "coverAdditions": [
+      {
+        "kind": "claim_free_bonus",
+        "summary": "For each claim-free Policy Year renewed without a break, your cover grows by 10% of the Sum Insured, up to a maximum of 100%, and a claim does not reduce bonus already earned.",
+        "clauses": [
+          {
+            "sourceId": "sbi-super-top-up",
+            "page": 11,
+            "section": "3D. Renewal Benefits - 3.25 Cumulative Bonus",
+            "quote": "At the end of each completed and continuous claim free Policy Year, We will provide Cumulative Bonus which will increase 10% of the Sum Insured of immediate preceding Policy Year"
+          },
+          {
+            "sourceId": "sbi-super-top-up",
+            "page": 11,
+            "section": "3D. Renewal Benefits - 3.25 Cumulative Bonus",
+            "quote": "If a claim is made in any particular Policy Year, the Cumulative Bonus accrued shall not be reduced and no Cumulative Bonus will be earned on the Policy Renewal."
+          },
+          {
+            "sourceId": "sbi-super-top-up",
+            "page": 11,
+            "section": "3.25 Cumulative Bonus",
+            "quote": "provided the Policy\nis renewed with Us without a break, subject to maximum cap of 100%\nof the Sum Insured under the current Policy Year."
+          },
+          {
+            "sourceId": "sbi-super-top-up",
+            "page": 11,
+            "section": "Specific Condition Applicable to 3.25 Cumulative Bonus",
+            "quote": "For a claim to be admissible under Cumulative Bonus it\nshould be admissible under the Bene�t 3.1 to 3.8 and 3.13."
+          }
+        ]
+      },
+      {
+        "kind": "optional_restore",
+        "summary": "If you buy the optional Unlimited Restore Benefit, your Sum Insured is refilled to its full amount after each claim is settled, any number of times within the Policy Year, for later claims.",
+        "clauses": [
+          {
+            "sourceId": "sbi-super-top-up",
+            "page": 10,
+            "section": "3B. Optional Covers - 3.18 Unlimited Restore Benefit",
+            "quote": "We shall restore the Base Sum Insured unlimited times during the Policy Year after occurrence and payment of claim amount under the Policy"
+          },
+          {
+            "sourceId": "sbi-super-top-up",
+            "page": 6,
+            "section": "3B. Optional Covers",
+            "quote": "The covers listed below are optional covers and are available to the Insured Persons, on payment of additional premium"
+          },
+          {
+            "sourceId": "sbi-super-top-up",
+            "page": 10,
+            "section": "3B. Optional Covers - 3.18 Unlimited Restore Benefit",
+            "quote": "If the Unlimited Restore Bene�t is not utilized in a Policy Year it shall not be carried forward to any subsequent Policy Year."
+          },
+          {
+            "sourceId": "sbi-super-top-up",
+            "page": 6,
+            "section": "3B. Optional Covers",
+            "quote": "The covers listed below are optional covers and are available to the\nInsured Persons, on payment of additional premium, subject to\nbelow mentioned terms, conditions, and exclusions."
+          },
+          {
+            "sourceId": "sbi-super-top-up",
+            "page": 10,
+            "section": "3.18 Unlimited Restore",
+            "quote": "the Sum Insured shall be restored to full extent\nimmediately after settlement of a claim under Bene�ts 3.1\n(In Patient Treatment)"
+          },
+          {
+            "sourceId": "sbi-super-top-up",
+            "page": 10,
+            "section": "3.18 Unlimited Restore",
+            "quote": "The Restored Sum Insured shall be available only for all\nsubsequent claims.\nThe Restored Sum Insured can be utilized unlimited times\nfor subsequent claims for related or unrelated illness/\ninjury."
+          },
+          {
+            "sourceId": "sbi-super-top-up",
+            "page": 10,
+            "section": "3.18 Unlimited Restore",
+            "quote": "c. Unlimited Restored Bene�t (if opted)"
+          },
+          {
+            "sourceId": "sbi-super-top-up",
+            "page": 20,
+            "section": "Section 7, Optional Covers, Unlimited Restore",
+            "quote": "Unlimited restore up to\n100% of Sum Insured, for\nrelated and unrelated\nillness/ injury"
+          }
+        ]
+      }
+    ],
+    "clauses": {
+      "coverLimit": [
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 5,
+          "section": "2.2 Specific Definitions - 21) Sum Insured",
+          "quote": "Sum Insured means the maximum, total and cumulative liability of the Company, excluding Cumulative Bonus, to pay the claims made under the Policy in respect of that Insured Person (on Individual basis)"
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 17,
+          "section": "Automatic change in Coverage under the policy",
+          "quote": "Upon exhaustion of Sum Insured and Cumulative Bonus, for the policy year."
+        }
+      ],
+      "coverReset": [
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 5,
+          "section": "2.2 Specific Definitions - 21) Sum Insured",
+          "quote": "to pay the claims made under the Policy in respect of that Insured Person (on Individual basis) or all Insured Persons (on Floater basis) during the Policy Year."
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 20,
+          "section": "Section 7: Schedule of Benefits - Note",
+          "quote": "The Sum Insured gets freshen every year."
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 5,
+          "section": "Section 2, 18) Policy Year",
+          "quote": "For the purpose of subsequent years,\nPolicy Year shall mean a period of 12 months commencing from\nthe end of previous Policy Year and lapsing on the last day of\nsuch 12month period"
+        }
+      ],
+      "deductibleScope": [
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 2,
+          "section": "2.1 Standard Definitions - 15) Deductible",
+          "quote": "Deductible applicable under this Policy for Pro plan is Long Term Aggregate Deductible."
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 2,
+          "section": "2.1 Standard Definitions - 15) Deductible",
+          "quote": "For a claim to become payable, the sum of all admissible claims under the Policy, subject to Policy terms and conditions, in a given Policy Period has to exceed the Aggregate Deductible"
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 20,
+          "section": "Section 7: Schedule of Benefits - Note",
+          "quote": "The Claims become payable once aggregate Deductible crosses."
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 2,
+          "section": "Section 2, 15)(ii) Deductible",
+          "quote": "For a claim to become\npayable, the sum of all admissible claims under the Policy,\nsubject to Policy terms and conditions, in a given Policy\nPeriod has to exceed the Aggregate Deductible as\nmentioned in the Policy Schedule."
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 2,
+          "section": "Section 2, 15) Deductible",
+          "quote": "A Deductible does not reduce the Sum Insured."
+        }
+      ],
+      "deductibleReset": [
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 20,
+          "section": "Section 7: Schedule of Benefits - Note",
+          "quote": "whereas for Plan ‘Pro’ the Deductible gets reconstituted at the end of Policy Period (3 year)"
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 2,
+          "section": "2.1 Standard Definitions - 15) Deductible",
+          "quote": "in a given Policy Period has to exceed the Aggregate Deductible as mentioned in the Policy Schedule."
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 19,
+          "section": "Section 7: Schedule of Benefits - Plans",
+          "quote": "Pro: Long Term Aggregate Deductible (applicable to 2 and 3 years policy period)"
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 20,
+          "section": "Section 7, Note 2",
+          "quote": "for Plan ‘Pro’ the Deductible gets reconstituted\nat the end of Policy Period (3 year)"
+        },
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 2,
+          "section": "Section 2, 15)(ii) Deductible",
+          "quote": "the sum of all admissible claims under the Policy,\nsubject to Policy terms and conditions, in a given Policy\nPeriod has to exceed the Aggregate Deductible as\nmentioned in the Policy Schedule."
+        }
+      ],
+      "claimDate": [
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 5,
+          "section": "Section 3, 3.1 In Patient Treatment",
+          "quote": "that requires Inpatient Treatment on the written advice"
+        }
+      ]
+    },
+    "notes": [
+      "coverLimit: The Sum Insured is the total, cumulative liability for all claims of the insured person in the Policy Year; payments use it up (the optional Unlimited Restore benefit refills it after exhaustion). The definition is common to both plans.",
+      "coverLimit: All claims for the insured person share one annual limit. The cumulative bonus is separate.",
+      "coverReset: Even under Pro, where the deductible runs over the whole 3-year Policy Period, the Sum Insured is defined per Policy Year and the schedule note says it is refreshed every year.",
+      "coverReset: The full base sum insured is available at the start of each of the three policy years and again at renewal.",
+      "deductibleScope: Pro uses a Long Term Aggregate Deductible: the total of admissible claims across the Policy Period must exceed it before anything is paid.",
+      "deductibleScope: All admissible claims across the three years count towards one deductible. Only the excess is payable, and the deductible does not reduce the sum insured.",
+      "deductibleReset: For Pro the deductible is consumed over the whole 3-year Policy Period and is reconstituted only at its end, i.e. it is full again at the start of a new Policy Period.",
+      "deductibleReset: The deductible carries over into years two and three and resets at the start of the renewed three-year term.",
+      "claimDate: Both readers say no clause names the date that decides the policy year of a claim. The quoted sentence is about when the illness is diagnosed or the injury suffered, which decides whether the cover applies; it does not say how a stay is assigned to a year. The app therefore uses the admission date as a stated assumption and refuses stays that cross an anniversary.",
+      "addition:claim_free_bonus: The Schedule of Benefits lists Cumulative Bonus under 'Renewal Benefits (Base Cover)', over and above the Sum Insured. The clause speaks of each claim-free Policy Year but also of the bonus being earned 'on the Policy Renewal', so for a 3-year Pro policy it is unclear whether it is added yearly or only at renewal of the Policy Period.",
+      "addition:claim_free_bonus: The bonus applies to eligible claims under benefits 3.1 to 3.8 and 3.13.",
+      "addition:optional_restore: Benefit 3.18 sits under Section 3B Optional Covers and the utilisation sequence lists it as 'Unlimited Restored Benefit (if opted)'. The restored amount is for subsequent claims only and at any time cannot exceed the Sum Insured.",
+      "addition:optional_restore: Clause 3.18 lists the base sum insured first, then the cumulative bonus, then restored cover. It provides for restoration after settlement without expressly requiring full exhaustion first."
+    ]
+  },
+  "evidence": {
+    "coverLimit": {
+      "value": "aggregate",
+      "readings": [
+        "e1",
+        "e31"
+      ],
+      "quotes": [
+        "e10",
+        "e11",
+        "e40",
+        "e41"
+      ]
+    },
+    "coverReset": {
+      "value": "policy_year",
+      "readings": [
+        "e2",
+        "e32"
+      ],
+      "quotes": [
+        "e12",
+        "e13",
+        "e42",
+        "e43"
+      ]
+    },
+    "deductibleScope": {
+      "value": "aggregate",
+      "readings": [
+        "e3",
+        "e33"
+      ],
+      "quotes": [
+        "e14",
+        "e15",
+        "e16",
+        "e44",
+        "e45",
+        "e46"
+      ]
+    },
+    "deductibleReset": {
+      "value": "policy_period",
+      "readings": [
+        "e4",
+        "e34"
+      ],
+      "quotes": [
+        "e17",
+        "e18",
+        "e19",
+        "e47",
+        "e48",
+        "e49"
+      ]
+    },
+    "claimDate": {
+      "value": "not_stated",
+      "readings": [
+        "e60"
+      ],
+      "quotes": [
+        "e61"
+      ]
+    },
+    "addition:yearly_bonus": {
+      "value": "absent",
+      "readings": [
+        "e6",
+        "e36"
+      ],
+      "quotes": []
+    },
+    "addition:claim_free_bonus": {
+      "value": "present",
+      "readings": [
+        "e7",
+        "e37"
+      ],
+      "quotes": [
+        "e22",
+        "e23",
+        "e51",
+        "e52",
+        "e53",
+        "e54"
+      ]
+    },
+    "addition:recharge": {
+      "value": "absent",
+      "readings": [
+        "e8",
+        "e38"
+      ],
+      "quotes": []
+    },
+    "addition:optional_restore": {
+      "value": "present",
+      "readings": [
+        "e9",
+        "e39"
+      ],
+      "quotes": [
+        "e24",
+        "e25",
+        "e26",
+        "e55",
+        "e56",
+        "e57",
+        "e58",
+        "e59"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"stays":[{"id":"stay-1","payout":0},{"id":"stay-2","payout":260000}],"total":260000}

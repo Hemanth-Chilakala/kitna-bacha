@@ -1,0 +1,7 @@
+{
+  "item": "claimDate",
+  "value": "not_stated",
+  "by": "lead",
+  "note": "Both readers say no clause names the date that decides the policy year of a claim. The quoted sentence is about when the illness is diagnosed or the injury suffered, which decides whether the cover applies; it does not say how a stay is assigned to a year. The app therefore uses the admission date as a stated assumption and refuses stays that cross an anniversary.",
+  "quotes": [{ "sourceId": "sbi-super-top-up", "page": 5, "section": "Section 3, 3.1 In Patient Treatment", "quote": "that requires Inpatient Treatment on the written advice" }]
+}
