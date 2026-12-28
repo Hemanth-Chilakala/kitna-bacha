@@ -1,7 +1,7 @@
 {
   "policyId": "hdfc-medisure-super-top-up",
   "board": "b8dbe17c",
-  "exportedAt": "2026-12-28T03:26:28.949Z",
+  "exportedAt": "2026-12-28T03:49:59.241Z",
   "rules": {
     "termYears": 1,
     "coverReset": "policy_year",
@@ -206,5 +206,56 @@
       ],
       "quotes": []
     }
-  }
+  },
+  "openQuestions": [
+    {
+      "entry": "e18",
+      "signal": "s1",
+      "reader": "opus-5.5",
+      "item": "claimDate",
+      "question": "If a hospitalisation starts in one policy year and ends in the next, which year's sum insured and deductible apply: the year of admission, the year of discharge, or each year for the expenses incurred in it?"
+    },
+    {
+      "entry": "e19",
+      "signal": "s2",
+      "reader": "opus-5.5",
+      "item": "deductibleReset",
+      "question": "Expenses are counted 'during the Policy Year period'. Are pre- and post-hospitalisation expenses that fall in a different policy year from the hospitalisation counted against that other year's deductible?"
+    },
+    {
+      "entry": "e20",
+      "signal": "s3",
+      "reader": "opus-5.5",
+      "item": "coverReset",
+      "question": "Def 6 calls the sum insured the maximum liability 'during the Policy Period' and resets it each year only for two- and three-year policies. The wording does not say outright that the reset applies at a renewal of a one-year policy, though it would follow from issuing a new policy period."
+    },
+    {
+      "entry": "e21",
+      "signal": "s4",
+      "reader": "opus-5.5",
+      "item": null,
+      "question": "The Withdrawal of Policy clause refers to carrying over 'Cumulative Bonus', but no bonus benefit is defined anywhere for this plan. Does any bonus apply?"
+    },
+    {
+      "entry": "e41",
+      "signal": "s5",
+      "reader": "astra-6.3",
+      "item": "claimDate",
+      "question": "If illness or injury, admission and discharge fall on different sides of renewal, which date determines the applicable sum insured and deductible, or are expenses split by the date incurred?"
+    },
+    {
+      "entry": "e42",
+      "signal": "s6",
+      "reader": "astra-6.3",
+      "item": null,
+      "question": "Does the 10% co-payment start at age 80 as suggested by the renewal guidance on page 13 of the sales literature, or at age 81 under the age-last-birthday wording on page 15 of the policy?"
+    },
+    {
+      "entry": "e43",
+      "signal": "s7",
+      "reader": "astra-6.3",
+      "item": null,
+      "question": "When the 10% co-payment applies, is it calculated on the whole admissible claim or only on the amount above the remaining deductible?"
+    }
+  ]
 }
