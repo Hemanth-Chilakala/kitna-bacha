@@ -1,0 +1,134 @@
+{
+  "policyId": "hdfc-medisure-super-top-up",
+  "examples": [
+    {
+      "id": "hdfc-faq-p3",
+      "sourceId": "hdfc-faq",
+      "page": 3,
+      "section": "Illustration",
+      "quote": "You have opted for a Sum Insured of Rs. 8,00,000 and aggregate deductible of Rs. 2,00,000.",
+      "title": "Three claims in one policy year",
+      "printedInputs": {
+        "Deductible": "200,000",
+        "Sum Insured in Super Top Up Policy": "800,000",
+        "Claims amt assessed": {
+          "Claim 1": "150,000",
+          "Claim 2": "300,000",
+          "Claim 3": "550,000"
+        },
+        "text": "If you make 3 claims in a policy year"
+      },
+      "printedOutputs": {
+        "rows": [
+          {
+            "row": "At Inception",
+            "Deductible Exhaustion": "0",
+            "Balance Deductible": "200,000",
+            "Claim Amt payable by other policy / savings": "0",
+            "Claim Amt payable by Super Top up Policy": "0"
+          },
+          {
+            "row": "Claim 1",
+            "Deductible Exhaustion": "150,000",
+            "Balance Deductible": "50,000",
+            "Claim Amt payable by other policy / savings": "150,000",
+            "Claim Amt payable by Super Top up Policy": "0"
+          },
+          {
+            "row": "Claim 2",
+            "Deductible Exhaustion": "50,000",
+            "Balance Deductible": "0",
+            "Claim Amt payable by other policy / savings": "50,000",
+            "Claim Amt payable by Super Top up Policy": "250,000"
+          },
+          {
+            "row": "Claim 3",
+            "Deductible Exhaustion": "0",
+            "Balance Deductible": "0",
+            "Claim Amt payable by other policy / savings": "0",
+            "Claim Amt payable by Super Top up Policy": "550000"
+          }
+        ],
+        "text": "the additional Rs. 8,00,000 will be paid by us"
+      },
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "claim-1",
+            "admission": "2025-05-10",
+            "eligible": 150000
+          },
+          {
+            "id": "claim-2",
+            "admission": "2025-08-20",
+            "eligible": 300000
+          },
+          {
+            "id": "claim-3",
+            "admission": "2026-01-15",
+            "eligible": 550000
+          }
+        ]
+      },
+      "expectedPayouts": {
+        "claim-1": 0,
+        "claim-2": 250000,
+        "claim-3": 550000
+      },
+      "expectedTotal": 800000,
+      "expectedDeductibleAfter": {
+        "claim-1": 50000,
+        "claim-2": 0,
+        "claim-3": 0
+      },
+      "inferred": [
+        "No dates are printed. Start 2025-04-01 and admissions 2025-05-10, 2025-08-20, 2026-01-15 are chosen to fall in one policy year, as the text says.",
+        "Claims amt assessed is taken as the eligible amount.",
+        "The 'Sum Insured in Super Top Up Policy' column prints 800,000 on every row; it is read as the sum insured opted, not the balance."
+      ]
+    },
+    {
+      "id": "hdfc-faq-p1",
+      "sourceId": "hdfc-faq",
+      "page": 1,
+      "section": "Introduction, For Example",
+      "quote": "the first Rs 2 lakhs of a claim amount will be paid by your existing policy and the rest of the claim upto Rs 8 lacs will be paid",
+      "title": "One claim of Rs 10 lakh on 2 lakh base cover plus 8 lakh super top-up",
+      "printedInputs": {
+        "existing health insurance cover": "Rs 2 lakhs",
+        "Medisure Super Top Up cover": "Rs 8 lakhs",
+        "text": "you can claim a total of Rs 10 lakhs from both the insurers either through one claim or through multiple claims in one year"
+      },
+      "printedOutputs": {
+        "paid by existing policy": "the first Rs 2 lakhs",
+        "paid by the Company": "the rest of the claim upto Rs 8 lacs"
+      },
+      "scenario": {
+        "policyId": "hdfc-medisure-super-top-up",
+        "start": "2025-04-01",
+        "sumInsured": 800000,
+        "deductible": 200000,
+        "stays": [
+          {
+            "id": "claim-1",
+            "admission": "2025-06-01",
+            "eligible": 1000000
+          }
+        ]
+      },
+      "expectedPayouts": {
+        "claim-1": 800000
+      },
+      "expectedTotal": 800000,
+      "inferred": [
+        "The deductible is not named; 2 lakh is inferred from 'the first Rs 2 lakhs ... paid by your existing policy'.",
+        "A single claim of Rs 10 lakh is chosen from 'either through one claim or through multiple claims'; no claim amount is printed.",
+        "Dates are not printed."
+      ]
+    }
+  ]
+}

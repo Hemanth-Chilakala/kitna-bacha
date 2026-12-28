@@ -1,0 +1,176 @@
+{
+  "policyId": "care-supreme-enhance-plan-a",
+  "examples": [
+    {
+      "id": "care-p29-case-1",
+      "sourceId": "care-enhance",
+      "page": 29,
+      "section": "6.1.7 Illustration I (Applicable for Plan A), Case 1",
+      "quote": "Illustration for applicability of Deductible in the same Policy Year",
+      "title": "Illustration I, case 1: three claims in one policy year",
+      "printedInputs": {
+        "Case": "1",
+        "Sum Insured": "25,00,000",
+        "Deductible": "10,00,000",
+        "Claim 1": "750,000",
+        "Claim 2": "12,50,000",
+        "Claim 3": "10,00,000"
+      },
+      "printedOutputs": {
+        "Payable1": "-",
+        "Payable2": "10,00,000",
+        "Payable3": "10,00,000"
+      },
+      "scenario": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "start": "2025-04-01",
+        "sumInsured": 2500000,
+        "deductible": 1000000,
+        "stays": [
+          {
+            "id": "claim-1",
+            "admission": "2025-05-10",
+            "eligible": 750000
+          },
+          {
+            "id": "claim-2",
+            "admission": "2025-08-20",
+            "eligible": 1250000
+          },
+          {
+            "id": "claim-3",
+            "admission": "2026-01-15",
+            "eligible": 1000000
+          }
+        ]
+      },
+      "expectedPayouts": {
+        "claim-1": 0,
+        "claim-2": 1000000,
+        "claim-3": 1000000
+      },
+      "expectedTotal": 2000000,
+      "inferred": [
+        "No dates are printed; the heading says the claims are in the same Policy Year. Start 2025-04-01 and admissions 2025-05-10, 2025-08-20, 2026-01-15 are chosen.",
+        "Claim amounts are taken as the eligible amount (the illustration says 'claim amount assessed').",
+        "A printed '-' is read as 0."
+      ]
+    },
+    {
+      "id": "care-p29-case-2",
+      "sourceId": "care-enhance",
+      "page": 29,
+      "section": "6.1.7 Illustration I (Applicable for Plan A), Case 2",
+      "quote": "Illustration for applicability of Deductible in the same Policy Year",
+      "title": "Illustration I, case 2: three claims in one policy year",
+      "printedInputs": {
+        "Case": "2",
+        "Sum Insured": "25,00,000",
+        "Deductible": "10,00,000",
+        "Claim 1": "750,000",
+        "Claim 2": "15,00,000",
+        "Claim 3": "30,00,000"
+      },
+      "printedOutputs": {
+        "Payable1": "-",
+        "Payable2": "12,50,000",
+        "Payable3": "12,50,000"
+      },
+      "scenario": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "start": "2025-04-01",
+        "sumInsured": 2500000,
+        "deductible": 1000000,
+        "stays": [
+          {
+            "id": "claim-1",
+            "admission": "2025-05-10",
+            "eligible": 750000
+          },
+          {
+            "id": "claim-2",
+            "admission": "2025-08-20",
+            "eligible": 1500000
+          },
+          {
+            "id": "claim-3",
+            "admission": "2026-01-15",
+            "eligible": 3000000
+          }
+        ]
+      },
+      "expectedPayouts": {
+        "claim-1": 0,
+        "claim-2": 1250000,
+        "claim-3": 1250000
+      },
+      "expectedTotal": 2500000,
+      "inferred": [
+        "No dates are printed; the heading says the claims are in the same Policy Year. Start 2025-04-01 and admissions 2025-05-10, 2025-08-20, 2026-01-15 are chosen.",
+        "Claim amounts are taken as the eligible amount (the illustration says 'claim amount assessed').",
+        "A printed '-' is read as 0."
+      ]
+    },
+    {
+      "id": "care-p29-case-3",
+      "sourceId": "care-enhance",
+      "page": 29,
+      "section": "6.1.7 Illustration I (Applicable for Plan A), Case 3",
+      "quote": "Illustration for applicability of Deductible in the same Policy Year",
+      "title": "Illustration I, case 3: three claims in one policy year",
+      "printedInputs": {
+        "Case": "3",
+        "Sum Insured": "25,00,000",
+        "Deductible": "10,00,000",
+        "Claim 1": "12,50,000",
+        "Claim 2": "40,00,000",
+        "Claim 3": "40,00,000"
+      },
+      "printedOutputs": {
+        "Payable1": "2,50,000",
+        "Payable2": "22,50,000",
+        "Payable3": "Claim not payable as Sum Insured is exhausted"
+      },
+      "scenario": {
+        "policyId": "care-supreme-enhance-plan-a",
+        "start": "2025-04-01",
+        "sumInsured": 2500000,
+        "deductible": 1000000,
+        "stays": [
+          {
+            "id": "claim-1",
+            "admission": "2025-05-10",
+            "eligible": 1250000
+          },
+          {
+            "id": "claim-2",
+            "admission": "2025-08-20",
+            "eligible": 4000000
+          },
+          {
+            "id": "claim-3",
+            "admission": "2026-01-15",
+            "eligible": 4000000
+          }
+        ]
+      },
+      "expectedPayouts": {
+        "claim-1": 250000,
+        "claim-2": 2250000,
+        "claim-3": 0
+      },
+      "expectedTotal": 2500000,
+      "inferred": [
+        "No dates are printed; the heading says the claims are in the same Policy Year. Start 2025-04-01 and admissions 2025-05-10, 2025-08-20, 2026-01-15 are chosen.",
+        "Claim amounts are taken as the eligible amount (the illustration says 'claim amount assessed').",
+        "A printed '-' is read as 0.",
+        "Claim 3 is printed as not payable. Base benefit 3.1.4 Unlimited Automatic Recharge (p.11-12) reinstates the base Sum Insured once it is exhausted; the illustration does not apply it. The expected payout follows the printed illustration."
+      ]
+    }
+  ],
+  "excluded": [
+    "Illustration II and Illustration (III) on p.29-30 apply to Plan B (deductible equal to base policy sub-limits) and are not Plan A examples.",
+    "Annexure VI (p.47-48) illustrates premiums, not claims.",
+    "6.1.7 (h) gives a sub-limit example of Rs. 50,000 with no deductible arithmetic."
+  ]
+}

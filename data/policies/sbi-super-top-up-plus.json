@@ -1,0 +1,92 @@
+{
+  "id": "sbi-super-top-up-plus",
+  "insurer": "SBI General Insurance Company Limited",
+  "product": "SBIG Health Super Top-Up",
+  "plan": "Plus",
+  "uin": "SBIHLIP25035V012425",
+  "sources": [
+    {
+      "id": "sbi-super-top-up",
+      "title": "SBIG Health Super Top-Up - Policy Wording",
+      "url": "",
+      "sha256": "075d04b6e1395ad03788a6b3bc491922be71503d752e976cfdac5b795ace29b6",
+      "retrieved": "2026-12-27"
+    }
+  ],
+  "termYears": 3,
+  "coverReset": "policy_year",
+  "deductibleScope": "aggregate",
+  "deductibleReset": "policy_year",
+  "options": {
+    "sumInsured": [
+      500000
+    ],
+    "deductible": [
+      200000
+    ]
+  },
+  "clauses": {
+    "coverLimit": [
+      {
+        "sourceId": "sbi-super-top-up",
+        "page": 5,
+        "section": "Section 2, 21) Sum Insured",
+        "quote": "Sum Insured means the maximum, total and cumulative liability of the Company, excluding Cumulative Bonus, to pay the claims made under the Policy"
+      },
+      {
+        "sourceId": "sbi-super-top-up",
+        "page": 5,
+        "section": "Section 3, 3.1 In Patient Treatment",
+        "quote": "the below Medical Expenses incurred by the Insured in excess of Deductible amount and up to the Sum Insured"
+      }
+    ],
+    "coverReset": [
+      {
+        "sourceId": "sbi-super-top-up",
+        "page": 20,
+        "section": "Section 7, Illustration: Application of Deductible, Note 1",
+        "quote": "The Sum Insured gets freshen every year."
+      },
+      {
+        "sourceId": "sbi-super-top-up",
+        "page": 5,
+        "section": "Section 2, 18) Policy Year",
+        "quote": "Policy Year means a period of 12 consecutive months starting from the Policy Period Start Date"
+      }
+    ],
+    "deductibleScope": [
+      {
+        "sourceId": "sbi-super-top-up",
+        "page": 2,
+        "section": "Section 2, 15) Deductible (i)",
+        "quote": "For a claim to become payable, the sum of all admissible claims under the Policy, subject to Policy terms and conditions, in a given Policy Year has to exceed the Aggregate Deductible"
+      }
+    ],
+    "deductibleReset": [
+      {
+        "sourceId": "sbi-super-top-up",
+        "page": 2,
+        "section": "Section 2, 15) Deductible (i)",
+        "quote": "Deductible applicable under this Policy for Plus plan is Annual Aggregate Deductible."
+      },
+      {
+        "sourceId": "sbi-super-top-up",
+        "page": 20,
+        "section": "Section 7, Illustration: Application of Deductible, Note 2",
+        "quote": "For Plan 'Plus', the Deductible reconstituted to every Policy Year (1 year)"
+      }
+    ],
+    "claimDate": []
+  },
+  "notes": [
+    "termYears is 3 to match the printed illustration (p.20). Plus is also sold for 1 or 2 years (Section 7, p.19); with an annual deductible this changes only the reported policyTerm, not payouts.",
+    "claimDate: the wording does not say which date (admission, discharge, diagnosis) places a bill in a Policy Year. 3.1 (p.5) refers to an Illness diagnosed or Injury suffered 'during the Policy Year'. The printed illustration (p.20) lists claims by 'Date of admission'. The model uses admission (contract rule 6).",
+    "options: the wording has no option table. Only the illustration amounts are used (Sum Insured 5,00,000, deductible 2,00,000, p.20). The wording mentions deductibles of 5 lakh and 20 lakh and above only as eligibility thresholds for other covers (p.20).",
+    "Not modelled, can change payouts: Cumulative Bonus is a base renewal benefit (3.25, p.11): 10% of Sum Insured is added after each claim-free Policy Year, up to 100%. The wording does not say whether a claim that falls wholly inside the deductible counts as a claim.",
+    "Not modelled, can change payouts: Unlimited Restore (3.18, p.10) is an optional cover; if opted, Sum Insured is restored after each settled claim for later claims in the same Policy Year.",
+    "Not modelled: Personal Accident, Hospital Daily Cash, Stay Fit check-up and some other benefits are outside the deductible or over and above the Sum Insured (p.10-11, p.20).",
+    "Not modelled: floater policies share the Sum Insured across the family (21) Sum Insured, p.5); one scenario must then hold every family member's stays.",
+    "Not modelled: waiting periods (Section 4, p.11-12), room category pro-rating (Section 6, 12), p.19) and sub-limits; these change the eligible amount, which the user enters.",
+    "Not modelled: for instalment premiums, pending instalments may be deducted from the claim amount (p.15)."
+  ]
+}
