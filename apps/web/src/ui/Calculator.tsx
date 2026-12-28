@@ -296,14 +296,14 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
               <div className="row2">
                 {policyKnown?.options.complete ? (
                   <>
-                    <SelectField label={<>Deductible <span className="term">paid by you or other cover first</span></>} value={draft.deductible} options={policyKnown.options.deductible}
+                    <SelectField label={<>Deductible <span className="term">you or other cover</span></>} value={draft.deductible} options={policyKnown.options.deductible}
                       show={(v) => rsWords(v)} error={err("deductible")} onChange={(v) => { setChanged(null); set({ deductible: v }); }} />
                     <SelectField label={<>Base cover <span className="term">sum insured</span></>} value={draft.sumInsured} options={coverOptions(policyKnown, ded)}
                       show={(v) => rsWords(v)} error={err("sumInsured")} onChange={(v) => { setChanged(null); set({ sumInsured: v }); }} />
                   </>
                 ) : (
                   <>
-                    <AmountField label={<>Deductible <span className="term">paid by you or other cover first</span></>} value={draft.deductible} error={err("deductible")}
+                    <AmountField label={<>Deductible <span className="term">you or other cover</span></>} value={draft.deductible} error={err("deductible")}
                       {...(policyKnown ? { suggestions: policyKnown.options.deductible } : {})} onChange={(v) => { setChanged(null); set({ deductible: v }); }} />
                     <AmountField label={<>Base cover <span className="term">sum insured</span></>} value={draft.sumInsured} error={err("sumInsured")}
                       {...(policyKnown ? { suggestions: policyKnown.options.sumInsured } : {})} onChange={(v) => { setChanged(null); set({ sumInsured: v }); }} />

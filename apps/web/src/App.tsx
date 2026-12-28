@@ -31,11 +31,13 @@ function clearHash() {
 export function App() {
   const first = useRef(readHash());
   const fromLink = first.current.draft;
-  const [mode, setMode] = useState<"example" | "personal">(fromLink?.mode ?? "example");
+  /** The answer pages link here: straight to an empty calculator. */
+  const ownFirst = useRef(location.hash === "#my-own").current;
+  const [mode, setMode] = useState<"example" | "personal">(fromLink?.mode ?? (ownFirst ? "personal" : "example"));
   const [example, setExample] = useState<Draft>(fromLink?.mode === "example" ? fromLink : exampleDraft());
   const [personal, setPersonal] = useState<Draft>(fromLink?.mode === "personal" ? fromLink : emptyDraft());
   const [notice, setNotice] = useState<string | null>(first.current.notice);
-  const [showQuiz, setShowQuiz] = useState(!fromLink);
+  const [showQuiz, setShowQuiz] = useState(!fromLink && !ownFirst);
   const [proof, setProof] = useState<ProofTarget | null>(null);
   const [theme, setTheme] = useState<Theme>(() => {
     const t = document.documentElement.dataset.theme;
@@ -53,7 +55,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (first.current.draft || first.current.notice) toSim();
+    if (first.current.draft || first.current.notice || ownFirst) toSim();
     const onHash = () => {
       const r = readHash();
       if (r.draft) {
@@ -65,7 +67,7 @@ export function App() {
     };
     addEventListener("hashchange", onHash);
     return () => removeEventListener("hashchange", onHash);
-  }, [toSim]);
+  }, [toSim, ownFirst]);
 
   const dark = theme === "dark" || (theme === null && matchMedia("(prefers-color-scheme: dark)").matches);
   function flipTheme() {
@@ -108,6 +110,7 @@ export function App() {
       <footer className="foot">
         <div className="wrap">
           <p><strong>Not advice.</strong> Not affiliated with, or endorsed by, any insurer. The results match the insurers’ own published examples, but a real claim can differ: the insurer decides what is eligible, and other terms of your policy apply.</p>
+          <p><a href="./answers/zero-rupee-claim/">Does a hospital bill that paid ₹0 count towards the deductible?</a> The short answer, with the clauses.</p>
           <p>{PRIVACY} No login, no server, no trackers.</p>
         </div>
       </footer>

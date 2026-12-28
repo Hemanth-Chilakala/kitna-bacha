@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { answerPages, sitemap, SITE } from "./src/answers.ts";
 
 // Strict policy for the built site only (the dev server needs inline scripts).
 // connect-src 'none': the page cannot send anything it is given.
@@ -14,9 +15,20 @@ const csp = (): Plugin => ({
     html.replace("<head>", `<head>\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`),
 });
 
+/** The plain question-and-answer pages, a sitemap and robots.txt, next to the app. */
+const answers = (): Plugin => ({
+  name: "kb-answers",
+  apply: "build",
+  generateBundle() {
+    for (const p of answerPages()) this.emitFile({ type: "asset", fileName: `${p.path}index.html`, source: p.html });
+    this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemap() });
+    this.emitFile({ type: "asset", fileName: "robots.txt", source: `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n` });
+  },
+});
+
 // Relative base: the built files work from any sub-path, such as /kitna-bacha/ on GitHub Pages.
 export default defineConfig({
   base: "./",
-  plugins: [react(), csp()],
+  plugins: [react(), csp(), answers()],
   build: { target: "es2020", assetsInlineLimit: 0 },
 });

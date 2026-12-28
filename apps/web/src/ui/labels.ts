@@ -1,3 +1,4 @@
+import { lengthsOffered } from "../engine-adapter.ts";
 import type { PolicyConfig, Stay, StayResult } from "../types.ts";
 import { grouped, rs } from "../format.ts";
 import { isIsoDate, showDate } from "../dates.ts";
@@ -60,7 +61,7 @@ export function totalText(results: readonly StayResult[], total: number | null):
 export function resetWords(p: PolicyConfig): string {
   return p.deductibleReset === "policy_year"
     ? "Deductible starts again every policy year."
-    : `Deductible starts again every ${p.termYears} years; cover refills every year.`;
+    : `Deductible starts again when the policy period ends (${(lengthsOffered(p.id) ?? [p.termYears]).join(" or ")} years); cover refills every year.`;
 }
 
 export function hasDischarge(s: Stay): boolean {

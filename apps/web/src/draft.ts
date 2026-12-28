@@ -53,7 +53,7 @@ export function exampleDraft(): Draft {
     mode: "example", policyId: QUIZ.policyId, proYears: null, custom: { ...NO_CUSTOM },
     start: QUIZ.start, sumInsured: String(QUIZ.sumInsured), deductible: String(QUIZ.deductible), over80: "no", earlier: "yes",
     stays: [QUIZ.march, QUIZ.august].map((s, i) => ({ id: `s${i + 1}`, admission: s.admission, discharge: "", eligible: String(s.eligible), stillIn: null })),
-    next: { eligible: String(2 * L), date: "2027-01-15", stillIn: "no" },
+    next: { eligible: String(2 * L), date: "2026-12-10", stillIn: null },
   };
 }
 

@@ -290,3 +290,16 @@ test("on a phone the summary bar stays on screen while editing, in exact rupees"
   await expect(page.locator(".sim").getByRole("radio", { name: /HDFC ERGO.*Medisure.*policy year/ })).toBeAttached();
   await ctx.close();
 });
+
+test("answer pages open without scripts, pass axe, fit 320 px and lead to an empty calculator", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const path of ["zero-rupee-claim", "sbi-super-top-up-pro", "hdfc-medisure-super-top-up", "care-supreme-enhance-plan-a", "sbi-super-top-up-plus"]) {
+    await page.goto(`./answers/${path}/`);
+    await expect(page.locator("h1")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  }
+  await page.getByRole("link", { name: "Work out my own next bill" }).click();
+  await expect(page.getByRole("button", { name: "Work out my own" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".stay")).toHaveCount(0);
+});

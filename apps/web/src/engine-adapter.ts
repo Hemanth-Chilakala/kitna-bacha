@@ -4,14 +4,14 @@
  * data/supplement.json adds facts found after the freeze; they are applied here, not in the files.
  */
 import type { ClauseRef, PolicyConfig, Rupees, Scenario } from "@kitna-bacha/engine";
-import hdfc from "../../../data/policies/hdfc-medisure-super-top-up.json";
-import care from "../../../data/policies/care-supreme-enhance-plan-a.json";
-import sbiPlus from "../../../data/policies/sbi-super-top-up-plus.json";
-import sbiPro from "../../../data/policies/sbi-super-top-up-pro.json";
-import exHdfc from "../../../data/examples/hdfc-medisure-super-top-up.json";
-import exSbiPlus from "../../../data/examples/sbi-super-top-up-plus.json";
-import exSbiPro from "../../../data/examples/sbi-super-top-up-pro.json";
-import supplement from "../../../data/supplement.json";
+import hdfc from "../../../data/policies/hdfc-medisure-super-top-up.json" with { type: "json" };
+import care from "../../../data/policies/care-supreme-enhance-plan-a.json" with { type: "json" };
+import sbiPlus from "../../../data/policies/sbi-super-top-up-plus.json" with { type: "json" };
+import sbiPro from "../../../data/policies/sbi-super-top-up-pro.json" with { type: "json" };
+import exHdfc from "../../../data/examples/hdfc-medisure-super-top-up.json" with { type: "json" };
+import exSbiPlus from "../../../data/examples/sbi-super-top-up-plus.json" with { type: "json" };
+import exSbiPro from "../../../data/examples/sbi-super-top-up-pro.json" with { type: "json" };
+import supplement from "../../../data/supplement.json" with { type: "json" };
 
 export { simulate, validate, nextPayout, balancesOn } from "@kitna-bacha/engine";
 
