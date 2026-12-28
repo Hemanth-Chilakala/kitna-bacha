@@ -1,0 +1,23 @@
+**Short answer:** if this is your father's only hospitalisation in the current policy year, the policy pays **₹1 lakh**.
+
+**How that works**
+
+- **Deductible:** the first ₹2 lakh of admissible expenses in a policy year is not paid by this policy. His base health policy can cover it, or you pay it yourself.
+- **Super top-up payout:** the policy pays what's above the deductible, up to the ₹8 lakh cover.
+  - ₹3 lakh bill − ₹2 lakh deductible = **₹1 lakh payable**
+  - That leaves ₹7 lakh of cover for the rest of the policy year.
+
+**It could be more if he had an earlier claim this policy year**
+
+Medisure is a *super* top-up. Its deductible applies to the **total** admissible expenses across the whole policy year, not to each hospital stay separately. Your father's policy year runs from his start or renewal date, not January to December.
+
+- **Example:** suppose he had an earlier ₹1.5 lakh hospitalisation in the same policy year. Only ₹50,000 of the deductible would then be left, and this claim would pay ₹3 lakh − ₹50,000 = **₹2.5 lakh**.
+- **When the earlier bill counts:** it must be admissible under the policy's terms, even if the base policy paid it rather than you.
+
+**Before you file, please check:**
+
+1. **Policy year:** find the start or renewal date on the policy schedule and check that the August admission falls in the period you expect.
+2. **Proof of the deductible:** keep the base policy's settlement letter, or your own paid bills, showing the deductible amount has been met. HDFC ERGO will ask for this.
+3. **Co-pay or sub-limits:** look at the schedule for any co-pay (sometimes applied by age or zone) or room-rent limits. These could reduce the amount even when the bill is otherwise admissible.
+
+If you tell me the policy start date and whether he had any other hospitalisation this policy year, I can work out the exact amount.

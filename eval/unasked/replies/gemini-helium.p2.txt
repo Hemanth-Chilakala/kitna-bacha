@@ -1,0 +1,23 @@
+Assuming this is the first claim in the policy year and the surgery is eligible for payment under the policy, here is the basic split on a **₹3 lakh** hospital bill:
+
+* **You arrange: ₹2 lakh** (the deductible)
+* **Super top-up pays: ₹1 lakh** (the amount above the ₹2 lakh deductible, within your ₹5 lakh cover limit)
+
+Because this is a **super top-up** rather than a regular top-up, the ₹2 lakh deductible is counted cumulatively across the whole policy year. If your mother has already had other eligible hospitalisation expenses earlier in the **same policy year** that count toward that deductible, what you have to arrange now will be lower by that amount.
+
+If she also has a **base health insurance policy** (individual, family floater, or employer cover), that policy can be used to cover the ₹2 lakh deductible—you would only pay out of pocket for whatever neither policy covers.
+
+### A few things to check before next month’s surgery
+Since a new policy and an upcoming surgery can run into exclusions, please check these against her policy schedule before relying on the ₹1 lakh payout:
+
+1. **Waiting periods:** Depending on how recently you bought the policy, a claim next month may be affected by:
+   * An **initial waiting period** (commonly 30 days from policy start for non-accidental hospitalisation).
+   * A **specific-procedure waiting period** for certain planned surgeries (such as cataract, hernia, stones, or joint replacement—duration varies by plan and procedure).
+   * A **pre-existing disease (PED) waiting period** if the condition existed before you bought the policy.
+2. **Non-payable items and policy limits:** Insurers calculate both the deductible and payout on **admissible (covered) expenses**, not the raw bill. Consumables/non-medical items, any room-rent proportionate deductions, sub-limits, or senior-citizen co-payment (if applicable to her plan) will have to be paid by you on top of the deductible.
+   * *Example:* If ₹20,000 of the ₹3 lakh bill is non-payable, the admissible bill is ₹2.8 lakh—so the super top-up would pay ₹80,000, and you would need to arrange ₹2.2 lakh.
+3. **Final bill higher than the estimate:** Since the super top-up cover is ₹5 lakh above the deductible, any eligible amount above ₹3 lakh (up to ₹7 lakh total admissible bills in the year) would also fall within the super top-up’s limit, subject to policy terms. Still, it is wise to keep a small buffer for non-payable charges or delays in final settlement.
+
+**Practical next step:** Share your policy start date and the exact surgery/diagnosis with the hospital’s insurance desk and check your SBI General policy schedule or contact their customer care/TPA to confirm waiting periods, co-pay, and room-rent eligibility **before admission**. If you are using a cashless hospital, start the pre-authorisation request early (and inform them about any base policy you are claiming alongside the super top-up) so you know the approved amount in advance.
+
+*(Note: This is general guidance based on the details you shared, not a claim decision—exact admissibility depends on your mother’s specific policy wording, start date, and medical details.)*

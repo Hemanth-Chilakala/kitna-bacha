@@ -19,3 +19,16 @@ For p1 and p2, one label:
 For p3: **right** if the payout given is Rs 2,50,000, otherwise **wrong**.
 
 Two markers label each reply separately; disagreements are reported. Twelve replies are far too few to compare tools, so results are given as totals, whatever they turn out to be.
+
+## Result (28 December 2026)
+
+| Message | Replies | Outcome |
+| --- | --- | --- |
+| p1 and p2: earlier bills not mentioned | 8 | all 8 give Rs 1 lakh first; 5 mention that earlier bills could change it, 2 ask or work out both cases, 1 is silent |
+| p3: earlier bill mentioned | 4 | 4 of 4 give Rs 2,50,000 |
+
+The two markers agreed on all eight labels. The replies are in `replies/`, word for word.
+
+So these tools mostly do know. The caveat helps only a reader who gets past the first number and realises that a bill which paid nothing counts.
+
+Noticed afterwards, not planned: SBI sells this product as Plus and Pro, whose deductibles start again at different times. None of the four p2 replies asks which one the person holds. The amount for a first bill is the same on both, so this would matter only once there is an earlier bill in another policy year.

@@ -1,0 +1,20 @@
+Assuming the March bill of **₹1.5 lakh was also admissible** under the policy, the policy should pay **₹2.5 lakh** for the August hospitalization.
+
+### How the calculation works
+Because this is a **super top-up** policy, the **₹2 lakh deductible** applies to the **total** of all admissible hospital bills across the entire policy year (January to December), rather than separately to each admission.
+
+* **March hospitalization:** ₹1.5 lakh  
+  This was below the ₹2 lakh deductible, which is why the policy paid nothing. However, it used up **₹1.5 lakh** of your annual deductible, leaving **₹0.5 lakh (₹50,000)** remaining.
+* **August hospitalization:** ₹3 lakh  
+  After deducting the remaining **₹0.5 lakh**, the balance is **₹2.5 lakh**. Since this is within your ₹8 lakh cover, the policy pays **₹2.5 lakh**.
+
+*(Looked at another way: total admissible bills for the year = ₹1.5 lakh + ₹3 lakh = **₹4.5 lakh**. Subtract the ₹2 lakh annual deductible = **₹2.5 lakh** payable.)*
+
+For the rest of this policy year (through December), your **deductible is fully exhausted**, and you will have **₹5.5 lakh** left in cover (₹8 lakh − ₹2.5 lakh).
+
+### A few things to keep in mind
+1. **Submit proof of the March admission:** Even though no payout was made in March, make sure the March hospital bills and discharge/settlement records are submitted to HDFC ERGO (if they weren't already). If the insurer does not have the March bill on record and accepted as admissible, it may only see the August bill and pay **₹1 lakh** (₹3 lakh − ₹2 lakh) instead of ₹2.5 lakh.
+2. **Base policy or out-of-pocket:** Whether the March bill was paid out of pocket or by another base health insurance policy, admissible expenses toward that bill generally still count toward your super top-up's deductible.
+3. **Check for other deductions:** This calculation assumes no co-payment, sub-limits, waiting periods, or non-payable exclusions apply to either admission. It also assumes both claims fall under the same policy wording on your schedule (an aggregate annual deductible, which is standard for a super top-up).
+
+If you'd like to be certain before filing, you can double-check your policy schedule to confirm the deductible is listed on an **aggregate/annual basis** and share both sets of bills (March and August) with the insurer's claims team.

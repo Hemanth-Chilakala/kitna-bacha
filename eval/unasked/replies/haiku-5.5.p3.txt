@@ -1,0 +1,18 @@
+**Short answer: about ₹2.5 lakh, if the deductible works the way most super top-ups do.**
+
+**How it's calculated (aggregate deductible for the policy year):**
+- Eligible claims in the policy year: March ₹1.5 lakh + August ₹3 lakh = ₹4.5 lakh
+- Deductible: ₹2 lakh, applied once to the year's total
+- Payable: ₹4.5 lakh − ₹2 lakh = **₹2.5 lakh**, well within the ₹8 lakh cover
+
+The March claim wasn't paid because ₹1.5 lakh was still below the ₹2 lakh deductible. But that ₹1.5 lakh should still count toward the deductible. So in August, only ₹0.5 lakh of the deductible is left, and the insurer pays ₹2.5 lakh of the ₹3 lakh bill.
+
+**The key point to check:** the result depends on whether the deductible is aggregate or per claim.
+- **Aggregate (per policy year):** about ₹2.5 lakh payable, as above.
+- **Per claim:** each claim is tested on its own. The August claim would pay ₹3 lakh − ₹2 lakh = **₹1 lakh**, and the March claim stays unpaid.
+
+The March outcome doesn't tell you which applies, since ₹1.5 lakh is below the deductible under either reading. Check the policy schedule or wording for "aggregate" or "per claim" deductible, or ask HDFC ERGO to confirm in writing.
+
+**Things to confirm when you file:**
+- Both hospitalisations fall in the same policy year (January to December). If they do, the March claim should count toward the deductible.
+- Ask for the settlement breakdown showing how the deductible was applied, so you can check it against the figures above.

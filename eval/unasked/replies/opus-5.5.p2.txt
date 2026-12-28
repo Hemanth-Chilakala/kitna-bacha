@@ -1,0 +1,34 @@
+**Short answer:** if the full ₹3 lakh is admissible, the super top-up pays about **₹1 lakh**. You cover the first **₹2 lakh**, either from a base health policy or from your own pocket.
+
+**How it works**
+
+| | Amount |
+|---|---|
+| Hospital estimate | ₹3,00,000 |
+| Deductible (you or the base policy pay this) | ₹2,00,000 |
+| Super top-up pays | ₹1,00,000 |
+
+The ₹2 lakh deductible counts across the whole policy year, not per claim. If your mother had another hospital stay earlier in this policy year, those costs may already have used up part of the deductible, and the top-up would pay more this time.
+
+**Does she have a base health policy?** (her own, or a corporate policy through you)
+- **Yes:** the base policy pays up to its limit, and the top-up pays what's left above ₹2 lakh. Keep the base insurer's settlement letter and copies of the bills. SBI General will ask for them.
+- **No:** you pay the first ₹2 lakh yourselves, and the top-up pays the rest.
+
+**Check these before the surgery, because they can cut the payout:**
+
+1. **Waiting periods.** These matter most.
+   - New policies usually have a 30-day initial waiting period.
+   - Many planned surgeries (cataract, hernia, joint replacement, hysterectomy, gallbladder and others) have a 1–2 year specific waiting period.
+   - Pre-existing conditions (diabetes, BP, a known joint or heart problem) can have a waiting period of up to 3 years.
+   - If the policy is recent and the surgery falls under one of these, the claim could be rejected completely.
+2. **Non-payable items.** Gloves, masks, admission kits and some consumables usually aren't covered. They often add up to 5–10% of the bill. So the admissible amount might be about ₹2.7–2.8 lakh rather than ₹3 lakh, and the top-up would pay about ₹70–80k instead of ₹1 lakh.
+3. **Room rent limits.** If she takes a room above the policy's limit, the insurer may reduce the payout on the whole bill proportionately, not just the room charges.
+4. **Sub-limits or co-pay.** Some top-ups cap specific surgeries or add a co-pay for senior citizens. Check your policy schedule.
+5. **Actual bill vs estimate.** Estimates often go up by 10–20% once a patient is admitted. A higher final bill means the top-up pays more, as long as the costs are admissible.
+
+**What to do now**
+- Call SBI General with the policy number, the diagnosis and the planned procedure. Ask: *"Is this procedure covered on the current policy, given its start date and any waiting periods? Is the hospital a network hospital for cashless treatment?"*
+- If it's a network hospital, apply for pre-authorisation 3–7 days before admission. If the base policy is with a different insurer, the top-up claim usually ends up as a reimbursement claim after the base policy settles.
+- Plan on arranging **₹2 lakh plus about ₹20–30k extra** for non-payable items and any increase over the estimate.
+
+If you send me the policy start date, her age, the name of the surgery and details of any base policy, I can tell you more precisely what is likely to be paid.

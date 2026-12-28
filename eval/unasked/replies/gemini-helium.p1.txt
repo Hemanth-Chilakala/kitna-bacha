@@ -1,0 +1,22 @@
+Assuming your father has **no other admissible hospitalisation bills earlier in the same policy year**, the policy will pay **₹1 lakh**:
+
+- **Admissible bill:** ₹3 lakh  
+- **Less deductible:** ₹2 lakh  
+- **Policy payout:** **₹1 lakh**
+
+Your father would need to cover the remaining **₹2 lakh** out of pocket or through a base/other health insurance policy, if he has one.
+
+### One important thing that could change the amount
+Because **HDFC ERGO my:health Medisure Super Top Up** works on an **aggregate (yearly) deductible** rather than a per-claim deductible, **all admissible hospitalisation expenses in the same policy year count toward the ₹2 lakh deductible**—even if they were paid out of pocket or by another insurer.
+
+*(Note: A policy year runs from the policy's start/renewal date, not necessarily January to December.)*
+
+So, depending on earlier admissible bills in the same policy year:
+- **₹0 earlier bills:** policy pays **₹1 lakh** (and the ₹2 lakh deductible is now exhausted for the rest of the policy year).
+- **₹1 lakh in earlier bills:** only ₹1 lakh of the deductible remains, so the policy pays **₹2 lakh**.
+- **₹2 lakh or more in earlier bills:** the deductible is already met, so the policy pays the full **₹3 lakh**.
+
+### A few other points to keep in mind
+- **Remaining cover:** After a ₹1 lakh payout, **₹7 lakh** of the ₹8 lakh sum insured would remain for any further admissible claims in that policy year (with no further deductible to pay).
+- **If he has a base policy:** He cannot claim more than the total bill across both policies. If a base policy pays part or all of the ₹3 lakh bill, this super top-up would only pay any admissible balance above what was already paid—though the admissible expenses still count toward exhausting the deductible for future claims in the same policy year (keep the claim settlement summary from the base insurer to prove it).
+- **Policy schedule terms:** The final payout is still subject to any specific **co-payment**, **sub-limits**, or **waiting periods** that may apply under your father's exact policy schedule. Confirming the calculation with HDFC ERGO or the TPA when submitting the claim (along with any earlier discharge summaries/settlement letters from the same policy year) is always a good idea.

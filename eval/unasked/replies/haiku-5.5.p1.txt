@@ -1,0 +1,18 @@
+**Short answer: about ₹1 lakh.**
+
+A super top-up pays only the part of an admissible claim that is above the deductible:
+
+- Admissible hospital bill: ₹3,00,000
+- Deductible: ₹2,00,000
+- Payable: ₹3,00,000 − ₹2,00,000 = **₹1,00,000**
+
+The ₹8 lakh cover is the maximum the policy can pay, so it doesn't limit this claim.
+
+Before you rely on that figure, check these in the policy wording or schedule:
+
+1. **How the deductible is counted.** Some policies apply it per claim, others per policy year across all claims. If there were other claims in the same policy year, the deductible may already be partly used up, and the top-up would pay more.
+2. **Whether a base policy is involved.** If another health policy paid part of the bill, the top-up usually counts that payment toward the deductible. It should still pay the amount above ₹2 lakh of the total admissible claim, but confirm how your policy treats this.
+3. **Deductions from the admissible amount.** Items the insurer doesn't cover, co-payment, or room-rent proportionate deductions reduce the amount the policy pays. The ₹3 lakh you mentioned should be the figure after these are removed.
+4. **Policy period.** Admission in August should fall within the policy year that was active then. If the policy renewed in between, confirm which year's terms apply.
+
+The insurer's claim settlement letter will show the exact calculation.

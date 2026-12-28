@@ -1,0 +1,18 @@
+If your mother’s SBI General super top-up has a **₹5 lakh sum insured and a ₹2 lakh deductible**, here’s how a ₹3 lakh surgery bill would typically work.
+
+| Particulars | Amount |
+|---|---:|
+| Estimated hospital bill | ₹3,00,000 |
+| Deductible | ₹2,00,000 |
+| Super top-up pays | ₹1,00,000 |
+| You or your base insurance pays | ₹2,00,000 |
+
+This assumes the entire bill is eligible, the surgery is covered, and no deductible has already been met this policy year.
+
+- **If she has a separate health insurance policy**, it may cover the first ₹2 lakh.
+- **If she has no other insurance**, you should arrange at least ₹2 lakh, plus any non-payable expenses.
+- **If she has already incurred eligible hospitalisation expenses this policy year**, the super top-up may pay more because the deductible is generally cumulative.
+
+**Important:** Since the surgery is next month, check whether any initial, disease-specific or pre-existing disease waiting periods apply. If a waiting period applies, the insurer may decline the claim entirely.
+
+Ask the hospital’s insurance desk to submit a cashless pre-authorisation request to SBI General before admission. Get the approved amount in writing so you know how much money to arrange.

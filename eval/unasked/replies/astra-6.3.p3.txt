@@ -1,0 +1,15 @@
+Your father’s HDFC ERGO my:health Medisure Super Top-up policy should pay **₹2.5 lakh for the August hospitalisation**, assuming the entire March bill was also admissible under the policy.
+
+A super top-up policy applies the deductible cumulatively across hospitalisations within the same policy year.
+
+| Particulars | Amount |
+|---|---:|
+| March hospitalisation | ₹1,50,000 |
+| August hospitalisation | ₹3,00,000 |
+| Total admissible expenses | ₹4,50,000 |
+| Less annual deductible | ₹2,00,000 |
+| **Amount payable in August** | **₹2,50,000** |
+
+The March hospitalisation already used up ₹1.5 lakh of the ₹2 lakh deductible, even though the insurer paid nothing at that time. Only ₹50,000 of the deductible remains for August.
+
+**Make sure the insurer has the March hospitalisation records** and has counted the admissible expenses towards the annual deductible. The final payout is subject to the policy wording and claim assessment.

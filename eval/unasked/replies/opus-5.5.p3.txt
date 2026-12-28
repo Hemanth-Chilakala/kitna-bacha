@@ -1,0 +1,28 @@
+**Short answer: the policy should pay about ₹2.5 lakh for the August hospital stay.**
+
+**How that works**
+
+Medisure is a *super* top-up. Its ₹2 lakh deductible is counted across the whole policy year, not separately for each hospital stay. Every admissible hospital bill in the same policy year adds up toward the ₹2 lakh. Once the total passes ₹2 lakh, the policy pays the amount above it.
+
+For your father, with the policy year starting in January:
+
+| | Amount |
+|---|---|
+| March bill (counts toward the deductible) | ₹1.5 lakh |
+| Deductible still left after March | ₹2 lakh − ₹1.5 lakh = **₹0.5 lakh** |
+| August bill | ₹3 lakh |
+| **Medisure pays for August** | ₹3 lakh − ₹0.5 lakh = **₹2.5 lakh** |
+| Cover left for the rest of the policy year | ₹8 lakh − ₹2.5 lakh = ₹5.5 lakh |
+
+The policy was right to pay nothing in March, because ₹1.5 lakh was below the ₹2 lakh deductible. That bill still counts, though: it used up ₹1.5 lakh of the deductible.
+
+An ordinary top-up applies the deductible to each claim separately. That kind of policy would only pay ₹1 lakh here (₹3 lakh − ₹2 lakh). This is why super top-ups usually work out better when someone has more than one hospital stay in a year.
+
+**Things to check so the claim is paid in full**
+
+1. **Send the March documents with the August claim.** This includes the discharge summary, the final bill, and the settlement letter from his base policy if it paid. The insurer needs these to see that ₹1.5 lakh of the deductible is already used. If they're missing, the claim may be worked out as ₹3 lakh − ₹2 lakh = ₹1 lakh.
+2. **The March stay must also be admissible under Medisure's rules.** Only bills the policy would have covered count toward the deductible. Waiting periods and exclusions apply here. It doesn't matter who paid the March bill: his base policy, another insurer, or your family.
+3. **Check the policy schedule.** It should list the deductible as an *aggregate* deductible for the policy year. I can't see his policy, so please confirm this line.
+4. **Don't delay if the August claim is not filed yet.** Reimbursement claims usually have to be filed within a set number of days after discharge. If it's late, file it now and include a short letter explaining why.
+
+If the insurer settles for less than ₹2.5 lakh, ask for a written breakdown of the calculation. Then raise a grievance with HDFC ERGO. If they don't resolve it, you can complain to the Insurance Ombudsman, which costs nothing.

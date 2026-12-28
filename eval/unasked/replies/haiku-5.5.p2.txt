@@ -1,0 +1,20 @@
+A super top-up pays only the part of the bill above the deductible. On a ₹3 lakh bill with a ₹2 lakh deductible, it pays **₹1 lakh**, well within your ₹5 lakh cover.
+
+The ₹2 lakh deductible has to be met first, and what you pay depends on whether your mother has a base health policy:
+
+- **Base policy pays ₹2 lakh of the bill:** the super top-up pays ₹1 lakh, and you pay nothing toward the medical bill itself.
+- **Base policy pays ₹1 lakh:** the super top-up still pays ₹1 lakh, and you pay the other ₹1 lakh.
+- **No base policy:** you pay the full ₹2 lakh deductible, and the super top-up pays ₹1 lakh.
+
+In short, your share is the ₹2 lakh deductible minus whatever her base policy pays, plus any charges the insurer rejects.
+
+**Things that can change the amount**
+- **The estimate isn't the final bill.** Non-medical items such as admission fees, certain consumables, or package charges are often disallowed. You pay those yourself, on top of the deductible.
+- **Waiting periods and pre-existing conditions.** If the surgery is for a condition that existed before the policy started, and the waiting period hasn't ended, it may not be covered at all. Check the policy start date.
+- **Network hospitals.** Cashless settlement is simpler at network hospitals.
+
+**Before the surgery**
+- Ask the hospital's insurance desk to send a cashless pre-authorisation request to SBI General and, if applicable, to her base insurer. For planned surgery this usually has to be submitted a few days ahead.
+- Get SBI General to confirm in writing that the surgery is covered and how the deductible will be applied when the base policy pays.
+
+I'm going by standard super top-up structure, so the wording of your policy governs. If you tell me whether she has a base health policy, its sum insured, and when each policy started, I can work through her exact numbers.
