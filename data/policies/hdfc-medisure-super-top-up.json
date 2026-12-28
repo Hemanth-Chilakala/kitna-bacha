@@ -15,7 +15,7 @@
     {
       "id": "hdfc-faq",
       "title": "my:health Medisure Super Top Up Insurance - Sales Literature",
-      "url": "",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/myhealthMedisureSuperTopUp-263217038830.pdf",
       "sha256": "c74a1956645d01c12c159a9f0362bb9059e62bf8a662be95ec5c2b626d8fca75",
       "retrieved": "2026-12-27"
     }
@@ -25,30 +25,117 @@
   "deductibleScope": "aggregate",
   "deductibleReset": "policy_year",
   "options": {
-    "sumInsured": [300000, 500000, 600000, 700000, 800000, 1000000, 1100000, 1200000, 1500000, 1600000, 2000000],
-    "deductible": [200000, 300000, 400000, 500000]
+    "sumInsured": [
+      300000,
+      500000,
+      600000,
+      700000,
+      800000,
+      1000000,
+      1100000,
+      1200000,
+      1500000,
+      1600000,
+      2000000
+    ],
+    "deductible": [
+      200000,
+      300000,
+      400000,
+      500000
+    ],
+    "complete": true,
+    "pairs": [
+      {
+        "deductible": 200000,
+        "sumInsured": [
+          300000,
+          800000
+        ]
+      },
+      {
+        "deductible": 300000,
+        "sumInsured": [
+          700000,
+          1200000
+        ]
+      },
+      {
+        "deductible": 400000,
+        "sumInsured": [
+          600000,
+          1100000,
+          1600000
+        ]
+      },
+      {
+        "deductible": 500000,
+        "sumInsured": [
+          500000,
+          1000000,
+          1500000,
+          2000000
+        ]
+      }
+    ]
   },
+  "coverAdditions": [],
   "clauses": {
     "coverLimit": [
-      {"sourceId": "hdfc-wording", "page": 3, "section": "Section A. Preamble", "quote": "in excess of Aggregate Deductible and subject to a maximum of the Sum Insured as stated in the Schedule"},
-      {"sourceId": "hdfc-wording", "page": 9, "section": "Section B, Def 6 Sum Insured", "quote": "the Sum Insured for the remaining Policy Period shall stand correspondingly reduced by the amount of claim paid"}
+      {
+        "sourceId": "hdfc-wording",
+        "page": 3,
+        "section": "Section A. Preamble",
+        "quote": "in excess of Aggregate Deductible and subject to a maximum of the Sum Insured as stated in the Schedule"
+      },
+      {
+        "sourceId": "hdfc-wording",
+        "page": 9,
+        "section": "Section B, Def 6 Sum Insured",
+        "quote": "the Sum Insured for the remaining Policy Period shall stand correspondingly reduced by the amount of claim paid"
+      }
     ],
     "coverReset": [
-      {"sourceId": "hdfc-wording", "page": 9, "section": "Section B, Def 6 Sum Insured", "quote": "In case of two/three year policies, the Sum Insured specified on the Policy is the limit for the first Policy Year. These limits will lapse at the end of the first year"},
-      {"sourceId": "hdfc-wording", "page": 10, "section": "Section B, Def 19 Policy Year", "quote": "Policy Year means a year following the Commencement Date and its subsequent annual anniversary."}
+      {
+        "sourceId": "hdfc-wording",
+        "page": 9,
+        "section": "Section B, Def 6 Sum Insured",
+        "quote": "In case of two/three year policies, the Sum Insured specified on the Policy is the limit for the first Policy Year. These limits will lapse at the end of the first year"
+      },
+      {
+        "sourceId": "hdfc-wording",
+        "page": 10,
+        "section": "Section B, Def 19 Policy Year",
+        "quote": "Policy Year means a year following the Commencement Date and its subsequent annual anniversary."
+      }
     ],
     "deductibleScope": [
-      {"sourceId": "hdfc-wording", "page": 9, "section": "Section B, Def 3 Aggregate Deductible", "quote": "The deductible is applicable in aggregate towards hospitalization expenses incurred which are admissible under this Policy (and not excluded) during the Policy Year period"},
-      {"sourceId": "hdfc-faq", "page": 3, "section": "Illustration", "quote": "If you make 3 claims in a policy year and the total claim amount is Rs.10,00,000 then after the initial Rs 2,00,000 (aggregate deductible)"}
+      {
+        "sourceId": "hdfc-wording",
+        "page": 9,
+        "section": "Section B, Def 3 Aggregate Deductible",
+        "quote": "The deductible is applicable in aggregate towards hospitalization expenses incurred which are admissible under this Policy (and not excluded) during the Policy Year period"
+      },
+      {
+        "sourceId": "hdfc-faq",
+        "page": 3,
+        "section": "Illustration",
+        "quote": "If you make 3 claims in a policy year and the total claim amount is Rs.10,00,000 then after the initial Rs 2,00,000 (aggregate deductible)"
+      }
     ],
     "deductibleReset": [
-      {"sourceId": "hdfc-wording", "page": 3, "section": "Section A. Preamble", "quote": "The liability of the Company to pay the admissible Claim under that Policy Year will commence only once Aggregate Deductible has been exhausted."}
+      {
+        "sourceId": "hdfc-wording",
+        "page": 3,
+        "section": "Section A. Preamble",
+        "quote": "The liability of the Company to pay the admissible Claim under that Policy Year will commence only once Aggregate Deductible has been exhausted."
+      }
     ],
     "claimDate": []
   },
   "notes": [
     "claimDate: neither document says which date (admission, discharge, or date of illness) places a bill in a policy year. Section C.1 (wording p.10) only says the Illness or Accident must occur 'during the Policy Period'. The model uses the admission date (contract rule 6) and refuses stays that cross an anniversary.",
-    "options: the sales literature (p.2-3) pairs each deductible with specific sums insured: 2 lakh with 3 or 8 lakh; 3 lakh with 7 or 12 lakh; 4 lakh with 6, 11 or 16 lakh; 5 lakh with 5, 10, 15 or 20 lakh. Other pairs are not offered in that table; the options lists cannot express this.",
+    "options: the sales literature (p.2-3) pairs each deductible with specific sums insured: 2 lakh with 3 or 8 lakh; 3 lakh with 7 or 12 lakh; 4 lakh with 6, 11 or 16 lakh; 5 lakh with 5, 10, 15 or 20 lakh. Other pairs are not in that table and are refused.",
     "termYears is 1. The policy can also be bought for 2 or 3 years (sales literature p.1); the Sum Insured and the deductible still run per Policy Year, so payouts do not change, only the reported policyTerm.",
     "Not modelled: 10% co-payment on each claim for insured persons above 80 years (wording p.15, Specific Exclusion 2); the wording does not say whether it applies before or after the deductible.",
     "Not modelled: on a family floater the deductible and Sum Insured are shared by the family (Def 3, Def 8); one scenario must then hold every family member's stays.",

@@ -2,8 +2,8 @@ import { formatRupees } from "./format.ts";
 import type { PolicyConfig, Rupees, Scenario, ScenarioResult } from "./types.ts";
 
 const STATUS_LABEL = {
-  paid: "paid in full",
-  part_paid: "part paid",
+  paid: "paid above deductible",
+  part_paid: "cover ran out",
   below_deductible: "below deductible",
   cover_exhausted: "cover used up",
   cannot_say: "cannot say",
@@ -28,7 +28,7 @@ export function renderTable(policy: PolicyConfig, scenario: Scenario, result: Sc
       money(r.deductibleBefore),
       money(r.deductibleUsed),
       money(r.coverBefore),
-      money(r.payout),
+      (r.mayAdd.length > 0 ? "at least " : "") + money(r.payout),
       money(r.notPaid),
       STATUS_LABEL[r.status],
     ];
@@ -59,6 +59,11 @@ export function renderTable(policy: PolicyConfig, scenario: Scenario, result: Sc
   if (reasons.length > 0) {
     out.push("", "Why some stays cannot be stated:");
     for (const r of reasons) out.push(`- ${r.stayId}: ${r.reason}`);
+  }
+  const raised = result.stays.filter((r) => r.mayAdd.length > 0);
+  if (raised.length > 0) {
+    out.push("", "Why some payouts could be higher:");
+    for (const r of raised) out.push(`- ${r.stayId}: ${r.mayAdd.map((a) => a.summary).join(" ")}`);
   }
   return out.join("\n");
 }

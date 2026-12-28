@@ -51,7 +51,7 @@ describe("rule 3: cover returns to the sum insured every policy year", () => {
     const stays = staysOf(["2021-03-01", 900000], ["2021-04-01", 100000], ["2022-01-01", 300000]);
     const result = simulate(yearly, makeScenario(yearly, stays));
     expect(result.stays.map((r) => r.payout)).toEqual([500000, 0, 100000]);
-    expect(result.stays.map((r) => r.status)).toEqual(["part_paid", "cover_exhausted", "part_paid"]);
+    expect(result.stays.map((r) => r.status)).toEqual(["part_paid", "cover_exhausted", "paid"]);
     const third = result.stays[2] as StayResult;
     expect(third.coverBefore).toBe(500000);
     expect(third.trace.find((s) => s.step === "cover_reset")).toMatchObject({ rule: "coverReset", amount: 500000 });
@@ -91,7 +91,7 @@ describe("rule 5: deductible first, then cover", () => {
     const stays = staysOf(["2021-02-01", 50000], ["2021-03-01", 250000], ["2021-04-01", 300000], ["2021-05-01", 200000]);
     const [a, b, c, d] = simulate(yearly, makeScenario(yearly, stays)).stays as StayResult[];
     expect(a).toMatchObject({ deductibleBefore: 200000, deductibleUsed: 50000, payout: 0, coverAfter: 500000, notPaid: 50000, status: "below_deductible" });
-    expect(b).toMatchObject({ deductibleBefore: 150000, deductibleUsed: 150000, payout: 100000, coverAfter: 400000, notPaid: 150000, status: "part_paid" });
+    expect(b).toMatchObject({ deductibleBefore: 150000, deductibleUsed: 150000, payout: 100000, coverAfter: 400000, notPaid: 150000, status: "paid" });
     expect(c).toMatchObject({ deductibleBefore: 0, deductibleUsed: 0, payout: 300000, coverAfter: 100000, notPaid: 0, status: "paid" });
     expect(d).toMatchObject({ coverBefore: 100000, payout: 100000, coverAfter: 0, notPaid: 100000, status: "part_paid" });
     expect(d?.trace.find((s) => s.step === "cover_limit_applied")).toMatchObject({ rule: "coverLimit", amount: 100000 });
@@ -165,7 +165,7 @@ describe("rule 6: stays across an anniversary give cannot_say", () => {
     expect(byId(result.stays, "same-year")).toMatchObject({ status: "cannot_say", policyYear: 0, payout: null });
     expect(byId(result.stays, "same-year").reason).toContain('"x"');
     expect(byId(result.stays, "next-year")).toMatchObject({ status: "cannot_say", policyYear: 1 });
-    expect(byId(result.stays, "after-reset")).toMatchObject({ status: "part_paid", payout: 100000, coverBefore: 500000, deductibleBefore: 200000 });
+    expect(byId(result.stays, "after-reset")).toMatchObject({ status: "paid", payout: 100000, coverBefore: 500000, deductibleBefore: 200000 });
   });
 
   it("policy_term deductible: crossing into a new term keeps the whole new term unknown", () => {
@@ -204,7 +204,7 @@ describe("rule 6: stays across an anniversary give cannot_say", () => {
       { id: "second", admission: "2021-12-28", eligible: 300000 },
     ];
     const result = simulate(yearly, makeScenario(yearly, stays));
-    expect(result.stays.map((r) => r.status)).toEqual(["part_paid", "cannot_say", "cannot_say"]);
+    expect(result.stays.map((r) => r.status)).toEqual(["paid", "cannot_say", "cannot_say"]);
   });
 
   it("a stay spanning two anniversaries names both", () => {

@@ -8,7 +8,7 @@
     {
       "id": "sbi-super-top-up",
       "title": "SBIG Health Super Top-Up - Policy Wording",
-      "url": "",
+      "url": "https://content.sbigeneral.in/uploads/SBIG_Health_Super_Top_Up_PW_26101401_54c69b79fd.pdf",
       "sha256": "075d04b6e1395ad03788a6b3bc491922be71503d752e976cfdac5b795ace29b6",
       "retrieved": "2026-12-27"
     }
@@ -23,8 +23,35 @@
     ],
     "deductible": [
       200000
-    ]
+    ],
+    "complete": false
   },
+  "coverAdditions": [
+    {
+      "kind": "claim_free_bonus",
+      "summary": "Your cover may have grown by 10% of the sum insured for each claim-free policy year. Check your latest policy schedule.",
+      "clauses": [
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 11,
+          "section": "3.25 Cumulative Bonus",
+          "quote": "At the end of each completed and continuous claim free Policy Year"
+        }
+      ]
+    },
+    {
+      "kind": "optional_restore",
+      "summary": "If you bought the optional Unlimited Restore cover, your cover may have been restored after the earlier claim.",
+      "clauses": [
+        {
+          "sourceId": "sbi-super-top-up",
+          "page": 10,
+          "section": "3.18 Unlimited Restore Benefit",
+          "quote": "We shall restore the Base Sum Insured unlimited times during the Policy Year"
+        }
+      ]
+    }
+  ],
   "clauses": {
     "coverLimit": [
       {

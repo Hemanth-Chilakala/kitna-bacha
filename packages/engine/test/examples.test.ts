@@ -30,6 +30,6 @@ describe("insurer-printed examples", () => {
     expect(result.stays.map((r) => r.payout)).toEqual([0, 250000, 550000]);
     expect(result.stays.map((r) => r.coverAfter)).toEqual([800000, 550000, 0]);
     expect(result.stays.map((r) => r.deductibleAfter)).toEqual([50000, 0, 0]);
-    expect(result.stays.map((r) => r.status)).toEqual(["below_deductible", "part_paid", "paid"]);
+    expect(result.stays.map((r) => r.status)).toEqual(["below_deductible", "paid", "paid"]);
   });
 });

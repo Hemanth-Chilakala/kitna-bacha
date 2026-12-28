@@ -11,7 +11,7 @@ describe("simulate command", () => {
   it("prints a table for the example", () => {
     const out = execFileSync(process.execPath, [cli, policy, scenario], { encoding: "utf8" });
     expect(out).toContain("Stay  Admitted");
-    expect(out).toMatch(/^C\s+2022-04-15\s+-\s+2\s+₹2,00,000\s+₹0\s+₹0\s+₹5,00,000\s+₹2,00,000\s+₹0\s+paid in full$/m);
+    expect(out).toMatch(/^C\s+2022-04-15\s+-\s+2\s+₹2,00,000\s+₹0\s+₹0\s+₹5,00,000\s+₹2,00,000\s+₹0\s+paid above deductible$/m);
     expect(out).toContain("total payout ?");
     expect(out).toContain('- F: Depends on stay "E"');
   });

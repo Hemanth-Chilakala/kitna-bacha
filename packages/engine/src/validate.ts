@@ -33,16 +33,24 @@ export function validate(policy: PolicyConfig, scenario: Scenario): Validation {
 
   const sumInsuredError = amountError("Sum insured", scenario.sumInsured);
   push(sumInsuredError);
-  const offeredSums = policy.options?.sumInsured ?? [];
+  const offeredSums = policy.options.complete ? policy.options.sumInsured : [];
   if (!sumInsuredError && offeredSums.length > 0 && !offeredSums.includes(scenario.sumInsured)) {
     push(`Sum insured ${formatRupees(scenario.sumInsured)} is not offered by this policy. Offered: ${offeredSums.map(formatRupees).join(", ")}.`);
   }
 
   const deductibleError = amountError("Deductible", scenario.deductible);
   push(deductibleError);
-  const offeredDeductibles = policy.options?.deductible ?? [];
+  const offeredDeductibles = policy.options.complete ? policy.options.deductible : [];
   if (!deductibleError && offeredDeductibles.length > 0 && !offeredDeductibles.includes(scenario.deductible)) {
     push(`Deductible ${formatRupees(scenario.deductible)} is not offered by this policy. Offered: ${offeredDeductibles.map(formatRupees).join(", ")}.`);
+  }
+
+  const pair = policy.options.pairs?.find((p) => p.deductible === scenario.deductible);
+  if (pair && offeredSums.includes(scenario.sumInsured) && !pair.sumInsured.includes(scenario.sumInsured)) {
+    push(
+      `Sum insured ${formatRupees(scenario.sumInsured)} is not offered with a deductible of ${formatRupees(scenario.deductible)}. ` +
+        `Offered with it: ${pair.sumInsured.map(formatRupees).join(", ")}.`,
+    );
   }
 
   if (!Array.isArray(scenario.stays)) {

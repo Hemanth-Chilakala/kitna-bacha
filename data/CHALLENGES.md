@@ -35,7 +35,11 @@ The other rules (1, 2, 4, 6, 7) are consistent with the documents. Rule 1's 28 F
 | 17 | Option combinations | HDFC sales literature p.2-3: each deductible is offered only with certain sums insured | No, but `options` lets the app offer pairs that are not sold | Contract change or app-side pair list |
 | 18 | Care Plan B | Care p.8 note 2, p.29-30 | Different design (per-claim deductible) | Not supported |
 
-## Decisions for the lead
+## Decisions taken
+
+Questions 1 and 2: a bonus or recharge can only add cover, so the payout is shown as "at least" with the clause, instead of being refused. Question 3: see rules 8 to 10 in `docs/CONTRACT.md`; for a stay that is `cannot_say` only because of an earlier stay, `policyYear` is given.
+
+## Questions raised
 
 1. **Care Plan A recharge and bonus.** Both are base benefits and break rules 3 and 5. The printed illustration ignores the recharge. Either refuse whenever cover limits a Care payout (my recommendation), or extend the contract.
 2. **SBI cumulative bonus after a claim-free year** (also Care from year 1). Recommend `cannot_say` when cover binds and the bonus may apply, since the wording does not say whether a Rs 0 claim counts.

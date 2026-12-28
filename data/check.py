@@ -142,7 +142,7 @@ def check_policy(path, ids):
     name = os.path.basename(path)[:-5]
     w = "policies/%s" % name
     keys = {"id", "insurer", "product", "plan", "uin", "sources", "termYears", "coverReset",
-            "deductibleScope", "deductibleReset", "options", "clauses", "notes"}
+            "deductibleScope", "deductibleReset", "options", "coverAdditions", "clauses", "notes"}
     check(isinstance(p, dict) and set(p) == keys, "%s: has exactly the PolicyConfig keys" % w)
     check(p.get("id") == name and name in ids, "%s: id matches file name and contract ids" % w)
     for k in ("insurer", "product", "uin"):
@@ -153,10 +153,15 @@ def check_policy(path, ids):
     check(p.get("deductibleScope") == "aggregate", "%s: deductibleScope is aggregate" % w)
     check(p.get("deductibleReset") in ("policy_year", "policy_term"), "%s: deductibleReset valid" % w)
     o = p.get("options", {})
-    check(isinstance(o, dict) and set(o) == {"sumInsured", "deductible"}
-          and all(isinstance(o[k], list) and o[k] and all(is_rupees(v) and v > 0 for v in o[k])
-                  and o[k] == sorted(set(o[k])) for k in o),
+    amounts = lambda v: isinstance(v, list) and v and all(is_rupees(x) and x > 0 for x in v) and v == sorted(set(v))
+    check(isinstance(o, dict) and set(o) - {"pairs"} == {"sumInsured", "deductible", "complete"}
+          and amounts(o["sumInsured"]) and amounts(o["deductible"]) and isinstance(o["complete"], bool),
           "%s: options are sorted, unique, positive whole rupees" % w)
+    if "pairs" in o:
+        check([x["deductible"] for x in o["pairs"]] == o["deductible"]
+              and all(amounts(x["sumInsured"]) for x in o["pairs"])
+              and sorted({v for x in o["pairs"] for v in x["sumInsured"]}) == o["sumInsured"],
+              "%s: pairs use exactly the listed amounts" % w)
     srcs = p.get("sources", [])
     sids = set()
     for s in srcs:
@@ -285,6 +290,8 @@ def main():
         for p in policies.values():
             for k in RULE_KEYS:
                 refs += [("policies/%s %s" % (p["id"], k), c) for c in p["clauses"][k]]
+            for a in p["coverAdditions"]:
+                refs += [("policies/%s %s" % (p["id"], a["kind"]), c) for c in a["clauses"]]
         for pid in ids:
             path = os.path.join(DATA, "examples", pid + ".json")
             if os.path.exists(path):

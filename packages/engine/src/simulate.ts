@@ -1,6 +1,7 @@
 import { anniversary, isValidIsoDate, policyYearOf } from "./dates.ts";
 import type {
   ClauseRef,
+  CoverAddition,
   IsoDate,
   PolicyConfig,
   RuleKey,
@@ -75,7 +76,21 @@ function dependsOn(policy: PolicyConfig, later: PlacedStay, uncertain: PlacedSta
 function statusOf(eligible: Rupees, deductibleUsed: Rupees, payout: Rupees): StayStatus {
   if (eligible - deductibleUsed === 0) return "below_deductible";
   if (payout === 0) return "cover_exhausted";
-  return payout === eligible ? "paid" : "part_paid";
+  return payout === eligible - deductibleUsed ? "paid" : "part_paid";
+}
+
+/** Features that could have raised a payout limited by cover. */
+function additionsFor(policy: PolicyConfig, year: number, paidYears: ReadonlySet<number>): CoverAddition[] {
+  const claimFreeYearBefore = Array.from({ length: year }, (_, y) => y).some((y) => !paidYears.has(y));
+  return policy.coverAdditions.filter(({ kind }) => {
+    switch (kind) {
+      case "yearly_bonus": return year > 0;
+      // The wording does not say if a claim paid at zero ends a claim-free year, so assume it may not.
+      case "claim_free_bonus": return claimFreeYearBefore;
+      case "recharge": return true;
+      case "optional_restore": return paidYears.has(year);
+    }
+  });
 }
 
 /** Opening balances for a stay, with the trace steps that explain them. */
@@ -124,6 +139,7 @@ function cannotSay(placed: PlacedStay, reason: string, trace: TraceStep[], yearK
     payout: null,
     coverAfter: null,
     notPaid: null,
+    mayAdd: [],
     trace,
   };
 }
@@ -162,6 +178,8 @@ export function simulate(policy: PolicyConfig, scenario: Scenario): ScenarioResu
     .sort((a, b) => (a.stay.admission < b.stay.admission ? -1 : a.stay.admission > b.stay.admission ? 1 : 0));
 
   const uncertain: PlacedStay[] = [];
+  /** Policy years with a payout above zero that is certain. */
+  const paidYears = new Set<number>();
   let ledger: Ledger | null = null;
 
   const stays = ordered.map((placed): StayResult => {
@@ -196,6 +214,8 @@ export function simulate(policy: PolicyConfig, scenario: Scenario): ScenarioResu
     const trace = [...opening.trace, step(policy, "deductibleScope", "deductible_applied", deductibleUsed)];
     if (payout < excess) trace.push(step(policy, "coverLimit", "cover_limit_applied", excess - payout));
     trace.push(step(policy, "coverLimit", "payout", payout));
+    const mayAdd = payout < excess ? additionsFor(policy, placed.year, paidYears) : [];
+    if (payout > 0) paidYears.add(placed.year);
 
     return {
       stayId: stay.id,
@@ -210,6 +230,7 @@ export function simulate(policy: PolicyConfig, scenario: Scenario): ScenarioResu
       payout,
       coverAfter: opening.cover - payout,
       notPaid: stay.eligible - payout,
+      mayAdd,
       trace,
     };
   });

@@ -18,6 +18,9 @@
 5. For each stay in admission order: `deductibleUsed = min(eligible, deductibleBefore)`, then `payout = min(eligible - deductibleUsed, coverBefore)`.
 6. A stay whose discharge falls in a later policy year than its admission gives `cannot_say`, and so does every later stay whose balances depend on it.
 7. Amounts are whole rupees. No floating-point money.
+8. `paid` means everything above the deductible was paid. `part_paid` means cover ran out first. Neither says the whole bill was paid; `notPaid` does.
+9. A bonus, recharge or restore can only add cover. When cover limits a payout and one of these could apply, the result lists it in `mayAdd` and the payout reads "at least".
+10. Amounts are checked against `options` only when `options.complete` is true.
 
 ## Policy ids
 

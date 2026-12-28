@@ -75,7 +75,7 @@ describe("validate", () => {
   });
 
   it("checks amounts against the options only when the policy lists them", () => {
-    const listed = makePolicy({ options: { sumInsured: [500000, 1000000], deductible: [300000] } });
+    const listed = makePolicy({ options: { sumInsured: [500000, 1000000], deductible: [300000], complete: true } });
     expect(errorsFor(withStays(), listed)).toEqual([
       "Deductible ₹2,00,000 is not offered by this policy. Offered: ₹3,00,000.",
     ]);
@@ -92,5 +92,22 @@ describe("validate", () => {
   it("lists every problem at once", () => {
     const errors = errorsFor({ ...withStays({ eligible: -1 }, { admission: "2021-02-30" }), sumInsured: 1.5 });
     expect(errors).toHaveLength(3);
+  });
+});
+
+describe("amounts a policy is sold with", () => {
+  const amounts = { sumInsured: [300000, 700000], deductible: [200000, 300000] };
+
+  it("accepts other amounts when the document does not list them all", () => {
+    const open = makePolicy({ options: { ...amounts, complete: false } });
+    expect(validate(open, makeScenario(open, [], { sumInsured: 900000, deductible: 250000 }))).toEqual({ ok: true });
+  });
+
+  it("refuses a pair that is not sold together", () => {
+    const paired = makePolicy({ options: { ...amounts, complete: true, pairs: [{ deductible: 200000, sumInsured: [300000] }] } });
+    expect(validate(paired, makeScenario(paired, [], { sumInsured: 700000, deductible: 200000 }))).toEqual({
+      ok: false,
+      errors: ["Sum insured ₹7,00,000 is not offered with a deductible of ₹2,00,000. Offered with it: ₹3,00,000."],
+    });
   });
 });

@@ -18,28 +18,112 @@
   "deductibleScope": "aggregate",
   "deductibleReset": "policy_year",
   "options": {
-    "sumInsured": [1000000, 2500000],
-    "deductible": [200000, 1000000]
+    "sumInsured": [
+      1000000,
+      2500000
+    ],
+    "deductible": [
+      200000,
+      1000000
+    ],
+    "complete": false
   },
+  "coverAdditions": [
+    {
+      "kind": "yearly_bonus",
+      "summary": "Your cover may have grown by 10% of the sum insured for each completed policy year. Check your latest policy schedule.",
+      "clauses": [
+        {
+          "sourceId": "care-enhance",
+          "page": 11,
+          "section": "3.1.3 Cumulative Bonus",
+          "quote": "the Company will enhance the Sum Insured by 10% flat"
+        }
+      ]
+    },
+    {
+      "kind": "recharge",
+      "summary": "Once your cover is used up in a policy year, this policy says it refills for further claims that year. The insurer's own printed example does not apply this refill, so ask before relying on it.",
+      "clauses": [
+        {
+          "sourceId": "care-enhance",
+          "page": 11,
+          "section": "3.1.4 Unlimited Automatic Recharge",
+          "quote": "The Recharge shall be utilized only after the base Sum Insured has been completely exhausted in that Policy Year"
+        },
+        {
+          "sourceId": "care-enhance",
+          "page": 29,
+          "section": "Illustration I, case 3",
+          "quote": "Claim not payable as Sum Insured is exhausted"
+        }
+      ]
+    }
+  ],
   "clauses": {
     "coverLimit": [
-      {"sourceId": "care-enhance", "page": 8, "section": "3. Benefits covered, General conditions 4", "quote": "The maximum, total and cumulative liability of the Company in respect of an Insured Person for any and all Claims arising under this Policy during the Policy Year"},
-      {"sourceId": "care-enhance", "page": 29, "section": "6.1.7 Payment Terms (b)", "quote": "once the Sum Insured for that Insured Person is exhausted"}
+      {
+        "sourceId": "care-enhance",
+        "page": 8,
+        "section": "3. Benefits covered, General conditions 4",
+        "quote": "The maximum, total and cumulative liability of the Company in respect of an Insured Person for any and all Claims arising under this Policy during the Policy Year"
+      },
+      {
+        "sourceId": "care-enhance",
+        "page": 29,
+        "section": "6.1.7 Payment Terms (b)",
+        "quote": "once the Sum Insured for that Insured Person is exhausted"
+      }
     ],
     "coverReset": [
-      {"sourceId": "care-enhance", "page": 8, "section": "3. Benefits covered, General conditions 7", "quote": "the amount shall reduce the Sum Insured for the Policy Year and only the balance shall be available for all the future claims for that Policy Year"},
-      {"sourceId": "care-enhance", "page": 7, "section": "2.2.20 Policy Year", "quote": "Policy Year means a period of one year commencing on the Policy Period Start Date or any anniversary thereof."}
+      {
+        "sourceId": "care-enhance",
+        "page": 8,
+        "section": "3. Benefits covered, General conditions 7",
+        "quote": "the amount shall reduce the Sum Insured for the Policy Year and only the balance shall be available for all the future claims for that Policy Year"
+      },
+      {
+        "sourceId": "care-enhance",
+        "page": 7,
+        "section": "2.2.20 Policy Year",
+        "quote": "Policy Year means a period of one year commencing on the Policy Period Start Date or any anniversary thereof."
+      }
     ],
     "deductibleScope": [
-      {"sourceId": "care-enhance", "page": 28, "section": "6.1.6 Claim assessment, Plan A (ii)", "quote": "The Deductible shall be applied to the aggregate of all Claims that are either paid or payable under this Policy."},
-      {"sourceId": "care-enhance", "page": 8, "section": "3. Benefits covered, note 2", "quote": "Deductible will be applicable on the aggregate basis of all admissible claims in a Policy year under Plan A"}
+      {
+        "sourceId": "care-enhance",
+        "page": 28,
+        "section": "6.1.6 Claim assessment, Plan A (ii)",
+        "quote": "The Deductible shall be applied to the aggregate of all Claims that are either paid or payable under this Policy."
+      },
+      {
+        "sourceId": "care-enhance",
+        "page": 8,
+        "section": "3. Benefits covered, note 2",
+        "quote": "Deductible will be applicable on the aggregate basis of all admissible claims in a Policy year under Plan A"
+      }
     ],
     "deductibleReset": [
-      {"sourceId": "care-enhance", "page": 29, "section": "6.1.7 Illustration I (ii)", "quote": "The Deductible shall be applicable on an aggregate basis for all Claims made by the Insured Person in a Policy Year."}
+      {
+        "sourceId": "care-enhance",
+        "page": 29,
+        "section": "6.1.7 Illustration I (ii)",
+        "quote": "The Deductible shall be applicable on an aggregate basis for all Claims made by the Insured Person in a Policy Year."
+      }
     ],
     "claimDate": [
-      {"sourceId": "care-enhance", "page": 29, "section": "6.1.7 Payment Terms (d)", "quote": "The Claim shall be paid only for the Policy Year in which the Insured event which gives rise to a Claim under this Policy occurs."},
-      {"sourceId": "care-enhance", "page": 27, "section": "6.1.3 Claim intimation", "quote": "'Date of Loss' under Reimbursement Facility is the 'Date of Admission' to Hospital in case of Hospitalization"}
+      {
+        "sourceId": "care-enhance",
+        "page": 29,
+        "section": "6.1.7 Payment Terms (d)",
+        "quote": "The Claim shall be paid only for the Policy Year in which the Insured event which gives rise to a Claim under this Policy occurs."
+      },
+      {
+        "sourceId": "care-enhance",
+        "page": 27,
+        "section": "6.1.3 Claim intimation",
+        "quote": "'Date of Loss' under Reimbursement Facility is the 'Date of Admission' to Hospital in case of Hospitalization"
+      }
     ]
   },
   "notes": [
