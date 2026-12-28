@@ -60,7 +60,7 @@ export function Opening({ onDone }: { onDone: () => void }) {
 
   return (
     <section className="opening" aria-labelledby="q-title">
-      <h2 id="q-title" className="headline">Your last hospital bill paid you nothing. It could still save you <span className="hl-cov">{rsWords(gain)}</span> on the next one.</h2>
+      <h2 id="q-title" className="headline">Insurance paid ₹0 on your last hospital bill. That bill could still save you <span className="hl-cov">{rsWords(gain)}</span> on the next one.</h2>
       <p className="q-lead"><span className="eyebrow">Try it</span> A super top-up policy has <span className="hl-cov">₹8 lakh</span> of cover. It pays only after <span className="hl-ded">₹2 lakh</span> of bills in the policy year.</p>
       <div className="q-grid">
       <div className="q-ask">
@@ -111,7 +111,7 @@ export function Opening({ onDone }: { onDone: () => void }) {
           {phase === "without" && (
             <>
               <p className="q-verdict">Without the March bill, August pays <strong className="big-inline">{rs(aloneR.payout ?? 0)}</strong>.</p>
-              <p className="q-cap">The bill that paid you ₹0 was worth <strong>{rsWords(gain)}</strong> on the next one. That second balance, the deductible left, is the one to watch.</p>
+              <p className="q-cap">The policy paid ₹0 on the March bill, yet that bill was worth <strong>{rsWords(gain)}</strong> on the next one. That second balance, the deductible left, is the one to watch.</p>
             </>
           )}
         </div>
@@ -122,11 +122,11 @@ export function Opening({ onDone }: { onDone: () => void }) {
               {phase === "without" ? "Put the March bill back" : "Take away the March bill"}
             </button>
             <button type="button" className="btn-link" onClick={() =>
-              phase === "without" ? show(aloneR, `How August pays ${rs(aloneR.payout ?? 0)}`, QUIZ.august.eligible, QUIZ.august.admission)
-                : show(augR, `How August pays ${rs(answer)}`, QUIZ.august.eligible, QUIZ.august.admission)}>
+              phase === "without" ? show(aloneR, `What the policy pays in August: ${rs(aloneR.payout ?? 0)}`, QUIZ.august.eligible, QUIZ.august.admission)
+                : show(augR, `What the policy pays in August: ${rs(answer)}`, QUIZ.august.eligible, QUIZ.august.admission)}>
               See the working{shownPayout !== null && <span className="sr-only"> for {rs(shownPayout)}</span>}
             </button>
-            <button type="button" className="btn-link" onClick={() => show(marchR, "How March pays ₹0", QUIZ.march.eligible, QUIZ.march.admission)}>Why March paid ₹0</button>
+            <button type="button" className="btn-link" onClick={() => show(marchR, "Why the policy paid ₹0 in March", QUIZ.march.eligible, QUIZ.march.admission)}>Why the policy paid ₹0 in March</button>
           </div>
         )}
         {phase === "without" && <Advice />}

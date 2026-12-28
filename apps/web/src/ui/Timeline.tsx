@@ -5,6 +5,8 @@ import { rsWords, say } from "../format.ts";
 
 interface Props {
   policy: PolicyConfig;
+  /** A second reading of the deductible reset, when the visitor is not sure. */
+  altPolicy?: PolicyConfig;
   start: IsoDate;
   years: number;
   stays: Stay[];
@@ -13,7 +15,7 @@ interface Props {
   onMove: (id: string, admission: IsoDate) => void;
 }
 
-export function Timeline({ policy, start, years, stays, results, next, onMove }: Props) {
+export function Timeline({ policy, altPolicy, start, years, stays, results, next, onMove }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const d0 = toDay(start);
   const d1 = toDay(anniversary(start, years));
@@ -21,14 +23,22 @@ export function Timeline({ policy, start, years, stays, results, next, onMove }:
   const at = (iso: IsoDate) => ((toDay(iso) - d0) / span) * 100;
   const clamp = (n: number) => Math.max(d0, Math.min(d1 - 1, n));
 
-  const resetsDeductible = (k: number) => policy.deductibleReset === "policy_year" || k % policy.termYears === 0;
-  const periods: { from: number; to: number; label: string }[] = [];
-  for (let k = 0; k < years; ) {
-    let e = k + 1;
-    while (e < years && !resetsDeductible(e)) e++;
-    periods.push({ from: k, to: e, label: e - k > 1 ? `Years ${k + 1} to ${e}` : `Year ${k + 1}` });
-    k = e;
-  }
+  const resetsFor = (p: PolicyConfig) => (k: number) => p.deductibleReset === "policy_year" || k % p.termYears === 0;
+  const resetsDeductible = resetsFor(policy);
+  const periodsFor = (p: PolicyConfig) => {
+    const resets = resetsFor(p);
+    const out: { from: number; to: number }[] = [];
+    for (let k = 0; k < years; ) {
+      let e = k + 1;
+      while (e < years && !resets(e)) e++;
+      out.push({ from: k, to: e });
+      k = e;
+    }
+    return out;
+  };
+  const dedRows = altPolicy
+    ? [{ name: "Deductible starts again, if every year", periods: periodsFor(policy) }, { name: `Deductible starts again, if every ${altPolicy.termYears} years`, periods: periodsFor(altPolicy) }]
+    : [{ name: "Deductible starts again", periods: periodsFor(policy) }];
 
   // Stagger markers that would overlap.
   const sorted = [...stays].sort((a, b) => (a.admission < b.admission ? -1 : 1));
@@ -71,7 +81,7 @@ export function Timeline({ policy, start, years, stays, results, next, onMove }:
           </div>
         ))}
         {Array.from({ length: years - 1 }, (_, i) => i + 1).map((k) => (
-          <div key={k} className={`tl-line${resetsDeductible(k) ? " is-reset" : ""}`} style={{ left: `${at(anniversary(start, k))}%` }} aria-hidden="true" />
+          <div key={k} className={`tl-line${resetsDeductible(k) && (!altPolicy || resetsFor(altPolicy)(k)) ? " is-reset" : ""}`} style={{ left: `${at(anniversary(start, k))}%` }} aria-hidden="true" />
         ))}
         {next.date >= start && toDay(next.date) < d1 && (
           <div className="tl-next" style={{ left: `${at(next.date)}%` }} aria-hidden="true" title={`Next bill, ${showDate(next.date)}`}>
@@ -108,12 +118,14 @@ export function Timeline({ policy, start, years, stays, results, next, onMove }:
             <span key={k} className="tl-seg seg-cov" style={{ left: `${(k / years) * 100}%`, width: `${100 / years}%` }} />
           ))}
         </div>
-        <div className="tl-row">
-          <span className="tl-row-name">Deductible starts again</span>
-          {periods.map((p) => (
-            <span key={p.from} className="tl-seg seg-ded" style={{ left: `${(p.from / years) * 100}%`, width: `${((p.to - p.from) / years) * 100}%` }} />
-          ))}
-        </div>
+        {dedRows.map((row) => (
+          <div className="tl-row" key={row.name}>
+            <span className="tl-row-name">{row.name}</span>
+            {row.periods.map((p) => (
+              <span key={p.from} className="tl-seg seg-ded" style={{ left: `${(p.from / years) * 100}%`, width: `${((p.to - p.from) / years) * 100}%` }} />
+            ))}
+          </div>
+        ))}
       </div>
       <div className="tl-dates" aria-hidden="true">
         <span>{showDate(start)}</span>

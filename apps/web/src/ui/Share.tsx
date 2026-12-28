@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import type { PolicyConfig, StayResult } from "../types.ts";
 import { encodeState, type AppState } from "../scenario.ts";
-import { drawCard } from "../card.ts";
+import { SITE_HOST, drawCard } from "../card.ts";
 
 function shareUrl(state: AppState): string {
   return `${location.origin}${location.pathname}#${encodeState(state)}`;
 }
 
-export function Share({ state, policy, next }: { state: AppState; policy: PolicyConfig; next: StayResult }) {
+export function Share({ state, policy, next, alt }: { state: AppState; policy: PolicyConfig; next: StayResult; alt?: StayResult }) {
   const [img, setImg] = useState<{ url: string; blob: Blob } | null>(null);
   const [msg, setMsg] = useState("");
   const link = shareUrl(state);
@@ -15,8 +15,9 @@ export function Share({ state, policy, next }: { state: AppState; policy: Policy
   useEffect(() => { setImg(null); setMsg(""); }, [link]);
 
   async function make() {
-    const host = `${location.host}${location.pathname}`.replace(/\/$/, "");
-    const cv = drawCard(state, policy, next, host);
+    const local = /^(localhost|127\.|\[::1\])/.test(location.host) || location.protocol === "file:";
+    const host = local ? SITE_HOST : `${location.host}${location.pathname}`.replace(/\/$/, "");
+    const cv = drawCard(state, policy, next, host, alt);
     const blob = await new Promise<Blob | null>((r) => cv.toBlob(r, "image/png"));
     if (!blob) { setMsg("Could not draw the image in this browser."); return; }
     setImg({ url: URL.createObjectURL(blob), blob });
@@ -52,7 +53,7 @@ export function Share({ state, policy, next }: { state: AppState; policy: Policy
         {img && canShare && <button type="button" className="btn btn-primary" onClick={nativeShare}>Share…</button>}
       </div>
       <p role="status" className="small">{msg}</p>
-      {img && <img className="card-preview" src={img.url} width={600} height={315} alt="Share card: the two balances and what the next bill would pay." />}
+      {img && <img className="card-preview" src={img.url} width={600} height={315} alt="Share card: the two balances and what the policy would pay on the next bill." />}
     </div>
   );
 }
