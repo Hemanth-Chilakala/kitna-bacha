@@ -87,7 +87,10 @@ function additionsFor(policy: PolicyConfig, year: number, paidYears: ReadonlySet
       case "yearly_bonus": return year > 0;
       // The wording does not say if a claim paid at zero ends a claim-free year, so assume it may not.
       case "claim_free_bonus": return claimFreeYearBefore;
-      case "recharge": return true;
+      // A recharge refills cover only after it is used up, and a single claim is capped at the
+      // sum insured plus bonus (Care General Condition 4(II), wording p.8; 3.1.4(i), p.11), so it
+      // can only help a stay after an earlier paid stay in the same policy year.
+      case "recharge": return paidYears.has(year);
       case "optional_restore": return paidYears.has(year);
     }
   });

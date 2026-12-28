@@ -29,6 +29,23 @@ const CAVEAT = {
   optional_restore: "sbi_unlimited_restore_optional",
 };
 
+/**
+ * The referee flags a Care recharge whenever cover limits a payout. The engine is
+ * narrower: a single claim is capped at the sum insured plus bonus (General
+ * Condition 4(II), wording p.8), so a recharge can only help a stay after an
+ * earlier paid stay in the same policy year. Payouts are compared unchanged.
+ */
+function engineCaveats(stays: StayResult[], caveats: Record<string, string[]>): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  const paidYears = new Set<number | null>();
+  for (const s of stays) {
+    const list = (caveats[s.stayId] ?? []).filter((c) => c !== CAVEAT.recharge || paidYears.has(s.policyYear));
+    if (list.length > 0) out[s.stayId] = list;
+    if ((s.payout ?? 0) > 0) paidYears.add(s.policyYear);
+  }
+  return out;
+}
+
 /** The expected answers were worked out separately from this engine, from the policy wordings. */
 describe("referee cases", () => {
   for (const { id, title, scenario, expected, caveats } of read("referee/cases.json").cases as Case[]) {
@@ -41,7 +58,7 @@ describe("referee cases", () => {
       expect(actual.totalEligible).toBe(expected.totalEligible);
       expect(actual.totalPayout).toBe(expected.totalPayout);
       const flagged = actual.stays.filter((s) => s.mayAdd.length > 0).map((s) => [s.stayId, s.mayAdd.map((a) => CAVEAT[a.kind]).sort()]);
-      expect(Object.fromEntries(flagged)).toEqual(caveats);
+      expect(Object.fromEntries(flagged)).toEqual(engineCaveats(actual.stays, caveats));
     });
   }
 });
