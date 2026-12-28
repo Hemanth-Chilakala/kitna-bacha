@@ -36,6 +36,12 @@ for (const scheme of ["light", "dark"]) for (const s of sizes) {
   await page.keyboard.press("Escape");
   await page.locator(".two").scrollIntoViewIfNeeded();
   await page.locator(".two").screenshot({ path: `${out}/${s.name}-${scheme}-07-two-plans.png` });
+  await page.locator(".two").getByRole("button", { name: /Why Pro pays/ }).click();
+  await page.waitForTimeout(200);
+  await shot("07b-pro-working");
+  await page.getByRole("dialog").evaluate((d) => d.querySelector(".steps .step:nth-child(2)")?.scrollIntoView());
+  await shot("07c-pro-working-clause");
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Make a card image" }).click();
   await page.locator(".card-preview").waitFor();
   await page.locator(".share").screenshot({ path: `${out}/${s.name}-${scheme}-08-share.png` });
@@ -63,6 +69,17 @@ for (const scheme of ["light", "dark"]) for (const s of sizes) {
   await page.locator(".panel").screenshot({ path: `${out}/${s.name}-${scheme}-11-unsure-panel.png` });
   const sw = await page.evaluate(() => document.documentElement.scrollWidth);
   console.log(scheme, s.name, "scrollWidth", sw, errors.length ? errors : "no errors");
+  await ctx.close();
+}
+{
+  // Web fonts blocked and a wide fallback font, as on a machine without Noto.
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 700 }, reducedMotion: "reduce" });
+  await ctx.route(/\.woff2$/, (r) => r.abort());
+  const page = await ctx.newPage();
+  await page.goto(base);
+  await page.addStyleTag({ content: ':root{--sans:"DejaVu Sans"!important;--serif:"DejaVu Serif"!important} body,button,input,select{font-family:"DejaVu Sans"!important}' });
+  await page.screenshot({ path: `${out}/fallback-fonts-320.png`, fullPage: false });
+  console.log("fallback 320 scrollWidth", await page.evaluate(() => document.documentElement.scrollWidth));
   await ctx.close();
 }
 await browser.close();

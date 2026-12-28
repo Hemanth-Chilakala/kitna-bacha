@@ -1,3 +1,10 @@
+/* Self-hosted Noto Sans and Noto Serif subsets (SIL OFL 1.1, see fonts/OFL.txt). Fallbacks keep the layout if they fail. */
+@font-face { font-family: "KB Sans"; src: url("./fonts/NotoSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "KB Sans"; src: url("./fonts/NotoSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "KB Sans"; src: url("./fonts/NotoSans-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "KB Serif"; src: url("./fonts/NotoSerif-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "KB Serif"; src: url("./fonts/NotoSerif-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "KB Serif"; src: url("./fonts/NotoSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 /* Kitna Bacha? Calm paper, two dyes: haldi for what you pay first, neel for what the policy pays. */
 :root {
   --paper: #f6f1e7; --surface: #fffcf5; --field: #ffffff; --ink: #1d2133; --ink-2: #4b4f60;
@@ -6,8 +13,8 @@
   --cov: #2a3a8f; --cov-soft: #8f9ad0; --cov-track: #e2e5f3; --cov-ink: #2a3a8f; --on-cov: #ffffff;
   --sindoor: #b2392a; --sindoor-soft: #f5ddd7;
   --focus: #0b57d0; --shadow: 0 1px 2px rgba(29, 33, 51, .06), 0 8px 24px rgba(29, 33, 51, .07);
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  --serif: "KB Serif", "Noto Serif", Georgia, "Times New Roman", serif;
+  --sans: "KB Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -380,3 +387,11 @@ section + section { border-top: 1px solid var(--rule); margin-top: 28px; }
 .tl-rows .tl-row:nth-child(3) .seg-ded { background: repeating-linear-gradient(135deg, var(--ded-track) 0 4px, transparent 4px 8px); }
 .next-fields { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .field input, .field select { min-width: 0; max-width: 100%; }
+
+/* Hold the layout with any font: grid items and fieldsets must be allowed to shrink. */
+fieldset { min-width: 0; }
+.q-grid { grid-template-columns: minmax(0, 1fr); }
+.q-grid > *, .sim-grid > *, .two-grid > *, .row3 > *, .stay-fields > *, .nums > *, .choice-row > * { min-width: 0; }
+.choice { overflow-wrap: anywhere; }
+.lab-ded, .lab-cov { white-space: normal; max-width: 50%; }
+.proof-head { background: var(--surface); z-index: 2; padding: 6px 0 8px; margin: -6px 0 4px; border-bottom: 1px solid var(--rule); }

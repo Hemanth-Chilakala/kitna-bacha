@@ -115,6 +115,16 @@ test("same bill, two plans matches the printed table", async ({ page }) => {
   await expect(two).toContainText("Every payout above matches the insurer’s printed table");
   await expect(two).toContainText("₹5,00,000");
   await expect(two).toContainText("₹7,00,000");
+  await two.getByRole("button", { name: /Why Pro pays ₹2,00,000/ }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("A new policy year began, but this deductible runs for the whole policy period, so it did not start again.");
+  await expect(dialog).toContainText("page 20");
+  await expect(dialog.locator("blockquote").first()).toBeVisible();
+  await axe(page);
+  await page.keyboard.press("Escape");
+  await two.getByRole("button", { name: /Why Plus pays ₹0/ }).click();
+  await expect(dialog).not.toContainText("did not start again");
+  await expect(dialog).toContainText("so the deductible started again");
 });
 
 test("320 px wide and 200% text: nothing scrolls sideways", async ({ page }) => {

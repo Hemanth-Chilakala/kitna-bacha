@@ -41,6 +41,9 @@ export function TwoPlans({ onOpen }: { onOpen: (s: AppState) => void }) {
               <p className="small muted">{idx === 0 ? "Deductible starts again every policy year." : "Deductible runs for the whole 3 years."}</p>
               <p className="two-moment">Before the {showDate(third.admission)} bill: <strong>{rs(s3.deductibleBefore ?? 0)}</strong> left to cross.</p>
               <Bar size="md" model={{ deductible: ex.deductible, cover: ex.sumInsured, dedLeft: s3.deductibleBefore, coverLeft: s3.coverBefore, bill: third.eligible }} />
+              <button type="button" className="btn-link two-why" onClick={() => proof({ title: `${r.policy.plan}: the ${showDate(third.admission)} bill`, result: s3, eligible: third.eligible, admission: third.admission, policy: r.policy, start: ex.start, sumInsured: ex.sumInsured, deductible: ex.deductible })}>
+                Why {r.policy.plan} pays {rs(s3.payout ?? 0)} on this bill: the clause and the working
+              </button>
               <ol className="two-list">
                 {ex.claims.map((c, i) => {
                   const sr = res.stays[i]!;
@@ -48,7 +51,7 @@ export function TwoPlans({ onOpen }: { onOpen: (s: AppState) => void }) {
                     <li key={i} className={i === 2 ? "is-key" : ""}>
                       <span className="tw-date">{showDate(c.admission)}<span className="tw-year"> · year {(sr.policyYear ?? 0) + 1}</span></span>
                       <span className="tw-bill">{rsWords(c.eligible)} bill</span>
-                      <button type="button" className="tw-pay" onClick={() => proof({ title: `${r.policy.plan}: what the policy pays on the ${showDate(c.admission)} bill`, result: sr, eligible: c.eligible, admission: c.admission, policy: r.policy, start: ex.start, sumInsured: ex.sumInsured, deductible: ex.deductible })}>
+                      <button type="button" className="tw-pay" onClick={() => proof({ title: `${r.policy.plan}: the ${showDate(c.admission)} bill`, result: sr, eligible: c.eligible, admission: c.admission, policy: r.policy, start: ex.start, sumInsured: ex.sumInsured, deductible: ex.deductible })}>
                         pays {payText(sr).replace("At least", "at least")}<span className="sr-only">, see the working</span>
                       </button>
                     </li>

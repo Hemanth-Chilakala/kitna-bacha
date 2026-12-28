@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { PolicyConfig, StayResult } from "../types.ts";
 import { encodeState, type AppState } from "../scenario.ts";
-import { SITE_HOST, drawCard } from "../card.ts";
+import { SITE_HOST, cardFontsReady, drawCard } from "../card.ts";
 
 function shareUrl(state: AppState): string {
   return `${location.origin}${location.pathname}#${encodeState(state)}`;
@@ -17,6 +17,7 @@ export function Share({ state, policy, next, alt }: { state: AppState; policy: P
   async function make() {
     const local = /^(localhost|127\.|\[::1\])/.test(location.host) || location.protocol === "file:";
     const host = local ? SITE_HOST : `${location.host}${location.pathname}`.replace(/\/$/, "");
+    await cardFontsReady();
     const cv = drawCard(state, policy, next, host, alt);
     const blob = await new Promise<Blob | null>((r) => cv.toBlob(r, "image/png"));
     if (!blob) { setMsg("Could not draw the image in this browser."); return; }

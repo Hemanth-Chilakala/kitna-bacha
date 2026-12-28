@@ -30,6 +30,14 @@ reduced motion, touch dragging, and the printed SBI example.
 - `src/scenario.ts`: page state, the "Another super top-up" answers, and the share-link codec.
 - `src/ui/Bar.tsx`: the bar with a gate in it, used everywhere, including the share card (`src/card.ts`).
 
+## Fonts
+
+Noto Sans (400, 600, 700) and Noto Serif (600, 700, italic 400), self-hosted as woff2 subsets in `src/fonts/`
+(43 KB in total), with `font-display: swap`. Licence: SIL Open Font License 1.1, in `src/fonts/OFL.txt` and shipped
+as `fonts/OFL.txt`. The subsets hold Basic Latin, the punctuation the text uses and the rupee sign (U+20B9);
+`scripts/fonts.sh` rebuilds them and records the source files' hashes. Devanagari (कितना बचा?) uses the system
+font. The layout is tested with the web fonts blocked and with wide fallback fonts (`e2e/fonts.e2e.ts`).
+
 ## What is stored and sent
 
 Nothing you type leaves the browser. There is no server, no analytics, no cookies and no third-party request.
