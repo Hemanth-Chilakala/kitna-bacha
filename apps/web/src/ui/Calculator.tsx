@@ -327,7 +327,7 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
           <>
             <div className="sim-stays">
               <div className="heart">
-                <p className="heart-step"><span className="step-no">4</span> The bill people forget</p>
+                <p className="heart-step"><span className="step-no">4</span> The bill that is easy to leave out</p>
                 <Choice name="earlier" className="heart-q"
                   legend={<>Has anyone covered by this policy had an eligible hospital stay since {sinceText ? sinceText.map((p) => showDate(p.from)).join(" (or since ") + (sinceText.length > 1 ? ")" : "") : "the deductible last started again"}, even if the super top-up paid ₹0?</>}
                   hint={<>{sinceText ? <>That is when the deductible last started again: the start of {sinceText.map((p) => p.what).join(", or of ")}. </> : null}A bill the super top-up paid ₹0 on still counts towards the deductible, so it changes what the next bill gets.</>}
