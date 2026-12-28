@@ -35,6 +35,14 @@ export function policyName(p: PolicyConfig): string {
 /** A policy built from the visitor's answers has no document behind it. */
 export const fromAnswers = (p: PolicyConfig) => p.sources.length === 0;
 
+/** Clauses on the named trace steps; if none, the policy's clauses for the fallback rule. */
+function clausesOfSteps(t: ProofTarget, names: string[], fallback: RuleKey): ClauseRef[] {
+  const found = t.result.trace.filter((s) => names.includes(s.step));
+  const list = found.length ? found.flatMap((s) => s.clauses) : t.policy.clauses[fallback] ?? [];
+  const seen = new Set<string>();
+  return list.filter((c) => { const k = `${c.sourceId}|${c.page}|${c.quote}`; return seen.has(k) ? false : (seen.add(k), true); });
+}
+
 function clausesFor(t: ProofTarget, rules: RuleKey[]): ClauseRef[] {
   const seen = new Set<string>();
   const out: ClauseRef[] = [];
@@ -109,6 +117,10 @@ export function Working({ t }: { t: ProofTarget }) {
   }
   const rest = t.eligible - r.deductibleUsed;
   const counted = t.deductible - r.deductibleBefore;
+  const has = (name: string) => r.trace.some((s) => s.step === name);
+  const notReset = has("deductible_not_reset");
+  const didReset = has("deductible_reset");
+  let n = 0;
   return (
     <>
       {head}
@@ -125,18 +137,25 @@ export function Working({ t }: { t: ProofTarget }) {
       )}
       <Bar size="md" model={{ deductible: t.deductible, cover: t.sumInsured, dedLeft: r.deductibleBefore, coverLeft: r.coverBefore, bill: t.eligible }} />
       <ol className="steps">
-        <Step n={1} title={<>It falls in policy year {y + 1}: {showDate(yearStart)} to {showDate(yearEnd)}.</>} clauses={clausesFor(t, ["claimDate"])} policy={p} />
-        <Step n={2} title={<>Left to pay before the policy pays: <strong>{rs(r.deductibleBefore)}</strong>.</>}
-          clauses={clausesFor(t, ["deductibleReset"])} policy={p}>
+        <Step n={++n} title={<>It falls in policy year {y + 1}: {showDate(yearStart)} to {showDate(yearEnd)}.</>} clauses={clausesFor(t, ["claimDate"])} policy={p} />
+        {notReset && (
+          <Step n={++n} title={<>A new policy year began, but this deductible runs for the whole policy period, so it did not start again.</>}
+            clauses={clausesOfSteps(t, ["deductible_not_reset"], "deductibleReset")} policy={p}>
+            <p>The cover refilled to {rs(t.sumInsured)} on the anniversary. The deductible did not: what earlier bills in this {p.termYears}-year period counted towards it still counts.</p>
+          </Step>
+        )}
+        <Step n={++n} title={<>Left to pay before the policy pays: <strong>{rs(r.deductibleBefore)}</strong>.</>}
+          clauses={notReset ? [] : clausesOfSteps(t, ["deductible_reset"], "deductibleReset")} policy={p}>
+          {didReset && <p>A new {periodWord.replace("this ", "")} began on {showDate(yearStart)}, so the deductible started again from {rs(t.deductible)}.</p>}
           <p>{counted > 0
-            ? <>Earlier eligible bills in this {periodWord} already counted {rs(counted)} towards the {rs(t.deductible)} deductible, even if they were paid ₹0.</>
+            ? <>Earlier eligible bills in this {periodWord} already counted {rs(counted)} towards the {rs(t.deductible)} deductible, even if the policy paid ₹0 on them.</>
             : <>No earlier bill in this {periodWord} has counted towards the {rs(t.deductible)} deductible.</>}</p>
         </Step>
-        <Step n={3} title={<>This bill uses <strong>{rs(r.deductibleUsed)}</strong> of that.</>} clauses={clausesFor(t, ["deductibleScope"])} policy={p}>
+        <Step n={++n} title={<>This bill uses <strong>{rs(r.deductibleUsed)}</strong> of that.</>} clauses={clausesOfSteps(t, ["deductible_applied"], "deductibleScope")} policy={p}>
           <p className="calc">smaller of {rs(t.eligible)} and {rs(r.deductibleBefore)} = {rs(r.deductibleUsed)}</p>
         </Step>
-        <Step n={4} title={<>Cover left this policy year: <strong>{rs(r.coverBefore)}</strong>.</>} clauses={clausesFor(t, ["coverReset"])} policy={p} />
-        <Step n={5} title={<>The policy pays {r.mayAdd.length ? "at least " : ""}<strong>{rs(r.payout)}</strong>.</>} clauses={clausesFor(t, ["coverLimit"])} policy={p}>
+        <Step n={++n} title={<>Cover left this policy year: <strong>{rs(r.coverBefore)}</strong>.</>} clauses={clausesFor(t, ["coverReset"])} policy={p} />
+        <Step n={++n} title={<>The policy pays {r.mayAdd.length ? "at least " : ""}<strong>{rs(r.payout)}</strong>.</>} clauses={clausesFor(t, ["coverLimit"])} policy={p}>
           <p className="calc">smaller of ({rs(t.eligible)} − {rs(r.deductibleUsed)} = {rs(rest)}) and {rs(r.coverBefore)} = {rs(r.payout)}</p>
           {r.notPaid !== null && r.notPaid > 0 && <p>Not paid by this policy: {rs(r.notPaid)}. Your base policy or your own money would cover that.</p>}
         </Step>

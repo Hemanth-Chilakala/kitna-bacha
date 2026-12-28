@@ -8,8 +8,15 @@ import { policyName } from "./ui/Proof.tsx";
 const W = 1200, H = 630;
 export const SITE = "https://hemanth-chilakala.github.io/kitna-bacha/";
 export const SITE_HOST = "hemanth-chilakala.github.io/kitna-bacha";
-const SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif';
-const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif';
+const SERIF = '"KB Serif", "Noto Serif", Georgia, serif';
+const SANS = '"KB Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif';
+
+/** Canvas text does not wait for web fonts, so load the ones the card uses first. */
+export async function cardFontsReady(): Promise<void> {
+  try {
+    await Promise.all(['600 64px "KB Serif"', '600 44px "KB Serif"', '400 28px "KB Sans"', '600 34px "KB Sans"'].map((f) => document.fonts.load(f, "₹0")));
+  } catch { /* fall back to system fonts */ }
+}
 const C = { paper: "#f6f1e7", ink: "#1d2133", ink2: "#4b4f60", rule: "#d8cdb8", ded: "#d9971a", dedT: "#f2dcae", cov: "#2a3a8f", covT: "#d9ddef", over: "#b2392a" };
 
 function rounded(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
