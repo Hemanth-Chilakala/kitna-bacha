@@ -216,7 +216,7 @@ export function Simulator({ state, setState, notice }: { state: AppState; setSta
           <span className="pay-label">the policy would pay</span>
           {k && r.mayAdd.length > 0 && <span className="pay-least">at least</span>}
           <span className="pay-val">{k ? rs(r.payout) : "Cannot say"}</span>
-          <span className="pay-sub">{k ? <>{words(r.payout)}{r.mayAdd.length ? " or more" : ""} · <u>see the working</u></> : <u>see why</u>}</span>
+          <span className="pay-sub">{k ? <>{r.payout ? `${words(r.payout)}${r.mayAdd.length ? " or more" : ""} · ` : ""}<u>see the working</u></> : <u>see why</u>}</span>
         </button>
         {k && r.mayAdd.map((m, i) => <p key={i} className="may-add">Could be more: {m.summary}</p>)}
         {!k && <p className="stay-status">{plainReason(r.reason, names)}</p>}
