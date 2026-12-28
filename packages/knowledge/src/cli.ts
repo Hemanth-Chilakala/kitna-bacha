@@ -3,7 +3,7 @@
  * node packages/knowledge/src/cli.ts <command> [options]
  *
  *   ingest     --store DIR --input FILE --output READER.json [--reader NAME]
- *   challenge  --store DIR --input FILE --output CHALLENGER.json [--reader NAME]
+ *   challenge  --store DIR --input FILE --output CHALLENGER.json [--reader NAME] [--independent]
  *   resolve    --store DIR --input FILE --reading RESOLUTION.json --policy ID
  *   export     --store DIR --policy ID [--out FILE] [--allow-unchallenged]
  *   compare    --export FILE [--data FILE]
@@ -42,6 +42,7 @@ const { positionals, values: opt } = parseArgs({
     scenarios: { type: "string", multiple: true },
     verify: { type: "boolean" },
     "allow-unchallenged": { type: "boolean" },
+    independent: { type: "boolean" },
   },
 });
 
@@ -110,9 +111,9 @@ async function main() {
     switch (command) {
       case "ingest":
       case "challenge": {
-        const role = command === "ingest" ? "reader" : "challenger";
+        const role = command === "ingest" || opt.independent ? "reader" : "challenger";
         const output = loadOutput(need("output"), role);
-        const name = opt.reader ?? output.reader ?? role;
+        const name = opt.reader ?? output.reader ?? (command === "ingest" ? "reader" : "challenger");
         const pages = parseInput(readFileSync(need("input"), "utf8"));
         const base = baseFor(output.policyId);
         if (command === "ingest") {

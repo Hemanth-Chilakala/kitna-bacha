@@ -31,6 +31,7 @@ export function frozenPaths(root = repo): string[] {
     "data/referee/referee.py",
     ...under("eval/briefs", () => true),
     ...under("eval/sessions", () => true),
+    ...under("eval/irys", () => true),
     "eval/inputs/cuts.json",
     "eval/inputs/manifest.json",
     "eval/questions/timelines.json",

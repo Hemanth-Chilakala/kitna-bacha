@@ -10,6 +10,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { sha256 } from "../packages/knowledge/src/text.ts";
 import { render } from "./briefs/render.ts";
+import { irysExpected, irysQuestions } from "./irys/render.ts";
 import { current, inputsDir, repo } from "./frozen.ts";
 import { checkFile, policiesFor } from "./inputs/leak.ts";
 import { checkQuestions } from "./questions/check.ts";
@@ -34,6 +35,9 @@ const { briefs, sessions } = render();
 for (const s of sessions) {
   const path = join(repo, s.brief);
   if (!existsSync(path) || readFileSync(path, "utf8") !== briefs[s.id]) problems.push(`${s.brief} is not what eval/briefs/render.ts writes now`);
+}
+for (const [path, text] of [["eval/irys/questions.md", irysQuestions()], ["eval/irys/expected.md", irysExpected()]] as const) {
+  if (!existsSync(join(repo, path)) || readFileSync(join(repo, path), "utf8") !== text) problems.push(`${path} is not what eval/irys/render.ts writes now`);
 }
 if (problems.length) {
   for (const p of problems) console.error(`- ${p}`);

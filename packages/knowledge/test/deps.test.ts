@@ -18,6 +18,7 @@ policies.set(fixtureBase.id, fixtureBase);
 const scenarios: { id: string; scenario: Scenario }[] = [
   ...read(new URL("referee/cases.json", data)).cases,
   ...read(new URL("fixtures/scenarios.json", import.meta.url)).cases,
+  ...read(new URL("../../../eval/questions/timelines.json", import.meta.url)).questions,
 ];
 
 /** Every way a reading on the board could change the engine's input. */
