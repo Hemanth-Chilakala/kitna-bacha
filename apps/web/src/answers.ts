@@ -3,7 +3,7 @@
  * Built from the same policy data and engine as the calculator, so the two cannot disagree.
  * Every amount below comes from simulate(); every quote from data/policies.
  */
-import { lengthsOffered, POLICIES, policyFor, simulate } from "./engine-adapter.ts";
+import { HDFC_ID, lengthsOffered, POLICIES, policyFor, simulate } from "./engine-adapter.ts";
 import { rs } from "./format.ts";
 import type { PolicyConfig } from "@kitna-bacha/engine";
 
@@ -26,8 +26,10 @@ export function threeCases(p: PolicyConfig) {
   const [alone] = pay(null, "2026-08-14");
   const [sameFirst, same] = pay("2026-03-10", "2026-08-14");
   const [, after] = pay("2026-03-10", "2027-08-14");
-  if (alone == null || same == null || after == null || sameFirst !== 0) throw new Error(`${p.id}: the page example has no definite answer`);
-  return { sumInsured, deductible, first, next, alone, same, after };
+  // A deductible that runs for the whole policy period: the same earlier bill, with the next one after that period ends.
+  const [, afterTerm] = p.deductibleReset === "policy_term" ? pay("2026-03-10", `${2026 + p.termYears}-08-14`) : [0, null];
+  if (alone == null || same == null || after == null || sameFirst !== 0 || afterTerm === undefined) throw new Error(`${p.id}: the page example has no definite answer`);
+  return { sumInsured, deductible, first, next, alone, same, after, afterTerm };
 }
 
 function table(p: PolicyConfig): string {
@@ -36,10 +38,14 @@ function table(p: PolicyConfig): string {
 <thead><tr><th scope="col">Earlier bill</th><th scope="col">Super top-up pays on the next bill, ${rs(c.next)}</th></tr></thead><tbody>
 <tr><th scope="row">None</th><td>${rs(c.alone)}</td></tr>
 <tr><th scope="row">${rs(c.first)}, same policy year (it paid ₹0)</th><td>${rs(c.same)}</td></tr>
-<tr><th scope="row">${rs(c.first)}, the policy year before (it paid ₹0)</th><td>${rs(c.after)}</td></tr></tbody></table>`;
+${p.deductibleReset === "policy_term"
+    ? `<tr><th scope="row">${rs(c.first)}, an earlier policy year of the same policy period (it paid ₹0)</th><td>${rs(c.after)}</td></tr>
+<tr><th scope="row">${rs(c.first)}, in the policy period before (it paid ₹0)</th><td>${rs(c.afterTerm!)}</td></tr>`
+    : `<tr><th scope="row">${rs(c.first)}, the policy year before (it paid ₹0)</th><td>${rs(c.after)}</td></tr>`}</tbody></table>
+${p.id === HDFC_ID ? `<p class="note">For a patient aged 80 or younger. Above 80, this policy adds a 10% co-payment (wording, page 15).</p>` : ""}`;
 }
 
-const LIMITS = `<p class="note">These are calculations on eligible amounts, base cover only. The insurer decides what is eligible, and other terms can change a payout. We use the admission date to choose the policy year; a wording may not settle that. This is not advice, and we have no link with any insurer.</p>`;
+const LIMITS = `<p class="note">These are calculations on eligible amounts, base cover only. The insurer decides what is eligible, and other terms can change a payout. They assume the policy is renewed without a break on the same terms. We use the admission date to choose the policy year; a wording may not settle that. This is not advice, and we have no link with any insurer.</p>`;
 
 function quotes(p: PolicyConfig, keys: ("deductibleScope" | "deductibleReset")[]): string {
   const seen = new Set<string>();
@@ -124,14 +130,14 @@ function zeroPage(): Page {
 ${table(p)}
 <p>The next bill is the same each time. The earlier bill, which looked useless, adds ${rs(c.same - c.alone)}. On this plan (${esc(plain(p))}) that ends at the policy anniversary, when the deductible starts again.</p>
 <h2>What to find out before the next bill</h2>
-<ol><li>Which earlier hospital bills since the deductible last started did the insurer accept as eligible, including those that paid ₹0? On a family floater, count everyone covered.</li>
+<ol><li>Which earlier hospital bills since the deductible last started did the insurer accept as eligible, including those that paid ₹0? Count other family members’ bills only if the policy shares one deductible across them.</li>
 <li>When does the deductible start again: every policy year, or when a longer policy period ends?</li>
-<li>Is it one deductible for all bills together (aggregate), or one for each bill? A plain top-up often uses one for each bill; then earlier small bills do not help.</li></ol>
+<li>Is it one deductible for all bills together (aggregate), or one for each bill? If it is one for each bill, earlier small bills do not reduce the next bill’s deductible.</li></ol>
 <h2>When it starts again, plan by plan</h2>
 <ul>${list.map((x) => `<li><a href="../${x.id}/">${esc(plain(x))}</a> (${esc(x.insurer)}): ${when(x).replace(/^It starts/, "starts")}</li>`).join("")}</ul>
 <p class="note">Listed alphabetically by insurer. We do not rank plans.</p>
-<h2>One suggestion</h2>
-<p>Tell your super top-up insurer about every hospital stay, even one you think it will not pay for, and keep the papers. Your own policy has the notice rules.</p>`);
+<h2>Before the papers go missing</h2>
+<p>Check your policy’s notice deadlines and which records the insurer wants for earlier eligible stays, even ones that paid ₹0.</p>`);
 }
 
 export function answerPages(): Page[] {

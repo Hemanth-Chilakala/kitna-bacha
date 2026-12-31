@@ -1,7 +1,7 @@
 {
   "scoredAt": "2026-12-28T03:27:34.287Z",
   "frozenAt": "2026-12-28T03:23:08.039Z",
-  "runs": "/home/Hemanth/irys/kitna-bacha/eval/runs/questions",
+  "runs": "eval/runs/questions",
   "tools": {
     "astra-6.3": {
       "first": {

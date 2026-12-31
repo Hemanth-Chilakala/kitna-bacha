@@ -6,7 +6,7 @@ import { sha256 } from "./text.ts";
 /**
  * The rules named in the trace, plus one that the trace leaves implicit: a
  * payout limited by cover depends on every cover addition, because each one
- * decides whether the payout is marked "at least".
+ * decides whether the payout is marked as a base calculation that additional cover may raise.
  * A result with any cannot_say stay is treated as depending on everything.
  */
 export function itemsUsed(_policy: PolicyConfig, result: ScenarioResult): Set<string> {

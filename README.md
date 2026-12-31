@@ -4,13 +4,13 @@
 
 **Your super top-up paid ₹0 on your last hospital bill. That bill could still add ₹1.5 lakh to the next payout.**
 
-Live: <https://hemanth-chilakala.github.io/kitna-bacha/> (free, no login, nothing leaves your browser unless you share a link)
+Live: <https://hemanth-chilakala.github.io/kitna-bacha/> (free, no login; calculations run in your browser)
 
 ![A bar with a gate in it: the deductible first, then what the super top-up pays](apps/web/public/og.png)
 
 ## The problem
 
-Many Indian families add a **super top-up** to their health cover. It starts paying once the eligible hospital bills in a period add up to more than a set amount, the deductible. Two balances decide the next payout: how much **cover** is left, and how much **deductible** is left. A bill that paid nothing has already used some of the second one.
+A **super top-up** is extra health cover used alongside a base or employer policy. It starts paying once the eligible hospital bills in a period add up to more than a set amount, the deductible. Two balances decide the next payout: how much **cover** is left, and how much **deductible** is left. A bill that paid nothing has already used some of the second one.
 
 An example built on HDFC ERGO's published illustration (₹8 lakh cover, ₹2 lakh deductible, both bills eligible):
 
@@ -27,7 +27,7 @@ Whether that head start survives the policy anniversary depends on one clause. I
 - Shows **deductible left, base cover left and the next payout** together, with the working, the clause and the page behind each stay.
 - Lets you move a stay across the anniversary and see which balance starts again.
 - Covers four plans read from the insurers' documents (Care Supreme Enhance Plan A, HDFC ERGO my:health Medisure, SBI General Health Super Top-Up Plus and Pro, 2 or 3 years) and **other super top-ups with yearly cover and one deductible for all bills**. Not sure when your deductible starts again? It shows both results and the words to look for in your policy.
-- Stops instead of guessing: "cannot say" when a stay crosses the anniversary, no amount where a rule is not modelled, and "additional cover may apply" where a bonus or refill could raise a payout.
+- Stops instead of guessing: "cannot say" when a stay crosses, or may cross, the anniversary; no amount where a rule is not modelled, and "additional cover may apply" where a bonus or refill could raise a payout.
 
 ## How it uses Irys
 
@@ -42,8 +42,8 @@ insurer PDF ──> two readers, blind to each other ──> Irys blackboard ─
 Two separate readings of each policy are recorded and reconciled on a blackboard from Irys's open-source [Stateful Swarms](https://github.com/dl1683/irys-stateful-swarms) (`@iqidis/blackboard-mcp`), through its real MCP server. See [packages/knowledge](packages/knowledge).
 
 - **The two readings matched on 34 of 36 items.** The two differences are one question, on both SBI plans: which date places a hospital stay in a policy year. The board refused to export until it was dealt with. The wording does not settle it, so it stays recorded as an open question, and the app says that it uses the admission date.
-- **24 of 24 compared rule values match** between the board's exports and the policy files the app uses. Another 16 rows cannot differ by design and are not counted.
-- **Change one clause and only what depends on it is rechecked.** As a deliberate mutation test we put the wrong reset clause on SBI Pro: 9 of 11 recorded scenarios were rechecked, and rerunning the other 2 confirmed they would not have changed. The saving is in review effort, not computing time.
+- **24 of 24 compared rule values match** between the board's exports and the policy files the app uses. Another 16 rows cannot differ by design and are not counted. This covers the frozen rule values; the app also reads [data/supplement.json](data/supplement.json), which adds that SBI Pro is sold for 2 or 3 years.
+- **Change one clause and only what depends on it is rechecked.** As a deliberate mutation test we put the wrong reset clause on SBI Pro: the board picked 9 of 11 recorded scenarios to recheck, and rerunning the other 2 found neither changed. The saving is in review effort, not computing time.
 
 ## Checks
 
@@ -52,11 +52,11 @@ Two separate readings of each policy are recorded and reconciled on a blackboard
 | Insurers' own printed examples | 6 payout sequences match, and 1 single-claim case we built from a described example |
 | Cases worked out separately from the engine | 35 of 35 match on every balance |
 | Policy data | 384 checks of consistency, file hashes, pages and word-for-word quotes |
-| AI tools given the policy and the full history | 4 tools, 12 timelines each, every payout right on the first try |
+| AI tools given the policy and the full history | 4 tools, 12 histories and 33 payouts each, all right on the first try. Unclear cases were left out |
 | The same tools asked the way a family member might, without the earlier bill | 8 replies: the first payout given is always the lower one; 7 mention earlier bills somewhere, 1 does not |
-| Public guides and calculators, marked by two separate readers | 23 guides: 12 explain that smaller bills add up, 4 show a ₹0 bill raising a later payout. 4 calculators: none asks for earlier bills |
+| Public guides and calculators, marked by two separate readers | 23 guides: 4 show a ₹0 bill leading to a later payout, 5 say what to do with such bills. 4 tools from 2 sites: none has a place for earlier bills |
 
-The last rows shaped the product. The sum is not hard once the facts are known. Our hypothesis is that the fact most easily left out is a bill that paid nothing, so the calculator asks for it. We have not tested that with real policyholders. Methods, raw answers and limits are in [eval](eval) and [research/pages](research/pages).
+The last rows shaped the product. With the whole history, every tool we tried got the sum right. Our hypothesis is that the fact most easily left out is a bill that paid nothing, so the calculator asks for it. We have not tested that with real policyholders. Methods, raw answers and limits are in [eval](eval) and [research/pages](research/pages).
 
 Insurer illustrations are published reference examples. Matching them shows consistency with those examples, not complete policy correctness, legal entitlement or an actual settlement.
 
@@ -83,14 +83,14 @@ npm run simulate -- packages/engine/examples/sbi-pro.policy.json packages/engine
 | [research/pages](research/pages) | what public guides and calculators say, with every quote |
 | [docs/CONTRACT.md](docs/CONTRACT.md) | the ten rules everything follows |
 
-**Adding a plan** starts with one JSON file in `data/policies` with a quote and page for each rule. `data/check.py` refuses it if a quote is not on its page.
+**Adding a plan** starts with one JSON file in `data/policies` with a quote and page for each rule. It must also be registered in the contract and the app. With the PDFs supplied, `data/check.py` fails if a quote is not on its page.
 
 ## Limits
 
 - It estimates what the **super top-up** pays, not the hospital bill, the base policy or cashless approval.
 - Amounts are what the insurer accepts as **eligible**. Waiting periods, room-rent limits, co-payments and exclusions decide that first and are not modelled. [data/CHALLENGES.md](data/CHALLENGES.md) lists every feature we found that could make a real payout differ.
-- An earlier bill counts only if the insurer accepts it as admissible. Our suggestion: tell your super top-up insurer about every hospital stay, even one it will not pay for, and keep the papers.
-- A shared link contains the plan, amounts and hospital dates; anyone with the link can read them.
+- An earlier bill counts only if the insurer accepts it as admissible. Check your policy's notice deadlines and which records the insurer wants for earlier stays, even ones that paid ₹0.
+- We do not collect what you enter. A shared link contains your answers, amounts and hospital dates, including age and hospital-stay answers; anyone with it can read them.
 - Insurers revise their wording. Each policy file names the exact document, its hash and the date it was read.
 - This is a calculator, not advice. It does not rank or recommend policies and has no link with any insurer.
 

@@ -8,7 +8,7 @@ describe("answer pages", () => {
     expect(threeCases(getPolicy("hdfc-medisure-super-top-up")!)).toMatchObject({ deductible: 200000, first: 150000, next: 300000, alone: 100000, same: 250000, after: 100000 });
   });
   it("SBI Pro: the earlier bill still helps in the next policy year, on 2 and 3-year policies", () => {
-    for (const y of [2, 3] as const) expect(threeCases(policyFor("sbi-super-top-up-pro", y)!)).toMatchObject({ alone: 100000, same: 250000, after: 250000 });
+    for (const y of [2, 3] as const) expect(threeCases(policyFor("sbi-super-top-up-pro", y)!)).toMatchObject({ alone: 100000, same: 250000, after: 250000, afterTerm: 100000 });
   });
   it("makes one page per plan and one general page, with sources, a link to the app and no script", () => {
     const pages = answerPages();

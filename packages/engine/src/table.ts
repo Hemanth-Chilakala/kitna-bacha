@@ -28,7 +28,7 @@ export function renderTable(policy: PolicyConfig, scenario: Scenario, result: Sc
       money(r.deductibleBefore),
       money(r.deductibleUsed),
       money(r.coverBefore),
-      (r.mayAdd.length > 0 ? "at least " : "") + money(r.payout),
+      (r.mayAdd.length > 0 ? "base calc. " : "") + money(r.payout),
       money(r.notPaid),
       STATUS_LABEL[r.status],
     ];

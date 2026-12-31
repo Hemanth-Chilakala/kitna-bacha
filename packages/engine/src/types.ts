@@ -117,7 +117,7 @@ export interface StayResult {
   coverAfter: Rupees | null;
   /** eligible - payout: paid by the customer or another policy. */
   notPaid: Rupees | null;
-  /** When not empty, cover limited this payout and these features could raise it: read payout as "at least". */
+  /** When not empty, cover limited this payout and these features could raise it: payout is the base calculation, additional cover may apply. */
   mayAdd: CoverAddition[];
   trace: TraceStep[];
 }

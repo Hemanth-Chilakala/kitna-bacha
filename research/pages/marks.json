@@ -2,34 +2,44 @@
  "date": "2026-12-28",
  "first": "Claude Opus 5.5",
  "second": "GPT-6.3 Astra, without seeing the first marks",
- "settledBy": "the project lead, by the words on the page",
  "totals": {
   "guides": 23,
-  "calculators": 4,
-  "G1": 14,
-  "G2": 4,
-  "G3": 12,
-  "G4": 20,
-  "G5": 1,
-  "G6": 5,
-  "C1": 2,
-  "C2": 0,
-  "C3": 0,
-  "C4": 0,
-  "G2orG6": 8,
-  "noneOfG2G3G6": 9,
-  "G4inWords": 2,
-  "firstTotals": {
+  "tools": 4,
+  "first": {
    "G1": 14,
    "G2": 4,
    "G3": 3,
    "G4": 18,
    "G5": 1,
-   "G6": 5
+   "G6": 5,
+   "C1": 1,
+   "C2": 0,
+   "C3": 0,
+   "C4": 0
+  },
+  "second": {
+   "G1": 14,
+   "G2": 4,
+   "G3": 12,
+   "G4": 20,
+   "G5": 1,
+   "G6": 5,
+   "C1": 2,
+   "C2": 0,
+   "C3": 0,
+   "C4": 0
   },
   "agree": [
    140,
    154
+  ],
+  "identicalOnEveryPage": [
+   "G2",
+   "G5",
+   "G6",
+   "C2",
+   "C3",
+   "C4"
   ]
  },
  "pages": [
@@ -40,7 +50,6 @@
     "G1": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "face two hospital bills of ₹3 lakh and ₹4 lakh in the same policy year"
@@ -50,22 +59,18 @@
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
      "second": true,
-     "settled": true,
      "quotes": {
       "second": "neither bill crosses ₹5 lakh. A super top up could pay ₹2 lakh because the combined eligible expenses reach ₹7 lakh."
-     },
-     "why": "Settled on the wider reading: the page says or shows that bills below the deductible add up towards it. This is the reading that weakens our own argument, so we used it."
+     }
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "a super top up applies it to the total eligible expenses during a policy year"
@@ -76,13 +81,11 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://joinditto.in/articles/health-insurance/super-top-up-health-insurance",
@@ -97,27 +100,22 @@
    "marks": {
     "G1": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
      "second": true,
-     "settled": true,
      "quotes": {
       "second": "The deductible applies to total medical expenses in a policy year, allowing multiple smaller claims to be covered once the cumulative amount crosses the deductible."
-     },
-     "why": "Settled on the wider reading: the page says or shows that bills below the deductible add up towards it. This is the reading that weakens our own argument, so we used it."
+     }
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "The deductible applies to total medical expenses in a policy year"
@@ -128,13 +126,11 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://www.hdfc.bank.in/health-and-accident-insurance/top-up",
@@ -150,7 +146,6 @@
     "G1": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "1st Claim of the Year 4 Lakhs",
@@ -162,18 +157,15 @@
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "the deductible is typically applied only once during a policy year"
@@ -184,13 +176,11 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://www.godigit.com/health-insurance/top-up",
@@ -205,34 +195,28 @@
    "marks": {
     "G1": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G4": {
      "first": false,
      "second": false,
-     "settled": false,
      "saysStartsAgainInWords_second": false
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://ackogeneralinsurance.freshdesk.com/support/solutions/articles/35000210857-how-does-super-top-up-health-insurance-work-",
@@ -247,27 +231,22 @@
    "marks": {
     "G1": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
      "second": true,
-     "settled": true,
      "quotes": {
       "second": "multiple hospitalisations or claims may be bundled until that threshold is crossed, after which the top up activates."
-     },
-     "why": "Settled on the wider reading: the page says or shows that bills below the deductible add up towards it. This is the reading that weakens our own argument, so we used it."
+     }
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "Top up payments are triggered when eligible medical expenses cross the predefined threshold within the policy year"
@@ -278,13 +257,11 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://www.manipalcigna.com/answers/how-do-top-up-and-super-top-up-health-insurance-plans-work",
@@ -299,23 +276,19 @@
    "marks": {
     "G1": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "A super top-up covers all hospitalisations beyond the threshold limit for the policy year."
@@ -326,13 +299,11 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://www.bajajfinserv.in/insurance/super-top-up-health-insurance",
@@ -348,7 +319,6 @@
     "G1": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "Hospitalisation 1: Bill is ₹3 Lakh.",
@@ -360,7 +330,6 @@
     "G2": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "Rahul pays this from his base policy. (Super top-up balance: ₹2 Lakh deductible remaining).",
@@ -372,16 +341,13 @@
     "G3": {
      "first": false,
      "second": true,
-     "settled": true,
      "quotes": {
       "second": "Hospitalisation 1: Bill is ₹3 Lakh. Rahul pays this from his base policy. (Super top-up balance: ₹2 Lakh deductible remaining)."
-     },
-     "why": "Settled on the wider reading: the page says or shows that bills below the deductible add up towards it. This is the reading that weakens our own argument, so we used it."
+     }
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "covers hospital bills once they exceed a certain amount (deductible) in a single policy year"
@@ -392,13 +358,11 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://jioinsure.in/health-insurance/super-top-up",
@@ -414,7 +378,6 @@
     "G1": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "You incur eligible medical expenses of ₹2 lakh during one hospitalisation and ₹3 lakh during another in the same policy year."
@@ -424,18 +387,15 @@
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "the deductible under a super top-up generally applies to the total eligible medical expenses during the policy year"
@@ -446,20 +406,19 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://newsable.asianetnews.com/pr-spot/super-top-up-health-insurance-affordable-way-to-increase-coverage-articleshow-ppx0xk4",
    "final_url": "https://newsable.asianetnews.com/pr-spot/super-top-up-health-insurance-affordable-way-to-increase-coverage-articleshow-ppx0xk4",
    "title": "Super Top-Up Health Insurance: Affordable Way to Increase Coverage | Asianet Newsable",
    "site": "asianetnews.com",
-   "date": "2026-12-28T03:51:24Z"
+   "date": "2026-12-28T03:51:24Z",
+   "noteAfterReview": "Both markers said no to G3. A later review pointed out that this page adds two eligible stays of Rs 2 lakh and Rs 3 lakh against a Rs 4 lakh deductible, which the second marker accepted as a yes on other pages. The marks are left as given."
   },
   {
    "id": "p13",
@@ -467,18 +426,15 @@
    "marks": {
     "G1": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "It covers your medical costs when they add up to a certain amount in a year, even if no single hospitalization goes beyond the deductible."
@@ -489,22 +445,18 @@
     "G4": {
      "first": false,
      "second": true,
-     "settled": true,
      "quotes": {
       "second": "Super Top-up Health Insurance: This is like a backup plan for your entire year. It covers your medical costs when they add up to a certain amount in a year,"
      },
-     "why": "Yes: names a year as the window. Neither page says that it starts again.",
      "saysStartsAgainInWords_second": false
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://acko.com/health-insurance/super-top-up-health-insurance",
@@ -520,7 +472,6 @@
     "G1": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "if the deductible is ₹3 lakh and you have two hospitalisations at ₹5 lahks"
@@ -530,18 +481,15 @@
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "a super top-up policy will cover all combined health expenses that happen through the policy year"
@@ -552,13 +500,11 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://deshgujarat.com/2024/11/29/why-super-top-up-health-insurance-is-essential-for-comprehensive-medical-coverage-in-india/",
@@ -573,34 +519,28 @@
    "marks": {
     "G1": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G4": {
      "first": false,
      "second": false,
-     "settled": false,
      "saysStartsAgainInWords_second": false
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "All previous reports and expenses incurred during hospitalization up to the deductible level should be retained. Ensure to keep your records safe for reference"
@@ -622,19 +562,16 @@
     "G1": {
      "first": true,
      "second": false,
-     "settled": false,
      "quotes": {
       "first": [
        "If you raise a claim of ₹4 lakh, the policy will not get activated.",
        "or a second claim of ₹3 lakh, it will cross the threshold limit of ₹5 lakh"
       ]
-     },
-     "why": "No: a second claim is mentioned but no common year."
+     }
     },
     "G2": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "If you raise a claim of ₹4 lakh, the policy will not get activated.",
@@ -646,16 +583,13 @@
     "G3": {
      "first": false,
      "second": true,
-     "settled": true,
      "quotes": {
       "second": "a claim of ₹4 lakh, the policy will not get activated. However, if you raise a claim of more than ₹5 lakh or a second claim of ₹3 lakh, it will cross the threshold limit of ₹5 lakh."
-     },
-     "why": "Settled on the wider reading: the page says or shows that bills below the deductible add up towards it. This is the reading that weakens our own argument, so we used it."
+     }
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "A super top-up plan provides coverage for multiple hospitalization claims in a policy year, once the deductible limit is crossed."
@@ -667,7 +601,6 @@
     "G5": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "if you buy a policy of 3-year tenure, you can consider hospitalisation bills for all three years to cross your deductible limit"
@@ -677,8 +610,7 @@
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://www.policybazaar.com/health-insurance/general-info/articles/should-you-buy-a-super-top-up-health-insurance-policy",
@@ -694,7 +626,6 @@
     "G1": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "here’s a simple example with two claims",
@@ -706,18 +637,15 @@
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "It starts paying only after your total medical expenses cross a fixed amount (called the deductible) in one policy year."
@@ -728,13 +656,11 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "Please remember, you must inform the insurer even if your claim amount is within the deductible and may not be payable."
@@ -756,37 +682,30 @@
     "G1": {
      "first": false,
      "second": true,
-     "settled": true,
      "quotes": {
       "second": "In May, Arjun unfortunately falls seriously ill and gets hospitalised. The total hospital bill comes to ₹7 lakhs. However, his base health insurance had already been exhausted when he had surgery 3 months before."
-     },
-     "why": "Yes: two hospital stays three months apart, though the first bill has no amount."
+     }
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G4": {
      "first": false,
      "second": false,
-     "settled": false,
      "saysStartsAgainInWords_second": false
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://assets.thehansindia.com/life-style/what-is-deductible-in-super-top-up-health-insurance-999167",
@@ -802,7 +721,6 @@
     "G1": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "Two hospital stays in the same policy year lead to eligible bills of ₹3 lakh and ₹4 lakh."
@@ -813,7 +731,6 @@
     "G2": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "First stay ₹3 lakh ₹3 lakh ₹3 lakh ₹0",
@@ -825,7 +742,6 @@
     "G3": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "Eligible stays during that year can contribute to the same threshold.",
@@ -837,7 +753,6 @@
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "An aggregate deductible generally applies across eligible expenses in the super top-up policy year."
@@ -848,13 +763,11 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "Keep itemised bills, discharge summaries, and the settlement statement",
@@ -877,7 +790,6 @@
     "G1": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "Claim 1 ₹6 lakh ₹6 lakh",
@@ -888,33 +800,27 @@
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G4": {
      "first": false,
      "second": true,
-     "settled": true,
      "quotes": {
       "second": "The coverage starts when the aggregate amount for all the claims in a year exceeds the deductible amount."
      },
-     "why": "Yes: names a year as the window. Neither page says that it starts again.",
      "saysStartsAgainInWords_second": false
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://www.tataaig.com/health-insurance/top-up-vs-super-top-up-health-insurance",
@@ -930,7 +836,6 @@
     "G1": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "1️⃣ Hospitalisation 1: Claim amount = Rs. 3 Lakhs",
@@ -943,7 +848,6 @@
     "G2": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "The entire amount is covered by Karan's base plan.",
@@ -955,16 +859,13 @@
     "G3": {
      "first": false,
      "second": true,
-     "settled": true,
      "quotes": {
       "second": "with a Super Top-up, the total deductible of Rs. 5 Lakhs is met across these two hospitalisations. So, the Super Top-up plan is now activated and covers the remaining Rs. 1 Lakh."
-     },
-     "why": "Settled on the wider reading: the page says or shows that bills below the deductible add up towards it. This is the reading that weakens our own argument, so we used it."
+     }
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "it computes the deductible based on the overall hospital expenses you incur over the policy year"
@@ -975,13 +876,11 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://www.beshak.org/insurance/health-insurance/articles/top-up-vs-super-top-up-plan/",
@@ -997,7 +896,6 @@
     "G1": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "During the year, you have one eligible hospital claim of ₹3 lakh and another of ₹4 lakh."
@@ -1007,22 +905,18 @@
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
      "second": true,
-     "settled": true,
      "quotes": {
       "second": "Eligible claims during the policy period may be added together to meet the deductible.\n● Useful for repeated hospitalisation:\nYou may not need a single large claim to cross the threshold."
-     },
-     "why": "Settled on the wider reading: the page says or shows that bills below the deductible add up towards it. This is the reading that weakens our own argument, so we used it."
+     }
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "a super top-up plan can consider cumulative eligible claims during the policy period"
@@ -1033,13 +927,11 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://www.hdfcergo.com/blogs/health-insurance/difference-between-top-up-and-super-top-up-health-plans",
@@ -1054,23 +946,19 @@
    "marks": {
     "G1": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "in case of a super top-up the deductible is cumulative for the policy year"
@@ -1081,20 +969,19 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://hackmd.io/@indiainvestments/BJEzJFBHu",
    "final_url": "https://hackmd.io/@indiainvestments/BJEzJFBHu",
    "title": "Top-up vs Super Top-up - HackMD",
    "site": "hackmd.io",
-   "date": "2026-12-28T03:52:39Z"
+   "date": "2026-12-28T03:52:39Z",
+   "noteAfterReview": "p44 and p61 carry largely the same guide on two sites. Both stay in, under the one-page-per-site rule fixed beforehand."
   },
   {
    "id": "p45",
@@ -1103,7 +990,6 @@
     "G1": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "with a deductible of Rs 10 lakh and four claims of Rs 5 lakh each (totalling Rs 20 lakh)"
@@ -1113,22 +999,18 @@
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
      "second": true,
-     "settled": true,
      "quotes": {
       "second": "a deductible of Rs 10 lakh and four claims of Rs 5 lakh each (totalling Rs 20 lakh), a standard top-up pays nothing, while a super top-up covers the remaining Rs 10 lakh once total expenses cross the deductible."
-     },
-     "why": "Settled on the wider reading: the page says or shows that bills below the deductible add up towards it. This is the reading that weakens our own argument, so we used it."
+     }
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "A super top-up covers cumulative medical expenses across multiple claims in a policy year."
@@ -1139,13 +1021,11 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "Customers should track when the deductible is crossed and retain all bills."
@@ -1167,7 +1047,6 @@
     "G1": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "his father was hospitalised twice - once for a cardiac procedure costing Rs 3.8 lakh and again a few months later for diabetes-related complications costing Rs 3.2 lakh"
@@ -1177,22 +1056,18 @@
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
      "second": true,
-     "settled": true,
      "quotes": {
       "second": "With a top-up, none of the individual claims cross Rs 5 lakh. The add-on pays nothing.\nWith a super top-up, expenses exceed the deductible by Rs 3 lakh, which is covered."
-     },
-     "why": "Settled on the wider reading: the page says or shows that bills below the deductible add up towards it. This is the reading that weakens our own argument, so we used it."
+     }
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "A super top-up looks at total medical expenses across the policy year."
@@ -1203,13 +1078,11 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://www.outlookmoney.com/personal-finance/top-up-vs-super-top-up-the-add-on-most-people-get-wrong",
@@ -1225,7 +1098,6 @@
     "G1": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "During the same policy year, you are hospitalised twice.",
@@ -1236,13 +1108,11 @@
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "The earlier ₹1.5 lakh hospitalisation now matters because it forms part of the expenses used to establish that the annual deductible has been crossed."
@@ -1253,7 +1123,6 @@
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "An annual aggregate deductible generally starts again in the next policy year."
@@ -1264,13 +1133,11 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "Keep records for hospitalisations that may count towards the annual deductible:"
@@ -1291,23 +1158,19 @@
    "marks": {
     "G1": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G3": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G4": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "in case of a super top-up the deductible is cumulative for the policy year"
@@ -1318,20 +1181,19 @@
     },
     "G5": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "G6": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://indiainvestments.gitbook.io/faqs/insurance/top-up-vs-super-top-up",
    "final_url": "https://www.indiainvestments.wiki/faqs/insurance/top-up-vs-super-top-up/",
    "title": "Should I take top-up policy or super top-up? · r/IndiaInvestments Wiki",
    "site": "gitbook.io",
-   "date": "2026-12-28T03:53:22Z"
+   "date": "2026-12-28T03:53:22Z",
+   "noteAfterReview": "p44 and p61 carry largely the same guide on two sites. Both stay in, under the one-page-per-site rule fixed beforehand."
   },
   {
    "id": "p69",
@@ -1339,23 +1201,19 @@
    "marks": {
     "C1": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "C2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "C3": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "C4": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://sum.money/in/health-insurance-calculator/",
@@ -1369,23 +1227,19 @@
    "marks": {
     "C1": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "C2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "C3": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "C4": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://www.oquilia.com/calculators/insurance/top-up",
@@ -1400,26 +1254,21 @@
     "C1": {
      "first": false,
      "second": true,
-     "settled": true,
      "quotes": {
       "second": "Two moderate hospitalisations\nTotal Bill\n₹9.00 L\nBase Pays\n₹5.00 L\nSuper Top-Up Pays\n₹4.00 L\nOut of Pocket\n₹0"
-     },
-     "why": "Yes: shows what the super top-up pays, but only on bills it chose; a visitor cannot enter one."
+     }
     },
     "C2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "C3": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "C4": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://www.oquilia.com/calculators/insurance/super-top-up",
@@ -1434,7 +1283,6 @@
     "C1": {
      "first": true,
      "second": true,
-     "settled": true,
      "quotes": {
       "first": [
        "Insurance Payout"
@@ -1444,18 +1292,15 @@
     },
     "C2": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "C3": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     },
     "C4": {
      "first": false,
-     "second": false,
-     "settled": false
+     "second": false
     }
    },
    "url": "https://www.oquilia.com/calculators/insurance/claim-estimator",
@@ -1463,5 +1308,6 @@
    "site": "oquilia.com",
    "date": "2026-12-28T04:14:43.345Z"
   }
- ]
+ ],
+ "note": "Both markers' marks are kept as given. Nobody settled the differences."
 }
