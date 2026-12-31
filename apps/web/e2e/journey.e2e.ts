@@ -25,22 +25,27 @@ test("opening question reveals both balances", async ({ page }) => {
   await expect(page.locator(".q-verdict")).toContainText("The super top-up pays ₹2,50,000");
   await page.getByRole("button", { name: "Take away the March bill" }).click();
   await expect(page.locator(".q-verdict")).toContainText("₹1,00,000");
-  await expect(page.locator(".opening").getByText("Tell your super top-up insurer about every hospital stay")).toBeVisible();
+  await expect(page.locator(".opening").getByText("Check your policy’s notice deadlines")).toBeVisible();
   await expect(page.locator(".opening").getByRole("button", { name: "Work out my own" })).toBeVisible();
   await axe(page);
   await noSideScroll(page);
+  await expect(page.locator(".foot")).toContainText("Calculations run in your browser. We do not collect your entries.");
+  await expect(page.locator(".foot")).toContainText("no calculation server");
 });
 
 test("example: moving a stay across the anniversary by keyboard explains the change", async ({ page }) => {
   await page.goto("./");
   await toExample(page);
   await expect(page.locator(".example-badge")).toBeVisible();
-  await expect(page.locator(".pay-val")).toHaveText("₹2,00,000");
+  await expect(page.locator(".sim-side .pay-val")).toHaveText("₹2,00,000");
   await expect(sim(page).locator(".written-date").first()).toHaveText("1 Feb 2026");
+  await expect(page.locator(".heart legend")).toContainText("since 1 Feb 2026");
   await page.getByRole("slider", { name: /^Stay 2/ }).focus();
   for (let i = 0; i < 6; i++) await page.keyboard.press("PageUp");
+  // Stay 1 has no discharge date and a later stay is now in a later policy year: we ask how it ended.
+  await page.locator(".stay").first().getByRole("group", { name: /Did this stay end before 1 Feb 2027/ }).getByRole("radio", { name: "Yes", exact: true }).check();
   await expect(page.locator(".changed")).toContainText("from policy year 1 to policy year 2");
-  await expect(page.locator(".pay-val")).toHaveText("₹1,50,000");
+  await expect(page.locator(".sim-side .pay-val")).toHaveText("₹1,50,000");
   await page.locator(".pay-big").click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toContainText("page 3");
@@ -50,7 +55,6 @@ test("example: moving a stay across the anniversary by keyboard explains the cha
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 });
-
 test("a stay across an anniversary gives cannot say; a stay after the next bill is flagged", async ({ page }) => {
   await page.goto("./");
   await toExample(page);
@@ -61,62 +65,128 @@ test("a stay across an anniversary gives cannot say; a stay after the next bill 
   await expect(stay2.locator(".pay-btn")).toContainText("Cannot say");
   await expect(stay2).toContainText("across the policy anniversary");
   await field(page, "Admission date").fill("2027-03-01");
-  await expect(page.locator(".pay-val")).toHaveText("Cannot say");
+  // The next bill moved into the next policy year: the earlier-stays answer must be given again.
+  await expect(page.locator(".recheck")).toContainText("since 1 Feb 2027");
+  await expect(page.locator(".sim-side .pay-val")).toHaveCount(0);
+  await pick(page, /Has anyone covered by this policy/, "Yes");
+  await page.locator(".stay").first().getByRole("group", { name: /Did this stay end before/ }).getByRole("radio", { name: "Yes", exact: true }).check();
+  await expect(page.locator(".sim-side .pay-val")).toHaveText("Cannot say");
 });
-
-test("a stay admitted just before the anniversary asks if the patient was still in hospital", async ({ page }) => {
+test("a stay with no discharge date is asked how it ended; No and Not sure mean it may cross", async ({ page }) => {
   await page.goto("./");
   await toExample(page);
   const stay2 = page.locator(".stay").nth(1);
   await stay2.getByLabel(/Admitted/).fill("2027-01-10");
-  await expect(page.locator(".waiting")).toContainText("still in hospital on 1 Feb 2027");
-  await expect(stay2.getByLabel(/Went home/)).toHaveValue("");
-  await stay2.getByRole("group", { name: /still in hospital on 1 Feb 2027/ }).getByRole("radio", { name: "Not sure", exact: true }).check();
+  await expect(page.locator(".waiting")).toContainText("did stay 2 end before 1 Feb 2027");
+  const q = stay2.getByRole("group", { name: /Did this stay end before 1 Feb 2027/ });
+  await q.getByRole("radio", { name: "Not sure", exact: true }).check();
   await expect(stay2.locator(".pay-btn")).toContainText("Cannot say");
-  await stay2.getByRole("group", { name: /still in hospital on 1 Feb 2027/ }).getByRole("radio", { name: "No", exact: true }).check();
+  await q.getByRole("radio", { name: "No", exact: true }).check();
+  await expect(stay2.locator(".pay-btn")).toContainText("Cannot say");
+  await q.getByRole("radio", { name: "Yes", exact: true }).check();
   await expect(stay2.locator(".pay-btn")).not.toContainText("Cannot say");
   await expect(stay2.getByLabel(/Went home/)).toHaveValue("");
+  // Moving the stay to another anniversary clears the answer.
+  await stay2.getByLabel(/Admitted/).fill("2028-01-10");
+  await expect(stay2.getByRole("group", { name: /Did this stay end before 1 Feb 2028/ }).getByRole("radio", { checked: true })).toHaveCount(0);
 });
 
+test("HDFC, January start: a December stay with no discharge date is asked about, at any distance", async ({ page }) => {
+  await page.goto("./");
+  await personal(page);
+  await sim(page).getByRole("radio", { name: /HDFC ERGO/ }).check();
+  await field(page, "Policy start date").fill("2026-01-01");
+  await field(page, /^Deductible/).selectOption("200000");
+  await field(page, /^Base cover/).selectOption("800000");
+  await pick(page, /above the age of 80/, "No");
+  await field(page, "Eligible amount of the next bill").fill("300000");
+  await field(page, "Admission date").fill("2027-02-10");
+  await expect(page.locator(".assume")).toContainText("We assume the patient goes home before 1 Jan 2028");
+  await expect(page.locator(".heart legend")).toContainText("since 1 Jan 2027");
+  await pick(page, /Has anyone covered by this policy/, "Yes");
+  await page.locator(".stay").first().getByLabel(/Admitted/).fill("2026-12-01");
+  await page.locator(".stay").first().getByLabel("Eligible amount").fill("150000");
+  await expect(page.locator(".sim-side .pay-val")).toHaveCount(0);
+  const q = page.locator(".stay").first().getByRole("group", { name: /Did this stay end before 1 Jan 2027/ });
+  await q.getByRole("radio", { name: "Yes", exact: true }).check();
+  await expect(page.locator(".sim-side .pay-val")).toHaveText("₹1,00,000");
+  await q.getByRole("radio", { name: "No", exact: true }).check();
+  await expect(page.locator(".sim-side .pay-val")).toHaveText("Cannot say");
+  await q.getByRole("radio", { name: "Yes", exact: true }).check();
+  // The next bill far from its anniversary: we assume, and the visitor can say otherwise.
+  await page.getByRole("button", { name: "Say otherwise" }).click();
+  await sim(page).getByRole("group", { name: /Will the patient still be in hospital on 1 Jan 2028/ }).getByRole("radio", { name: "Not sure", exact: true }).check();
+  await expect(page.locator(".sim-side .pay-val")).toHaveText("Cannot say");
+  const link = await page.getByLabel("Link").inputValue();
+  const other = await page.context().newPage();
+  await other.goto(link);
+  await expect(other.locator(".sim-side .pay-val")).toHaveText("Cannot say");
+  await expect(other.getByRole("group", { name: /Will the patient still be in hospital/ }).getByRole("radio", { name: "Not sure", exact: true })).toBeChecked();
+});
 test("work out my own starts empty and follows the questions; SBI Pro length changes the answer", async ({ page }) => {
   await page.goto("./");
   await personal(page);
   await expect(page.locator(".waiting")).toContainText("Choose the policy.");
   await expect(page.locator(".stay")).toHaveCount(0);
-  await expect(page.locator(".pay-val")).toHaveCount(0);
+  await expect(page.locator(".sim-side .pay-val")).toHaveCount(0);
   await expect(page.locator(".share")).toContainText("Sharing is off until there is a result.");
+  await expect(page.locator(".heart legend")).toContainText("since the deductible last started again");
   await axe(page);
   await sim(page).getByRole("radio", { name: /HDFC ERGO/ }).check();
   await sim(page).getByRole("radio", { name: /SBI General · Pro/ }).check();
   await expect(page.locator(".stay")).toHaveCount(0);
   await expect(page.locator(".waiting")).toContainText("how long is your policy period");
+  await pick(page, "How long is your policy period?", "2 years");
   await field(page, "Policy start date").fill("2024-01-01");
   await field(page, /^Deductible/).fill("200000");
   await field(page, /^Base cover/).fill("500000");
+  await field(page, "Eligible amount of the next bill").fill("300000");
+  await field(page, "Admission date").fill("2026-01-01");
+  await expect(page.locator(".heart legend")).toContainText("since 1 Jan 2026");
   await pick(page, /Has anyone covered by this policy/, "Yes");
   await page.locator(".stay").first().getByLabel(/Admitted/).fill("2025-02-10");
   await page.locator(".stay").first().getByLabel("Eligible amount").fill("150000");
-  await field(page, "Eligible amount of the next bill").fill("300000");
-  await field(page, "Admission date").fill("2026-01-01");
-  await expect(page.locator(".pay-val")).toHaveCount(0);
-  await pick(page, "How long is your policy period?", "2 years");
-  await expect(page.locator(".pay-val")).toHaveText("₹1,00,000");
+  await page.locator(".stay").first().getByRole("group", { name: /Did this stay end before 1 Jan 2026/ }).getByRole("radio", { name: "Yes", exact: true }).check();
+  await expect(page.locator(".sim-side .pay-val")).toHaveText("₹1,00,000");
   await expect(page.locator(".panel-when")).toContainText("2-year policy");
+  // A 3-year policy puts the next bill in the period that began in 2024: the question must be answered again.
   await pick(page, "How long is your policy period?", "3 years");
-  await expect(page.locator(".pay-val")).toHaveText("₹2,50,000");
+  await expect(page.locator(".recheck")).toContainText("since 1 Jan 2024");
+  await expect(page.locator(".sim-side .pay-val")).toHaveCount(0);
+  await pick(page, /Has anyone covered by this policy/, "Yes");
+  await expect(page.locator(".stay")).toHaveCount(1);
+  await expect(page.locator(".sim-side .pay-val")).toHaveText("₹2,50,000");
   await axe(page);
   const link = await page.getByLabel("Link").inputValue();
   expect(JSON.parse(Buffer.from(link.split("#s=")[1]!, "base64url").toString()).y).toBe(3);
   await page.goto(link);
   await page.reload();
   await expect(page.locator(".notice")).toContainText("shared link");
-  await expect(page.locator(".pay-val")).toHaveText("₹2,50,000");
+  await expect(page.locator(".sim-side .pay-val")).toHaveText("₹2,50,000");
   await page.getByRole("button", { name: "Start again" }).click();
   await expect(page.locator(".waiting")).toContainText("Choose the policy.");
   expect(page.url()).not.toContain("#s=");
 });
 
-test("not sure about earlier stays shows the no-stay result and how high it could go", async ({ page }) => {
+test("a shared link asks about the same period on any day", async ({ browser }) => {
+  const make = await browser.newPage();
+  await make.goto("http://127.0.0.1:4174/");
+  await make.getByRole("button", { name: "Skip to the calculator" }).click();
+  const link = await make.getByLabel("Link").inputValue();
+  await make.close();
+  const seen: string[] = [];
+  for (const day of ["2026-06-01T10:00:00", "2031-03-15T10:00:00"]) {
+    const page = await browser.newPage();
+    await page.clock.setFixedTime(new Date(day));
+    await page.goto(link);
+    seen.push((await page.locator(".heart legend").textContent())!);
+    await expect(page.locator(".sim-side .pay-val")).toHaveText("₹2,00,000");
+    await page.close();
+  }
+  expect(seen[0]).toContain("since 1 Feb 2026");
+  expect(seen[1]).toBe(seen[0]);
+});
+test("not sure about earlier stays: an estimate for none, how high, and that it could be lower", async ({ page }) => {
   await page.goto("./");
   await personal(page);
   await sim(page).getByRole("radio", { name: /HDFC ERGO/ }).check();
@@ -124,20 +194,24 @@ test("not sure about earlier stays shows the no-stay result and how high it coul
   await field(page, /^Deductible/).selectOption("200000");
   await field(page, /^Base cover/).selectOption("800000");
   await pick(page, /above the age of 80/, "No");
-  await pick(page, /Has anyone covered by this policy/, "Not sure");
   await field(page, "Eligible amount of the next bill").fill("300000");
   await field(page, "Admission date").fill("2026-08-14");
-  await expect(page.locator(".pay-val")).toHaveText("₹1,00,000");
-  await expect(page.locator(".if-earlier")).toContainText("up to ₹3,00,000");
+  await pick(page, /Has anyone covered by this policy/, "Not sure");
+  const sentence = "With no earlier stays the estimate is ₹1,00,000. If the deductible is already met and cover remains, it could be ₹3,00,000. Earlier payouts could also leave less cover, even none.";
+  await expect(page.locator(".sim-side .pay-val")).toHaveText("₹1,00,000");
+  await expect(page.locator(".sim-side .pay-label")).toContainText("With no earlier stays");
+  await expect(page.locator(".if-earlier")).toHaveText(sentence);
+  await expect(page.locator("[aria-live=polite][aria-atomic=true]").last()).toHaveText(sentence, { timeout: 3000 });
+  await page.locator(".stay, .heart").first().scrollIntoViewIfNeeded();
+  if ((page.viewportSize()?.width ?? 1280) < 960) await expect(page.locator(".dock")).toContainText("with no earlier stays ₹1,00,000; up to ₹3,00,000; earlier payouts could make it less, even ₹0");
   await pick(page, /above the age of 80/, "Yes");
   await expect(page.locator(".stop")).toContainText("10% co-payment");
-  await expect(page.locator(".pay-val")).toHaveCount(0);
+  await expect(page.locator(".sim-side .pay-val")).toHaveCount(0);
 });
-
 test("an amount that does not validate pauses the result and sharing", async ({ page }) => {
   await page.goto("./");
   await toExample(page);
-  await expect(page.locator(".pay-val")).toHaveText("₹2,00,000");
+  await expect(page.locator(".sim-side .pay-val")).toHaveText("₹2,00,000");
   await field(page, "Eligible amount of the next bill").fill("12abc");
   await expect(page.locator(".waiting")).toContainText("Fix the eligible amount of the next bill above to see the result.");
   await expect(page.locator(".pay-val")).toHaveCount(0);
@@ -161,15 +235,18 @@ test("other super top-ups: no answers chosen, both readings when not sure, and t
   await field(page, "Policy start date").fill("2026-02-01");
   await field(page, /^Deductible/).fill("200000");
   await field(page, /^Base cover/).fill("800000");
+  await field(page, "Eligible amount of the next bill").fill("200000");
+  await field(page, "Admission date").fill("2027-04-01");
+  await expect(page.locator(".heart legend")).toContainText("since 1 Feb 2027 (or since 1 Feb 2026)");
   await pick(page, /Has anyone covered by this policy/, "Yes");
   await page.locator(".stay").first().getByLabel(/Admitted/).fill("2026-05-01");
   await page.locator(".stay").first().getByLabel("Eligible amount").fill("200000");
-  await field(page, "Eligible amount of the next bill").fill("200000");
-  await field(page, "Admission date").fill("2027-04-01");
+  await page.locator(".stay").first().getByRole("group", { name: /Did this stay end before/ }).getByRole("radio", { name: "Yes", exact: true }).check();
   const panel = page.locator(".panel");
   await expect(panel.locator(".result-label")).toHaveText(["If it starts again every policy year", "If it starts again once every 3 years"]);
   await expect(panel.locator(".pay-val")).toHaveText(["₹0", "₹2,00,000"]);
   await expect(panel).not.toContainText(/HDFC|SBI|Care/);
+  await expect(page.locator(".stay").first().locator(".stay-bar-label")).toHaveCount(2);
   await axe(page);
   await page.locator(".stay").first().locator(".pay-btn").click();
   const dialog = page.getByRole("dialog");
@@ -184,17 +261,16 @@ test("other super top-ups: no answers chosen, both readings when not sure, and t
   const other = await context.newPage();
   await other.goto(link);
   await expect(other.locator(".panel .result-label")).toHaveCount(2);
-  for (const bad of [{ ...body, x: 1 }, { ...body, a: [4, "u", "a"] }, { ...body, a: [3, "maybe", "a"] }, { ...body, v: 1 }]) {
+  for (const bad of [{ ...body, x: 1 }, { ...body, a: [4, "u", "a"] }, { ...body, a: [3, "maybe", "a"] }, { ...body, v: 2 }]) {
     await other.goto(`./#s=${b64url(bad)}`);
     await other.reload();
-    await expect(other.locator(".notice")).toContainText(bad.v === 1 ? "earlier version" : "could not be read");
+    await expect(other.locator(".notice")).toContainText(bad.v === 2 ? "earlier version" : "could not be read");
   }
 
   await pick(page, "How does the deductible count bills?", /applies to each bill on its own/);
   await expect(page.locator(".stop")).toContainText("earlier payouts can still use up the cover");
   await expect(page.locator(".pay-val")).toHaveCount(0);
 });
-
 test("same bill, two plans matches the printed table and shows the reset clause", async ({ page }) => {
   await page.goto("./");
   const two = page.locator(".two");

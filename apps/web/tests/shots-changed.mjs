@@ -1,0 +1,113 @@
+// Phone screenshots of the states changed in the last review: node tests/shots-changed.mjs <baseUrl> <outDir>
+import { chromium } from "@playwright/test";
+import { writeFile } from "node:fs/promises";
+const [base = "http://127.0.0.1:4173/", out = "/tmp/shots"] = process.argv.slice(2);
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome" });
+const list = new Map();
+for (const scheme of ["light", "dark"]) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  const sim = page.locator(".sim");
+  const pick = (group, option) => sim.getByRole("group", { name: group }).getByRole("radio", { name: option, exact: typeof option === "string" }).check();
+  const lbl = (name) => sim.getByLabel(name, { exact: typeof name === "string" });
+  const shot = async (n, what, el) => {
+    list.set(n, what);
+    await page.waitForTimeout(150);
+    const path = `${out}/phone-${scheme}-${n}.png`;
+    if (el) await page.locator(el).first().screenshot({ path }); else await page.screenshot({ path });
+  };
+  const card = async (name) => {
+    await page.getByRole("button", { name: "Make a card image" }).click();
+    await page.locator(".card-preview").waitFor();
+    if (scheme !== "light") return;
+    const b64 = await page.evaluate(() => {
+      const img = document.querySelector(".card-preview");
+      const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext("2d").drawImage(img, 0, 0); return c.toDataURL("image/png").split(",")[1];
+    });
+    await writeFile(`${out}/${name}`, Buffer.from(b64, "base64"));
+  };
+  const personal = async () => { await page.goto(base); await page.getByRole("button", { name: "Skip to the calculator" }).click(); await page.locator(".mode-bar").getByRole("button", { name: "Work out my own" }).click(); };
+
+  await personal();
+  await sim.getByRole("radio", { name: /HDFC ERGO/ }).check();
+  await lbl("Policy start date").fill("2024-01-01");
+  await lbl(/^Deductible/).selectOption("200000");
+  await lbl(/^Base cover/).selectOption("800000");
+  await pick(/above the age of 80/, "No");
+  await page.locator(".step-h", { hasText: "The next bill" }).scrollIntoViewIfNeeded();
+  await shot("01-next-bill-first", "Step 4 is now the next bill; step 5 (earlier stays) uses generic words until the date is known.");
+  await lbl("Eligible amount of the next bill").fill("300000");
+  await lbl("Admission date").fill("2025-08-14");
+  await page.locator(".heart").scrollIntoViewIfNeeded();
+  await shot("02-heart-dated-by-next-bill", "Next bill Aug 2025: the question asks about stays since 1 Jan 2025, from the next bill, not today.");
+  await pick(/Has anyone covered by this policy/, "Yes");
+  await page.locator(".stay").first().getByLabel(/Admitted/).fill("2025-03-10");
+  await page.locator(".stay").first().getByLabel("Eligible amount").fill("150000");
+  await page.locator(".panel").scrollIntoViewIfNeeded();
+  await shot("03-earlier-year-result", "With the March 2025 bill counted, the next bill gets ₹2,50,000.");
+  await lbl("Admission date").fill("2026-02-10");
+  await page.locator(".heart").scrollIntoViewIfNeeded();
+  await shot("04-recheck", "Next bill moved to 2026: answer again for stays since 1 Jan 2026, and check the list; no result until then.");
+  await pick(/Has anyone covered by this policy/, "Yes");
+  await page.locator(".stay").first().scrollIntoViewIfNeeded();
+  await shot("05-did-stay-end", "A stay with no discharge date and a later bill in a later year: “Did this stay end before 1 Jan 2026?”");
+  await page.locator(".stay").first().getByRole("group", { name: /Did this stay end before/ }).getByRole("radio", { name: "Yes", exact: true }).check();
+  await page.locator(".assume").scrollIntoViewIfNeeded();
+  await shot("06-next-bill-assumption", "Next bill far from the anniversary: “We assume the patient goes home before …” with Say otherwise.");
+
+  await personal();
+  await sim.getByRole("radio", { name: /HDFC ERGO/ }).check();
+  await lbl("Policy start date").fill("2026-02-01");
+  await lbl(/^Deductible/).selectOption("200000");
+  await lbl(/^Base cover/).selectOption("800000");
+  await pick(/above the age of 80/, "No");
+  await lbl("Eligible amount of the next bill").fill("300000");
+  await lbl("Admission date").fill("2026-08-14");
+  await pick(/Has anyone covered by this policy/, "Not sure");
+  await page.locator(".panel").scrollIntoViewIfNeeded();
+  await shot("07-not-sure-result", "Not sure about earlier stays: estimate for none, how high, and that earlier payouts could leave less.");
+  await page.locator(".heart").scrollIntoViewIfNeeded();
+  await shot("08-not-sure-dock", "The phone dock in the same case: no single number.");
+  await card("card-not-sure.png");
+  await page.locator(".share").scrollIntoViewIfNeeded();
+  await shot("09-share-panel", "Share panel: new privacy text and the card for the not-sure case (no balance graphic).", ".share");
+
+  await personal();
+  await sim.getByRole("radio", { name: /Other super top-ups/ }).check();
+  await pick("How long is the policy period?", "3 years");
+  await pick("When does the deductible start again?", "I’m not sure");
+  await pick("How does the deductible count bills?", /It adds up all the bills/);
+  await lbl("Policy start date").fill("2026-02-01");
+  await lbl(/^Deductible/).fill("200000");
+  await lbl(/^Base cover/).fill("800000");
+  await lbl("Eligible amount of the next bill").fill("200000");
+  await lbl("Admission date").fill("2026-12-01");
+  await pick(/Has anyone covered by this policy/, "Yes");
+  await page.locator(".stay").first().getByLabel(/Admitted/).fill("2026-05-01");
+  await page.locator(".stay").first().getByLabel("Eligible amount").fill("300000");
+  await page.locator(".stay").first().scrollIntoViewIfNeeded();
+  await shot("10-two-readings-stay", "Two readings: each stay shows a labelled balance bar per reading; the dock has no single bar.");
+  await page.locator(".panel").scrollIntoViewIfNeeded();
+  await shot("11-two-readings-same-payout", "Both readings pay the same: “Their remaining balances may differ.”");
+  await card("card-two-readings.png");
+
+  await page.goto(base);
+  await page.locator(".two .small.muted").last().scrollIntoViewIfNeeded();
+  await shot("12-two-plans-line", "Two-plan scene: “We did not compare premiums or other terms. This illustrates the reset rule.”");
+  await page.getByRole("button", { name: "₹1 lakh", exact: true }).click();
+  await page.getByRole("button", { name: "Take away the March bill" }).click();
+  await page.locator(".opening .advice").scrollIntoViewIfNeeded();
+  await shot("13-suggestion", "Our suggestion, reworded: check notice deadlines and records; HDFC pp.23–24 as one example.");
+  await page.locator(".foot").scrollIntoViewIfNeeded();
+  await shot("14-footer", "Footer privacy text and “no calculation server”.");
+  console.log(scheme, "scrollWidth", await page.evaluate(() => document.documentElement.scrollWidth), errors.length ? errors : "no errors");
+  await ctx.close();
+}
+await browser.close();
+const lines = [...list].map(([n, w]) => `phone-{light,dark}-${n}.png  ${w}`);
+lines.push("card-not-sure.png  Share card when not sure about earlier stays: three plain lines, no balance graphic.");
+lines.push("card-two-readings.png  Share card for two readings: one labelled line each, with both balance pairs.");
+await writeFile(`${out}/LIST.txt`, lines.join("\n") + "\n");

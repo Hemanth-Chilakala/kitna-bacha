@@ -37,7 +37,7 @@ function hatch(g: CanvasRenderingContext2D, color: string): CanvasPattern | stri
 
 export interface CardInput {
   policy: PolicyConfig; next: StayResult; date: IsoDate; eligible: Rupees; cover: Rupees; deductible: Rupees; url: string;
-  label?: string; alt?: { label: string; result: StayResult };
+  label?: string; alt?: { label: string; result: StayResult; ifUsed?: StayResult | undefined }; ifUsed?: StayResult;
 }
 
 export function drawCard(c: CardInput): HTMLCanvasElement {
@@ -55,8 +55,42 @@ export function drawCard(c: CardInput): HTMLCanvasElement {
   g.font = `22px ${SANS}`;
   g.fillText(`${planLabel(c.policy)} · base cover ₹${words(c.cover)} · deductible ₹${words(c.deductible)}`, 72, 198, W - 144);
 
+  const pay = (r: StayResult) => (r.payout === null ? "cannot say" : `${r.mayAdd.length ? "base calculation " : ""}${rs(r.payout)}`);
+  const x = 72, w = W - 144;
+  const foot = (y: number) => {
+    g.fillStyle = C.ink2; g.font = `19px ${SANS}`;
+    g.fillText("Eligible amounts, base cover only. Not advice. Not affiliated with any insurer.", x, y, w * 0.62);
+    g.textAlign = "right"; g.fillText(c.url, x + w, y); g.textAlign = "left";
+  };
+  g.textBaseline = "alphabetic";
+
+  // Two readings, or not sure about earlier stays: no single balance picture, only labelled lines.
+  if (alt || c.ifUsed) {
+    g.fillStyle = C.ink; g.font = `600 30px ${SANS}`;
+    g.fillText(`On a ₹${words(c.eligible)} bill on ${showDate(c.date)}:`, x, 262, w);
+    const rows: { label: string | null; r: StayResult; used?: StayResult | undefined }[] = alt
+      ? [{ label: c.label ?? null, r: next, used: c.ifUsed }, { label: alt.label, r: alt.result, used: alt.ifUsed }]
+      : [{ label: null, r: next, used: c.ifUsed }];
+    let y = 316;
+    for (const row of rows) {
+      if (row.label) { g.fillStyle = C.cov; g.font = `700 22px ${SANS}`; g.fillText(row.label, x, y, w); y += 34; }
+      g.fillStyle = C.ink; g.font = `26px ${SANS}`;
+      if (row.used) {
+        g.fillText(`With no earlier stays: ${pay(row.r)}.`, x, y, w); y += 34;
+        if (row.used.payout !== null && row.r.payout !== null && row.used.payout > row.r.payout) { g.fillText(`If the deductible is already met and cover remains: up to ${rs(row.used.payout)}.`, x, y, w); y += 34; }
+      } else {
+        const bal = row.r.deductibleBefore !== null && row.r.coverBefore !== null ? ` Deductible left ${rs(row.r.deductibleBefore)}, base cover left ${rs(row.r.coverBefore)}.` : "";
+        g.fillText(`The super top-up would pay ${pay(row.r)}.${bal}`, x, y, w); y += 34;
+      }
+      y += 10;
+    }
+    if (c.ifUsed) { g.fillStyle = C.ink; g.font = `26px ${SANS}`; g.fillText("Earlier payouts could also leave less cover, even none.", x, y, w); }
+    foot(574);
+    return cv;
+  }
+
   const known = next.payout !== null && next.deductibleBefore !== null && next.coverBefore !== null;
-  const x = 72, y = 278, w = W - 144, h = 60;
+  const y = 278, h = 60;
   const share = dedShare(c.deductible, c.cover);
   const dw = Math.round(w * share) - 6, cx = x + dw + 12, cw = w - dw - 12;
   g.fillStyle = C.dedT; rounded(g, x, y, dw, h, 12); g.fill();
@@ -74,26 +108,15 @@ export function drawCard(c: CardInput): HTMLCanvasElement {
     g.restore();
   }
   g.fillStyle = C.ink; g.fillRect(x + dw + 3, y - 18, 6, h + 36);
-
-  g.textBaseline = "alphabetic";
   g.fillStyle = C.ink2; g.font = `21px ${SANS}`;
-  g.fillText(alt ? `Deductible left (${c.label})` : "Deductible left: paid by you or other cover", x, y - 32, w / 2);
+  g.fillText("Deductible left: paid by you or other cover", x, y - 32, w / 2);
   g.textAlign = "right"; g.fillText("Base cover left this year", x + w, y - 32); g.textAlign = "left";
   g.fillStyle = "#7a4d00"; g.font = `600 42px ${SERIF}`;
   g.fillText(known ? rs(next.deductibleBefore!) : "?", x, y + h + 56);
   g.fillStyle = C.cov; g.textAlign = "right";
   g.fillText(known ? rs(next.coverBefore!) : "?", x + w, y + h + 56); g.textAlign = "left";
-
-  const pay = (r: StayResult) => (r.payout === null ? "cannot say" : `${r.mayAdd.length ? "base calculation " : ""}${rs(r.payout)}`);
   g.fillStyle = C.ink; g.font = `600 30px ${SANS}`;
-  g.fillText(`On a ₹${words(c.eligible)} bill on ${showDate(c.date)}, the super top-up would pay ${alt ? "" : pay(next)}`, x, 468, w);
-  if (alt) {
-    g.font = `600 26px ${SANS}`;
-    g.fillText(`${pay(next)} ${c.label!.toLowerCase()}`, x, 506, w);
-    g.fillText(`${pay(alt.result)} ${alt.label.toLowerCase()}`, x, 542, w);
-  }
-  g.fillStyle = C.ink2; g.font = `19px ${SANS}`;
-  g.fillText("Eligible amounts, base cover only. Not advice. Not affiliated with any insurer.", x, alt ? 574 : 530, w * 0.62);
-  g.textAlign = "right"; g.fillText(c.url, x + w, alt ? 574 : 530); g.textAlign = "left";
+  g.fillText(`On a ₹${words(c.eligible)} bill on ${showDate(c.date)}, the super top-up would pay ${pay(next)}`, x, 468, w);
+  foot(530);
   return cv;
 }

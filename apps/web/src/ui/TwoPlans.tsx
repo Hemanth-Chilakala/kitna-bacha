@@ -70,7 +70,7 @@ export function TwoPlans({ onOpen }: { onOpen: (d: Draft) => void }) {
         {" "}(page {ex.page}{doc?.title ? `, ${doc.title}` : ""}). Claim amounts are read as eligible amounts.{" "}
         {doc?.url ? <a href={`${doc.url}#page=${ex.page}`} target="_blank" rel="noopener noreferrer">Open the document</a> : <span className="muted">Document link to be added.</span>}
       </p>
-      <p className="small muted">This shows how one rule works, not which plan is better. Premiums and other terms differ, and we do not rank or recommend plans.</p>
+      <p className="small muted">We did not compare premiums or other terms. This illustrates the reset rule.</p>
     </section>
   );
 }

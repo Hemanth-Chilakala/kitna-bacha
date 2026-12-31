@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { IsoDate, PolicyConfig, Rupees, StayResult } from "../types.ts";
 import { HDFC_ID, POLICIES, getPolicy } from "../engine-adapter.ts";
 import {
-  CUSTOM_ID, LIMITS, NO_CUSTOM, check, coverOptions, deductiblePeriodStart, firstStep, latestDate, nearAnniversary, needsLength,
+  CUSTOM_ID, LIMITS, NO_CUSTOM, check, coverOptions, earlierStale, endedAnswer, endedNeeded, firstStep, latestDate, nearAnniversary, needsLength,
+  nextStillAnswer, periodKey, periodStarts,
   nextAnniversary, parseRupees, variantsOf, type Answer, type Draft, type DraftStay, type Field,
 } from "../draft.ts";
 import { runAll, type Run } from "../compute.ts";
@@ -19,12 +20,20 @@ import { Advice } from "./Advice.tsx";
 const sortedPolicies = [...POLICIES].sort((a, b) => policyName(a).localeCompare(policyName(b)));
 const YNU: { value: Answer; label: string }[] = [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }, { value: "unsure", label: "Not sure" }];
 const lower = (s: string) => s.replace("Base calculation: ", "base calculation ");
+
+/** The three sentences for "not sure about earlier stays": the estimate, how high, and how low. */
+export function unsureText(none: StayResult, used: StayResult | null): string {
+  if (none.payout === null) return "With no earlier stays we cannot say.";
+  const high = used && used.payout !== null && used.payout > none.payout
+    ? ` If the deductible is already met and cover remains, it could be ${rs(used.payout)}.` : "";
+  return `With no earlier stays the estimate is ${rs(none.payout)}.${high} Earlier payouts could also leave less cover, even none.`;
+}
 const known = (r: StayResult | null | undefined): r is StayResult & { payout: number; deductibleBefore: number; coverBefore: number } =>
   !!r && r.status !== "cannot_say" && r.payout !== null && r.deductibleBefore !== null && r.coverBefore !== null;
 const per = (p: PolicyConfig, n: number) => (p.deductibleReset === "policy_year" ? n : Math.floor(n / p.termYears));
 
 let stayCounter = 0;
-const newStay = (): DraftStay => ({ id: `n${Date.now().toString(36)}${stayCounter++}`, admission: "", discharge: "", eligible: "", stillIn: null });
+const newStay = (): DraftStay => ({ id: `n${Date.now().toString(36)}${stayCounter++}`, admission: "", discharge: "", eligible: "", ended: null, endedAt: "" });
 
 function explainMove(policy: PolicyConfig, cover: Rupees, ded: Rupees, from: number, to: number): string {
   if (policy.deductibleReset === "policy_year")
@@ -34,14 +43,15 @@ function explainMove(policy: PolicyConfig, cover: Rupees, ded: Rupees, from: num
   return `This is a different ${policy.termYears}-year period, so both the base cover and the deductible start again.`;
 }
 
-export function Calculator({ draft, setDraft, notice, today, onExample, onPersonal, onStartAgain }: {
-  draft: Draft; setDraft: (d: Draft) => void; notice: string | null; today: IsoDate;
+export function Calculator({ draft, setDraft, notice, onExample, onPersonal, onStartAgain }: {
+  draft: Draft; setDraft: (d: Draft) => void; notice: string | null;
   onExample: () => void; onPersonal: () => void; onStartAgain: () => void;
 }) {
   const proof = useProof();
   const checked = useMemo(() => check(draft), [draft]);
   const runs: Run[] = useMemo(() => (checked.status === "ready" ? runAll(checked, draft.earlier === "unsure") : []), [checked, draft.earlier]);
   const ready = checked.status === "ready";
+  const unsureEarlier = draft.earlier === "unsure";
   const main = runs[0];
   const alt = runs[1];
   const isCustom = draft.policyId === CUSTOM_ID;
@@ -102,6 +112,10 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
     const id = setTimeout(() => {
       if (checked.status === "stopped") { setLive("No result: see the note beside the questions."); return; }
       if (checked.status !== "ready") { setLive(`Result paused. ${firstStep(checked) ?? ""}`); return; }
+      if (unsureEarlier) {
+        setLive(runs.map((r) => `${r.label ? `${r.label}: ` : ""}${unsureText(r.next, r.ifDeductibleUsed)}`).join(" "));
+        return;
+      }
       const one = (r: StayResult) => (known(r)
         ? `the super top-up would pay ${r.mayAdd.length ? "on the base calculation " : ""}${sayExact(r.payout)}. Deductible left: ${sayExact(r.deductibleBefore)}. Base cover left: ${sayExact(r.coverBefore)}.`
         : "cannot say.");
@@ -109,7 +123,7 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
       setLive(alt ? `${head}${main!.label}, ${one(main!.next)} ${alt.label}, ${one(alt.next)}` : `${head}On the next bill, ${one(main!.next)}`);
     }, 700);
     return () => clearTimeout(id);
-  }, [runs, checked, changed]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [runs, checked, changed, unsureEarlier]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
@@ -150,17 +164,18 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
   };
   const nextTitle = "What the super top-up pays on the next bill";
 
-  // The date range the earlier-stays question asks about follows the plan.
-  const refDate = startOk ? (today < draft.start ? draft.start : today > latestDate(draft.start) ? draft.start : today) : null;
-  const sinceText = (() => {
-    if (!startOk || !refDate || !variants.length) return null;
-    const parts = variants.map((v) => {
-      const from = deductiblePeriodStart(v.policy, draft.start, refDate);
-      const what = v.policy.deductibleReset === "policy_year" ? "this policy year" : `this ${v.policy.termYears}-year policy period`;
-      return { from, what };
-    });
-    return parts;
-  })();
+  // The earlier-stays question asks about the deductible period the NEXT BILL falls in, never about today.
+  const sinceText = periodStarts(draft)?.map((p) => ({
+    from: p.from,
+    what: p.policy.deductibleReset === "policy_year" ? "the policy year of the next bill" : `the ${p.policy.termYears}-year policy period of the next bill`,
+  })) ?? null;
+  const stale = earlierStale(draft);
+  const answerEarlier = (v: Answer) => {
+    setChanged(null);
+    set({ earlier: v, earlierFor: periodKey(draft), stays: v === "yes" && draft.stays.length === 0 ? [newStay()] : draft.stays });
+  };
+  const sinceWords = sinceText ? sinceText.map((p) => showDate(p.from)).join(" (or since ") + (sinceText.length > 1 ? ")" : "") : null;
+  const [sayOtherwise, setSayOtherwise] = useState(false);
 
   const visibleStays = draft.earlier === "yes" ? draft.stays : [];
   const timelineStays = startOk ? visibleStays.filter((s) => isIsoDate(s.admission) && s.admission >= draft.start).map((s) => ({ id: s.id, admission: s.admission, eligible: parseRupees(s.eligible) ?? 0 })) : [];
@@ -174,6 +189,7 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
     return (
       <div className={big ? "result" : "result result-alt"} key={i}>
         {run.label && <p className="result-label">{run.label}</p>}
+        {unsureEarlier && <p className="result-label">Balances with no earlier stays</p>}
         <div className="nums">
           <button type="button" className="num num-ded" onClick={() => openProof(i, r, other, nextTitle, checked.status === "ready" ? checked.next.eligible : 0, draft.next.date)}>
             <span className="num-label">Deductible left</span>
@@ -190,14 +206,14 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
         </div>
         <Bar size={big ? "lg" : "md"} model={{ deductible: ded ?? 0, cover: cover ?? 0, dedLeft: k ? r.deductibleBefore : null, coverLeft: k ? r.coverBefore : null, bill: checked.status === "ready" ? checked.next.eligible : 0 }} />
         <button type="button" className={`pay-big${k ? "" : " is-unknown"}${big ? "" : " pay-small"}`} onClick={() => openProof(i, r, other, nextTitle, checked.status === "ready" ? checked.next.eligible : 0, draft.next.date)}>
-          <span className="pay-label">{r.mayAdd.length ? "Base calculation: the super top-up would pay" : "the super top-up would pay"}</span>
+          <span className="pay-label">{unsureEarlier ? "With no earlier stays, the super top-up would pay" : r.mayAdd.length ? "Base calculation: the super top-up would pay" : "the super top-up would pay"}</span>
           <span className="pay-val">{k ? rs(r.payout) : "Cannot say"}</span>
           <span className="pay-sub">{k ? <>{words(r.payout)} · <u>see the working</u></> : <u>see why</u>}</span>
         </button>
         {k && r.mayAdd.map((m, j) => <p key={j} className="may-add">Additional cover may apply: {m.summary}</p>)}
         {!k && <p className="stay-status">{plainReason(r.reason, names)}</p>}
         {draft.earlier === "unsure" && run.ifDeductibleUsed && known(run.ifDeductibleUsed) && k && (
-          <p className="if-earlier">This is for no earlier stays. If someone had an eligible stay earlier in the same deductible period, the super top-up could pay more: up to <strong>{rs(run.ifDeductibleUsed.payout)}</strong>, if the deductible was already fully used.</p>
+          <p className="if-earlier">{unsureText(r, run.ifDeductibleUsed)}</p>
         )}
       </div>
     );
@@ -217,6 +233,10 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
   )) : null;
 
   const dockText = (r: StayResult) => (known(r) ? `${r.mayAdd.length ? "base calculation " : ""}${rs(r.payout)}` : "cannot say");
+  /** Not sure about earlier stays: never one unqualified number. */
+  const unsureDock = (run: Run) => (known(run.next) && run.ifDeductibleUsed && known(run.ifDeductibleUsed)
+    ? `with no earlier stays ${rs(run.next.payout)}; up to ${rs(run.ifDeductibleUsed.payout)}; earlier payouts could make it less, even ₹0`
+    : dockText(run.next));
   const nextEligible = checked.status === "ready" ? checked.next.eligible : 0;
 
   return (
@@ -326,16 +346,44 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
         ) : (
           <>
             <div className="sim-stays">
+              <h3 className="h3 step-h"><span className="step-no">4</span> The next bill</h3>
+              <div className="row2">
+                <AmountField label="Eligible amount of the next bill" value={draft.next.eligible} error={err("next.eligible")}
+                  onChange={(v) => { setChanged(null); set({ next: { ...draft.next, eligible: v } }); }} />
+                <DateField label="Admission date" value={draft.next.date} error={err("next.date")}
+                  {...(startOk ? { min: draft.start, max: latestDate(draft.start) } : {})}
+                  onChange={(v) => { setChanged(null); set({ next: { ...draft.next, date: v } }); }} />
+              </div>
+              {startOk && nextDate && nextDate >= draft.start && (() => {
+                const anniv = nextAnniversary(draft.start, nextDate);
+                const near = nearAnniversary(draft.start, nextDate);
+                const a = nextStillAnswer(draft);
+                const ask = near || sayOtherwise || a !== null;
+                return (
+                  <>
+                    {!near && <p className="hint assume">We assume the patient goes home before {showDate(anniv)}, the next policy anniversary.{" "}
+                      {!ask && <button type="button" className="btn-link inline" onClick={() => setSayOtherwise(true)}>Say otherwise</button>}</p>}
+                    {ask && (
+                      <Choice name="next-still" legend={`Will the patient still be in hospital on ${showDate(anniv)}?`}
+                        hint="That is the policy anniversary. A stay that runs across it could count in either year."
+                        value={a} onChange={(v) => set({ next: { ...draft.next, stillIn: v, stillAt: anniv } })} options={YNU} />
+                    )}
+                  </>
+                );
+              })()}
               <div className="heart">
-                <p className="heart-step"><span className="step-no">4</span> The bill that is easy to leave out</p>
+                <p className="heart-step"><span className="step-no">5</span> The bill that is easy to leave out</p>
                 <Choice name="earlier" className="heart-q"
-                  legend={<>Has anyone covered by this policy had an eligible hospital stay since {sinceText ? sinceText.map((p) => showDate(p.from)).join(" (or since ") + (sinceText.length > 1 ? ")" : "") : "the deductible last started again"}, even if the super top-up paid ₹0?</>}
-                  hint={<>{sinceText ? <>That is when the deductible last started again: the start of {sinceText.map((p) => p.what).join(", or of ")}. </> : null}A bill the super top-up paid ₹0 on still counts towards the deductible, so it changes what the next bill gets.</>}
-                  value={draft.earlier}
-                  onChange={(v) => { setChanged(null); set({ earlier: v, stays: v === "yes" && draft.stays.length === 0 ? [newStay()] : draft.stays }); }}
+                  legend={<>Has anyone covered by this policy had an eligible hospital stay since {sinceWords ?? "the deductible last started again"}, even if the super top-up paid ₹0?</>}
+                  hint={<>{sinceText ? <>That is when the deductible last started again: the start of {sinceText.map((p) => p.what).join(", or of ")}. </> : <>Enter the next bill’s date above and we will show the exact date. </>}A bill the super top-up paid ₹0 on still counts towards the deductible, so it changes what the next bill gets.</>}
+                  value={stale ? null : draft.earlier}
+                  onChange={answerEarlier}
                   options={YNU} />
-                {draft.earlier === "no" && <p className="hint">Recorded: no earlier eligible stays in this period.</p>}
-                {draft.earlier === "unsure" && <p className="hint">We show the result for no earlier stays, and how much higher it could be.</p>}
+                {stale && (
+                  <p className="recheck" role="status">The period changed: this question now asks about stays since <strong>{sinceWords}</strong>. You had answered “{YNU.find((o) => o.value === draft.earlier)?.label}”. Answer again{draft.earlier === "yes" ? ", and check that the list below holds the stays since then" : ""}.</p>
+                )}
+                {!stale && draft.earlier === "no" && <p className="hint">Recorded: no earlier eligible stays in this period.</p>}
+                {!stale && draft.earlier === "unsure" && <p className="hint">We show the result for no earlier stays, how much higher it could be, and that earlier payouts could also leave less cover.</p>}
               </div>
 
               {draft.earlier === "yes" && (
@@ -359,7 +407,7 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
                       const r2 = alt?.byId.get(s.id);
                       const differs = r && r2 && r.payout !== r2.payout;
                       const admOk = startOk && isIsoDate(s.admission);
-                      const askStill = admOk && !s.discharge && nearAnniversary(draft.start, s.admission);
+                      const askEnded = endedNeeded(draft, s);
                       const afterNext = admOk && nextDate !== null && s.admission > nextDate;
                       const countsFor = (run: Run | undefined) => !!(run && nextDate && admOk && per(run.policy, policyYearOf(draft.start, s.admission)) === per(run.policy, policyYearOf(draft.start, nextDate)));
                       const counts = countsFor(main);
@@ -375,20 +423,29 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
                           </div>
                           <div className="stay-fields">
                             <DateField compact label={<>Admitted <span className="term">admission</span></>} value={s.admission} error={err(`stay.${s.id}.admission`)}
-                              {...(startOk ? { min: draft.start, max: latestDate(draft.start) } : {})} onChange={(v) => updateStay(s.id, { admission: v }, true)} />
+                              {...(startOk ? { min: draft.start, max: latestDate(draft.start) } : {})} onChange={(v) => updateStay(s.id, { admission: v, ended: null, endedAt: "" }, true)} />
                             <DateField compact label={<>Went home <span className="term">optional</span></>} value={s.discharge} error={err(`stay.${s.id}.discharge`)}
                               {...(isIsoDate(s.admission) ? { min: s.admission } : {})} onChange={(v) => updateStay(s.id, { discharge: v })} />
                             <AmountField compact label={<>Eligible amount</>} value={s.eligible} error={err(`stay.${s.id}.eligible`)} onChange={(v) => updateStay(s.id, { eligible: v })} />
                           </div>
-                          {askStill && (
-                            <Choice name={`still-${s.id}`} legend={`Was the patient still in hospital on ${showDate(nextAnniversary(draft.start, s.admission))}?`}
-                              hint="That is the policy anniversary. A stay that runs across it could count in either year."
-                              value={s.stillIn} onChange={(v) => updateStay(s.id, { stillIn: v })} options={YNU} />
+                          {askEnded && (
+                            <Choice name={`ended-${s.id}`} legend={`Did this stay end before ${showDate(nextAnniversary(draft.start, s.admission))}?`}
+                              hint="That is the policy anniversary after the admission. A later bill falls after it, so it matters which policy year this stay counts in. If it ran across the anniversary, we cannot say."
+                              value={endedAnswer(draft, s)} onChange={(v) => updateStay(s.id, { ended: v, endedAt: nextAnniversary(draft.start, s.admission) })} options={YNU} />
                           )}
                           {afterNext && <p className="warn">This stay is after the bill you are asking about, so it is not counted.</p>}
                           {r && (
                             <div className={`stay-result st-${r.status}`}>
-                              <Bar size="sm" model={{ deductible: ded ?? 0, cover: cover ?? 0, dedLeft: r.deductibleBefore, coverLeft: r.coverBefore, bill: parseRupees(s.eligible) ?? 0 }} />
+                              {runs.map((run, i) => {
+                                const x = run.byId.get(s.id);
+                                if (!x) return null;
+                                return (
+                                  <div key={i} className="stay-bar">
+                                    {alt && <p className="stay-bar-label">{run.label}</p>}
+                                    <Bar size="sm" model={{ deductible: ded ?? 0, cover: cover ?? 0, dedLeft: x.deductibleBefore, coverLeft: x.coverBefore, bill: parseRupees(s.eligible) ?? 0 }} />
+                                  </div>
+                                );
+                              })}
                               <div className="stay-out">
                                 <button type="button" className="pay-btn" onClick={() => openProof(0, r, r2, `What the super top-up pays on stay ${n}`, parseRupees(s.eligible) ?? 0, s.admission)}>
                                   {r.payout === null ? "Cannot say" : <>Pays {lower(payText(r))}{differs ? ` or ${r2.payout === null ? "cannot say" : lower(payText(r2))}` : ""}</>}<span className="pay-how">See the working<span className="sr-only"> for stay {n}</span></span>
@@ -413,19 +470,6 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
                 </>
               )}
 
-              <h3 className="h3 step-h"><span className="step-no">5</span> The next bill</h3>
-              <div className="row2">
-                <AmountField label="Eligible amount of the next bill" value={draft.next.eligible} error={err("next.eligible")}
-                  onChange={(v) => { setChanged(null); set({ next: { ...draft.next, eligible: v } }); }} />
-                <DateField label="Admission date" value={draft.next.date} error={err("next.date")}
-                  {...(startOk ? { min: draft.start, max: latestDate(draft.start) } : {})}
-                  onChange={(v) => { setChanged(null); set({ next: { ...draft.next, date: v } }); }} />
-              </div>
-              {startOk && nextDate && nearAnniversary(draft.start, nextDate) && (
-                <Choice name="next-still" legend={`Will the patient still be in hospital on ${showDate(nextAnniversary(draft.start, nextDate))}?`}
-                  hint="That is the policy anniversary. A stay that runs across it could count in either year."
-                  value={draft.next.stillIn} onChange={(v) => set({ next: { ...draft.next, stillIn: v } })} options={YNU} />
-              )}
               <Advice />
             </div>
 
@@ -445,7 +489,7 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
                         <>
                           <p className="unsure-head">You are not sure when the deductible starts again, so here are both answers.</p>
                           {runs.map((r, i) => result(r, i, false))}
-                          {main!.next.payout === alt.next.payout && <p className="hint">Both readings give the same answer for a bill on this date. They can differ for bills after the first anniversary.</p>}
+                          {main!.next.payout === alt.next.payout && <p className="hint">Both readings give the same payout for this bill. Their remaining balances may differ.</p>}
                           <div className="look-for">
                             <p className="look-title">Words to look for</p>
                             <p>In your policy wording, find the definition of <strong>Deductible</strong> or <strong>Aggregate Deductible</strong>.</p>
@@ -475,16 +519,16 @@ export function Calculator({ draft, setDraft, notice, today, onExample, onPerson
       </div>
 
       {ready && main ? <Share draft={draft} policy={main.policy} next={main.next} date={checked.next.date} eligible={nextEligible}
-        cover={cover!} deductible={ded!} {...(alt ? { alt: { label: alt.label!, result: alt.next }, label: main.label! } : {})} />
+        cover={cover!} deductible={ded!} {...(alt ? { alt: { label: alt.label!, result: alt.next, ...(alt.ifDeductibleUsed ? { ifUsed: alt.ifDeductibleUsed } : {}) }, label: main.label! } : {})}
+        {...(unsureEarlier && main.ifDeductibleUsed ? { ifUsed: main.ifDeductibleUsed } : {})} />
         : <div className="share"><h3 className="h3">Share this</h3><p className="small muted">Sharing is off until there is a result.</p></div>}
 
       {ready && main && !panelVisible && simVisible && (
         <button type="button" className="dock" onClick={() => panelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })}>
-          <Bar size="sm" label="" model={{ deductible: ded!, cover: cover!, dedLeft: known(main.next) ? main.next.deductibleBefore : null, coverLeft: known(main.next) ? main.next.coverBefore : null, bill: nextEligible }} />
-          {alt ? (
+          {!alt && !unsureEarlier && <Bar size="sm" label="" model={{ deductible: ded!, cover: cover!, dedLeft: known(main.next) ? main.next.deductibleBefore : null, coverLeft: known(main.next) ? main.next.coverBefore : null, bill: nextEligible }} />}
+          {alt || unsureEarlier ? (
             <span className="dock-nums dock-two">
-              <span>{main.label}: <b>{dockText(main.next)}</b></span>
-              <span>{alt.label}: <b>{dockText(alt.next)}</b></span>
+              {runs.map((r, i) => <span key={i}>{r.label ? `${r.label}: ` : "Next bill: "}<b>{unsureEarlier ? unsureDock(r) : dockText(r.next)}</b></span>)}
             </span>
           ) : (
             <span className="dock-nums">
