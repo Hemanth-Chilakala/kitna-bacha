@@ -8,14 +8,9 @@ import { PRIVACY } from "./ui/Share.tsx";
 
 type Theme = "light" | "dark" | null;
 
-const OPENED = "Opened from a shared link. Change anything you like; nothing is saved.";
+const OPENED = "Opened from a shared link. Change anything you like; the calculator does not save your entries.";
 const OLD = "That link was made by an earlier version of this calculator, which did not ask every question this one needs. Please enter the details again.";
 const BAD = "That link could not be read, so nothing from it was used.";
-
-function localToday(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
 
 function readHash(): { draft: Draft | null; notice: string | null } {
   const h = location.hash;
@@ -44,7 +39,6 @@ export function App() {
     return t === "light" || t === "dark" ? t : null;
   });
   const simRef = useRef<HTMLDivElement>(null);
-  const today = localToday();
 
   const toSim = useCallback(() => {
     requestAnimationFrame(() => {
@@ -98,7 +92,7 @@ export function App() {
             <p className="quiz-again"><button type="button" className="btn-link" onClick={() => setShowQuiz(true)}>Try the 20-second question</button></p>
           )}
           <div ref={simRef} className="sim-anchor">
-            <Calculator draft={draft} setDraft={setDraft} notice={notice} today={today}
+            <Calculator draft={draft} setDraft={setDraft} notice={notice}
               onExample={() => { setMode("example"); setNotice(null); }}
               onPersonal={() => { setMode("personal"); setNotice(null); }}
               onStartAgain={() => { setPersonal(emptyDraft()); setNotice(null); clearHash(); }} />
@@ -111,7 +105,7 @@ export function App() {
         <div className="wrap">
           <p><strong>Not advice.</strong> Not affiliated with, or endorsed by, any insurer. The results match the insurers’ own published examples, but a real claim can differ: the insurer decides what is eligible, and other terms of your policy apply.</p>
           <p><a href="./answers/zero-rupee-claim/">Does a hospital bill that paid ₹0 count towards the deductible?</a> The short answer, with the clauses.</p>
-          <p>{PRIVACY} No login, no server, no trackers.</p>
+          <p>{PRIVACY} No login, no calculation server, no trackers.</p>
         </div>
       </footer>
       <ProofDialog target={proof} onClose={() => setProof(null)} />
@@ -136,7 +130,7 @@ function PlainWords() {
         <div><dt>Policy year</dt>
           <dd>From the policy start date up to the day before its anniversary. We assume the policy is renewed on the same terms. We use the admission date to choose the policy year; your policy wording may not settle this.</dd></div>
         <div><dt>Cannot say</dt>
-          <dd>Some cases the documents do not settle. The main one: a stay that starts before an anniversary and ends after it, because it could count in either year. We then say “cannot say” and why, for that stay and for later bills that depend on it, rather than guess.</dd></div>
+          <dd>Some cases the documents do not settle. The main one: a stay that may run across a policy anniversary, because it could count in either year. If its discharge date is after the anniversary, or you tell us it did not end, or may not have ended, before the anniversary, we say “cannot say” and why, for that stay and for later bills that depend on it. When a later bill falls in a later policy year, we ask about any stay with no discharge date. For the next bill, close to an anniversary we ask; further away we say that we assume the patient goes home first, and you can say otherwise.</dd></div>
       </dl>
     </section>
   );

@@ -7,10 +7,10 @@ export function Advice() {
   return (
     <aside className="advice" aria-label="Our suggestion">
       <p className="advice-k">Our suggestion</p>
-      <p className="advice-t">Tell your super top-up insurer about every hospital stay, even one it will not pay for, and keep the papers.</p>
+      <p className="advice-t">Check your policy’s notice deadlines and which records the insurer wants for earlier eligible stays, even ones that paid ₹0, and keep the papers.</p>
       <details>
         <summary>Why we suggest this</summary>
-        <p>A bill the super top-up pays ₹0 on can still count towards the deductible. Telling the insurer, and keeping the bills and discharge papers, makes that easier to show later. This is our suggestion. Check your own policy’s rules on when to tell the insurer: they differ. For example, HDFC ERGO’s wording says (pages 23 and 24):</p>
+        <p>A bill the super top-up pays ₹0 on can still count towards the deductible, so you may need to show it later. This is our suggestion, not a rule from every policy: notice rules and the papers asked for differ. One example, from HDFC ERGO’s wording (pages 23 and 24):</p>
         {hdfc && (
           <>
             <Quote policy={hdfc} clause={{ sourceId: "hdfc-wording", page: 23, section: "Section F.I, Claims Procedure", quote: "upon the discovery or happening of any illness/injury that may give rise to a claim under this Policy" }} />

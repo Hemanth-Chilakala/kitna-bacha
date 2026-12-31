@@ -8,7 +8,11 @@ export type Answer = "yes" | "no" | "unsure";
 export type Reset = "policy_year" | "policy_term";
 export interface CustomAnswers { termYears: 1 | 2 | 3 | null; reset: Reset | "unsure" | null; scope: "aggregate" | "per_bill" | null }
 /** Raw text as typed. Amounts are digit strings; dates are YYYY-MM-DD or "". */
-export interface DraftStay { id: string; admission: string; discharge: string; eligible: string; stillIn: Answer | null }
+/**
+ * ended: "Did this stay end before <anniversary>?" asked when a blank discharge date could matter.
+ * endedAt: the anniversary that answer is about; a change of dates makes the answer stale.
+ */
+export interface DraftStay { id: string; admission: string; discharge: string; eligible: string; ended: Answer | null; endedAt: string }
 export interface Draft {
   mode: "example" | "personal";
   policyId: string | null;
@@ -20,7 +24,10 @@ export interface Draft {
   over80: Answer | null;
   earlier: Answer | null;
   stays: DraftStay[];
-  next: { eligible: string; date: string; stillIn: Answer | null };
+  /** stillIn: "Will the patient still be in hospital on <anniversary>?"; stillAt: that anniversary. */
+  next: { eligible: string; date: string; stillIn: Answer | null; stillAt: string };
+  /** The deductible period(s) the earlier-stays answer was given for; it must match the period of the next bill. */
+  earlierFor: string | null;
 }
 
 export const CUSTOM_ID = "other-super-top-up";
@@ -37,7 +44,7 @@ export const NO_CUSTOM: CustomAnswers = { termYears: null, reset: null, scope: n
 export function emptyDraft(): Draft {
   return {
     mode: "personal", policyId: null, proYears: null, custom: { ...NO_CUSTOM }, start: "", sumInsured: "", deductible: "",
-    over80: null, earlier: null, stays: [], next: { eligible: "", date: "", stillIn: null },
+    over80: null, earlier: null, stays: [], next: { eligible: "", date: "", stillIn: null, stillAt: "" }, earlierFor: null,
   };
 }
 
@@ -49,24 +56,28 @@ export const QUIZ = {
 };
 
 export function exampleDraft(): Draft {
-  return {
+  const d: Draft = {
     mode: "example", policyId: QUIZ.policyId, proYears: null, custom: { ...NO_CUSTOM },
     start: QUIZ.start, sumInsured: String(QUIZ.sumInsured), deductible: String(QUIZ.deductible), over80: "no", earlier: "yes",
-    stays: [QUIZ.march, QUIZ.august].map((s, i) => ({ id: `s${i + 1}`, admission: s.admission, discharge: "", eligible: String(s.eligible), stillIn: null })),
-    next: { eligible: String(2 * L), date: "2026-12-10", stillIn: null },
+    stays: [QUIZ.march, QUIZ.august].map((s, i) => ({ id: `s${i + 1}`, admission: s.admission, discharge: "", eligible: String(s.eligible), ended: null, endedAt: "" })),
+    next: { eligible: String(2 * L), date: "2026-12-10", stillIn: null, stillAt: "" }, earlierFor: null,
   };
+  return { ...d, earlierFor: periodKey(d) };
 }
 
 /** SBI General's printed example (page 20), always on a 3-year policy as printed. */
 export function sbiExampleDraft(policyId: string): Draft {
   const ex = policyId === PRO_ID ? EXAMPLES.sbiPro : EXAMPLES.sbiPlus;
   const s = ex.scenario;
-  return {
+  const d: Draft = {
     mode: "example", policyId, proYears: policyId === PRO_ID ? 3 : null, custom: { ...NO_CUSTOM },
     start: s.start, sumInsured: String(s.sumInsured), deductible: String(s.deductible), over80: null, earlier: "yes",
-    stays: s.stays.map((x, i) => ({ id: `s${i + 1}`, admission: x.admission, discharge: x.discharge ?? "", eligible: String(x.eligible), stillIn: null })),
-    next: { eligible: String(2 * L), date: "2023-03-01", stillIn: null },
+    stays: s.stays.map((x, i) => ({ id: `s${i + 1}`, admission: x.admission, discharge: x.discharge ?? "", eligible: String(x.eligible), ended: null, endedAt: "" })),
+    next: { eligible: String(2 * L), date: "2023-03-01", stillIn: null, stillAt: "" }, earlierFor: null,
   };
+  // As printed: each stay ended within the policy year of its admission (data/examples, "inferred").
+  d.stays = d.stays.map((x) => (endedNeeded(d, x) ? { ...x, ended: "yes", endedAt: nextAnniversary(d.start, x.admission) } : x));
+  return { ...d, earlierFor: periodKey(d) };
 }
 
 // ---------- policies ----------
@@ -130,11 +141,53 @@ export function deductiblePeriodStart(policy: PolicyConfig, start: IsoDate, date
 
 export const latestDate = (start: IsoDate) => anniversary(start, LIMITS.yearsAhead);
 
+const validStart = (d: Draft) => isIsoDate(d.start) && d.start >= LIMITS.minDate && d.start <= LIMITS.maxDate;
+const validNextDate = (d: Draft) => validStart(d) && isIsoDate(d.next.date) && d.next.date >= d.start && d.next.date <= latestDate(d.start);
+
+/** Start of the deductible period(s) the next bill falls in: one per reading. null until the plan, start and next date are known. */
+export function periodStarts(d: Draft): { from: IsoDate; policy: PolicyConfig }[] | null {
+  const vs = variantsOf(d);
+  if (!vs.length || !validNextDate(d)) return null;
+  return vs.map((v) => ({ from: deductiblePeriodStart(v.policy, d.start, d.next.date), policy: v.policy }));
+}
+
+export function periodKey(d: Draft): string | null {
+  return periodStarts(d)?.map((p) => p.from).join("|") ?? null;
+}
+
+/** The earlier-stays answer was given for another period than the next bill's: it must be confirmed again. */
+export function earlierStale(d: Draft): boolean {
+  const k = periodKey(d);
+  return d.earlier !== null && k !== null && d.earlierFor !== k;
+}
+
+/**
+ * A stay with no discharge date could have run across the anniversary after its admission.
+ * That matters when it is close to the anniversary, or when a later stay or the next bill falls in a later policy year.
+ */
+export function endedNeeded(d: Draft, s: DraftStay): boolean {
+  if (!validStart(d) || !isIsoDate(s.admission) || s.admission < d.start || s.discharge !== "") return false;
+  if (nearAnniversary(d.start, s.admission)) return true;
+  const y = policyYearOf(d.start, s.admission);
+  const later = (date: string) => isIsoDate(date) && date >= d.start && policyYearOf(d.start, date) > y;
+  return (validNextDate(d) && later(d.next.date)) || (d.earlier === "yes" && d.stays.some((o) => o.id !== s.id && later(o.admission)));
+}
+
+/** The answer, if it is about the anniversary the stay now leads to. */
+export function endedAnswer(d: Draft, s: DraftStay): Answer | null {
+  return endedNeeded(d, s) && s.endedAt === nextAnniversary(d.start, s.admission) ? s.ended : null;
+}
+
+/** The next bill's still-in-hospital answer, if it is about the anniversary the next bill now leads to. */
+export function nextStillAnswer(d: Draft): Answer | null {
+  return validNextDate(d) && d.next.stillAt === nextAnniversary(d.start, d.next.date) ? d.next.stillIn : null;
+}
+
 // ---------- the validator ----------
 
 export type Field =
   | "plan" | "proYears" | "custom.termYears" | "custom.reset" | "custom.scope" | "start" | "sumInsured" | "deductible"
-  | "over80" | "earlier" | "next.eligible" | "next.date" | "next.stillIn" | `stay.${string}.${"admission" | "discharge" | "eligible" | "stillIn"}`;
+  | "over80" | "earlier" | "next.eligible" | "next.date" | "next.stillIn" | `stay.${string}.${"admission" | "discharge" | "eligible" | "ended"}`;
 export interface Issue { field: Field; kind: "missing" | "invalid"; message: string }
 
 export interface Ready {
@@ -209,6 +262,10 @@ export function check(d: Draft): Checked {
     return { status: "stopped", reason: "over80" };
   // 4. Earlier stays.
   const stays: Stay[] = [];
+  const periods = periodStarts(d);
+  if (d.earlier !== null && earlierStale(d)) {
+    issues.push({ field: "earlier", kind: "missing", message: `Check the question about earlier stays: it now asks about stays since ${periods!.map((p) => showDate(p.from)).join(" or ")}.` });
+  }
   if (answered(d.earlier, "earlier", "Answer the question about earlier hospital stays.", issues) && d.earlier === "yes") {
     if (d.stays.length === 0) issues.push({ field: "earlier", kind: "missing", message: "Add the earlier stay, or answer No." });
     if (d.stays.length > LIMITS.maxStays) issues.push({ field: "earlier", kind: "invalid", message: `Up to ${LIMITS.maxStays} stays.` });
@@ -219,10 +276,11 @@ export function check(d: Draft): Checked {
       const dis = date(s.discharge, `stay.${s.id}.discharge`, `the date stay ${n} ended`, adm ?? LIMITS.minDate, adm ? addDays(adm, LIMITS.maxStayDays) : LIMITS.maxDate, issues, true);
       const elig = amount(s.eligible, `stay.${s.id}.eligible`, `the eligible amount of stay ${n}`, issues);
       let discharge: IsoDate | null = dis;
-      if (start && adm && !dis && nearAnniversary(start, adm)) {
+      if (start && adm && !dis && endedNeeded(d, s)) {
         const anniv = nextAnniversary(start, adm);
-        if (answered(s.stillIn, `stay.${s.id}.stillIn`, `Answer: was the patient in stay ${n} still in hospital on ${showDate(anniv)}?`, issues) && s.stillIn !== "no")
-          discharge = anniv; // Yes or not sure: the stay may run across the anniversary.
+        const a = endedAnswer(d, s);
+        if (answered(a, `stay.${s.id}.ended`, `Answer: did stay ${n} end before ${showDate(anniv)}?`, issues) && a !== "yes")
+          discharge = anniv; // No or not sure: the stay may run across the anniversary.
       }
       if (adm && elig !== null) stays.push(discharge ? { id: s.id, admission: adm, discharge, eligible: elig } : { id: s.id, admission: adm, eligible: elig });
     });
@@ -231,9 +289,13 @@ export function check(d: Draft): Checked {
   const nextElig = amount(d.next.eligible, "next.eligible", "the eligible amount of the next bill", issues);
   const nextDate = date(d.next.date, "next.date", "the date of the next bill", start ?? LIMITS.minDate, start ? latestDate(start) : LIMITS.maxDate, issues);
   let crossesTo: IsoDate | null = null;
-  if (start && nextDate && nearAnniversary(start, nextDate)) {
+  if (start && nextDate) {
     const anniv = nextAnniversary(start, nextDate);
-    if (answered(d.next.stillIn, "next.stillIn", `Answer: will the patient still be in hospital on ${showDate(anniv)}?`, issues) && d.next.stillIn !== "no") crossesTo = anniv;
+    const a = nextStillAnswer(d);
+    // Close to the anniversary we ask; further away we assume the patient goes home first, unless told otherwise.
+    if (nearAnniversary(start, nextDate)) {
+      if (answered(a, "next.stillIn", `Answer: will the patient still be in hospital on ${showDate(anniv)}?`, issues) && a !== "no") crossesTo = anniv;
+    } else if (a === "yes" || a === "unsure") crossesTo = anniv;
   }
   if (issues.length) return { status: "incomplete", issues };
 
@@ -258,24 +320,26 @@ export function firstStep(c: Checked): string | null {
 export function canonical(d: Draft): Draft {
   const custom = d.policyId === CUSTOM_ID ? { ...d.custom, reset: d.custom.termYears === 1 ? null : d.custom.reset } : { ...NO_CUSTOM };
   const norm = (raw: string) => { const n = parseRupees(raw); return n === null ? raw : String(n); };
-  const stays = d.earlier === "yes" ? d.stays.map((s, i) => ({
-    id: `s${i + 1}`, admission: s.admission, discharge: s.discharge, eligible: norm(s.eligible),
-    stillIn: d.start && s.admission && !s.discharge && isIsoDate(d.start) && isIsoDate(s.admission) && nearAnniversary(d.start, s.admission) ? s.stillIn : null,
-  })) : [];
-  const nextStill = isIsoDate(d.start) && isIsoDate(d.next.date) && nearAnniversary(d.start, d.next.date) ? d.next.stillIn : null;
+  const stays = d.earlier === "yes" ? d.stays.map((s, i) => {
+    const ended = endedAnswer(d, s);
+    return { id: `s${i + 1}`, admission: s.admission, discharge: s.discharge, eligible: norm(s.eligible), ended, endedAt: ended ? nextAnniversary(d.start, s.admission) : "" };
+  }) : [];
+  const nextStill = nextStillAnswer(d);
   return {
     mode: d.mode, policyId: d.policyId, proYears: d.policyId && lengthsOffered(d.policyId) ? d.proYears : null, custom,
     start: d.start, sumInsured: norm(d.sumInsured), deductible: norm(d.deductible),
     over80: d.policyId === HDFC_ID ? d.over80 : null, earlier: d.earlier, stays,
-    next: { eligible: norm(d.next.eligible), date: d.next.date, stillIn: nextStill },
+    next: { eligible: norm(d.next.eligible), date: d.next.date, stillIn: nextStill, stillAt: nextStill ? nextAnniversary(d.start, d.next.date) : "" },
+    earlierFor: d.earlierFor,
   };
 }
 
 // ---------- share link ----------
-// #s=<base64url(JSON)>. Version 2:
-// {v:2, m:"e"|"p", p, s, c, d, e:"y"|"n"|"u", b:[[admission, discharge|"", eligible, stillIn]], n:[eligible, date, stillIn]}
+// #s=<base64url(JSON)>. Version 3:
+// {v:3, m:"e"|"p", p, s, c, d, e:"y"|"n"|"u", b:[[admission, discharge|"", eligible, ended]], n:[eligible, date, stillIn]}
 // plus y:2|3 for a plan sold in several lengths, o:"y"|"n"|"u" for HDFC, a:[years, reset, scope] for other super top-ups.
-// stillIn is "y"|"n"|"u"|"". Nothing else is carried.
+// ended and stillIn are "y"|"n"|"u"|"". The periods and anniversaries the answers refer to are worked out again
+// from the dates, so they cannot disagree. Nothing else is carried.
 
 const A2C = { yes: "y", no: "n", unsure: "u" } as const;
 const C2A: Record<string, Answer> = { y: "yes", n: "no", u: "unsure" };
@@ -307,8 +371,8 @@ export function encodeDraft(draft: Draft): string {
   const num = (raw: string) => parseRupees(raw) ?? 0;
   const still = (a: Answer | null) => (a ? A2C[a] : "");
   const body: Record<string, unknown> = {
-    v: 2, m: d.mode === "example" ? "e" : "p", p: d.policyId, s: d.start, c: num(d.sumInsured), d: num(d.deductible),
-    e: d.earlier ? A2C[d.earlier] : "", b: d.stays.map((x) => [x.admission, x.discharge, num(x.eligible), still(x.stillIn)]),
+    v: 3, m: d.mode === "example" ? "e" : "p", p: d.policyId, s: d.start, c: num(d.sumInsured), d: num(d.deductible),
+    e: d.earlier ? A2C[d.earlier] : "", b: d.stays.map((x) => [x.admission, x.discharge, num(x.eligible), still(x.ended)]),
     n: [num(d.next.eligible), d.next.date, still(d.next.stillIn)],
   };
   if (d.proYears !== null) body.y = d.proYears;
@@ -333,8 +397,8 @@ export function decodeDraft(hash: string): Decoded {
   try { o = JSON.parse(text); } catch { return bad; }
   if (typeof o !== "object" || o === null || Array.isArray(o)) return bad;
   const r = o as Record<string, unknown>;
-  if (r.v === 1) return { ok: false, why: "old" };
-  if (r.v !== 2 || typeof r.p !== "string") return bad;
+  if (r.v === 1 || r.v === 2) return { ok: false, why: "old" };
+  if (r.v !== 3 || typeof r.p !== "string") return bad;
   const keys = ["v", "m", "p", "s", "c", "d", "e", "b", "n"];
   if (lengthsOffered(r.p)) keys.push("y");
   if (r.p === HDFC_ID) keys.push("o");
@@ -348,7 +412,9 @@ export function decodeDraft(hash: string): Decoded {
     if (!Array.isArray(row) || row.length !== 4) return bad;
     const [adm, dis, elig, st] = row as unknown[];
     if (!isStr(adm) || !isStr(dis) || !isInt(elig) || typeof st !== "string" || (st !== "" && !C2A[st])) return bad;
-    stays.push({ id: `s${i + 1}`, admission: adm, discharge: dis, eligible: String(elig), stillIn: st === "" ? null : C2A[st]! });
+    const ended = st === "" ? null : C2A[st]!;
+    const endedAt = ended && isIsoDate(r.s) && isIsoDate(adm) && adm >= r.s ? nextAnniversary(r.s, adm) : "";
+    stays.push({ id: `s${i + 1}`, admission: adm, discharge: dis, eligible: String(elig), ended, endedAt });
   }
   const [ne, nd, ns] = r.n as unknown[];
   if (!isInt(ne) || !isStr(nd) || typeof ns !== "string" || (ns !== "" && !C2A[ns])) return bad;
@@ -366,8 +432,10 @@ export function decodeDraft(hash: string): Decoded {
     mode: r.m === "e" ? "example" : "personal", policyId: r.p, proYears: "y" in r ? (r.y as 2 | 3) : null, custom,
     start: r.s, sumInsured: String(r.c), deductible: String(r.d),
     over80: "o" in r ? C2A[r.o as string]! : null, earlier: C2A[r.e]!, stays,
-    next: { eligible: String(ne), date: nd, stillIn: ns === "" ? null : C2A[ns]! },
+    next: { eligible: String(ne), date: nd, stillIn: ns === "" ? null : C2A[ns]!, stillAt: ns !== "" && isIsoDate(r.s) && isIsoDate(nd) && nd >= r.s ? nextAnniversary(r.s, nd) : "" },
+    earlierFor: null,
   };
+  draft.earlierFor = periodKey(draft);
   // Same validator as the form; and the link must be exactly what we would write.
   if (check(draft).status !== "ready") return bad;
   if (JSON.stringify(canonical(draft)) !== JSON.stringify(draft)) return bad;
