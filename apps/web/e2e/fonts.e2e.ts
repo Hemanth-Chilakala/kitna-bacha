@@ -37,5 +37,5 @@ test("web fonts load from this site only and include the rupee sign", async ({ p
   await page.evaluate(() => document.fonts.ready);
   expect(fontUrls.length).toBeGreaterThan(0);
   for (const u of fontUrls) expect(new URL(u).host).toBe("127.0.0.1:4174");
-  expect(await page.evaluate(() => document.fonts.check('600 20px "KB Serif"', "₹"))).toBe(true);
+  expect(await page.evaluate(() => document.fonts.check('600 20px "KB Sans"', "₹"))).toBe(true);
 });

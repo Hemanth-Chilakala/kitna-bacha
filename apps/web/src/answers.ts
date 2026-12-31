@@ -61,7 +61,7 @@ function shell(path: string, title: string, description: string, body: string): 
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="${esc(description)}">
@@ -71,24 +71,28 @@ function shell(path: string, title: string, description: string, body: string): 
 <meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${SITE}og.png"><meta name="twitter:card" content="summary_large_image">
 <title>${esc(title)} | Kitna Bacha?</title>
 <style>
-:root{--paper:#f6f1e7;--surface:#fffcf5;--ink:#1d2133;--ink-2:#4b4f60;--rule:#ddd2bd;--cov:#2a3a8f;--on:#fff;--ded:#c2830f}
-@media (prefers-color-scheme:dark){:root{--paper:#14161d;--surface:#1c1f29;--ink:#ece6d8;--ink-2:#b3ad9f;--rule:#343846;--cov:#aab5ff;--on:#12141a;--ded:#e0a83a}}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
-main,header,footer.end{max-width:44rem;margin:0 auto;padding:16px 20px}h1,h2{font-family:Georgia,"Noto Serif",serif;line-height:1.25}h1{font-size:clamp(1.6rem,6vw,2.3rem);margin:.4em 0}h2{font-size:1.3rem;margin-top:1.8em}
-a{color:var(--cov)}.lead{font-size:1.2rem}.go{display:inline-block;background:var(--cov);color:var(--on);padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;margin:8px 0}
-table{width:100%;border-collapse:collapse;background:var(--surface);margin:16px 0}caption{text-align:left;color:var(--ink-2);font-size:.9rem;padding-bottom:6px}th,td{text-align:left;padding:10px 12px;border:1px solid var(--rule);font-weight:400;vertical-align:top}thead th{font-weight:600}td{font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums;white-space:nowrap}
-blockquote{margin:14px 0;padding:4px 16px;border-left:4px solid var(--ded)}blockquote p{margin:.3em 0}blockquote footer,.note,footer.end{color:var(--ink-2);font-size:.9rem}
+@font-face{font-family:"KB Sans";src:url("${up}fonts/AnekLatin.woff2") format("woff2");font-weight:400 800;font-display:swap}
+:root{--bg:#fff;--soft:#f3f2f0;--ink:#121212;--ink-2:#54524e;--rule:#dddad5;--cov:#1f3dff;--ded:#ff5a1f}
+@media (prefers-color-scheme:dark){:root{--bg:#111112;--soft:#222225;--ink:#f5f4f2;--ink-2:#b9b6b0;--rule:#3a3a3e;--cov:#aeb9ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.5 "KB Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.in{max-width:52rem;margin:0 auto;padding:0 20px}header{padding:20px 0}header a{color:var(--ink);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;text-decoration:none}
+.strip{display:flex;height:18px;background:linear-gradient(90deg,var(--ded) 26%,var(--ink) 26% calc(26% + 6px),#1f3dff calc(26% + 6px))}
+h1,h2{font-weight:800;letter-spacing:-.015em;line-height:1.06;text-wrap:balance}h1{font-size:clamp(2rem,6.5vw,3.5rem);margin:1em 0 .5em}h2{font-size:1.75rem;margin:2em 0 .5em}
+a{color:var(--cov);text-underline-offset:3px}.lead{font-size:1.3125rem;line-height:1.4}.go{display:inline-block;background:#1f3dff;color:#fff;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0}caption{text-align:left;color:var(--ink-2);font-size:1rem;padding-bottom:8px}th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:1.5px solid var(--rule);font-weight:400;vertical-align:middle}thead th{font-weight:600;border-bottom:2px solid var(--ink);vertical-align:bottom}td{font-weight:800;font-size:1.5rem;letter-spacing:-.01em;color:var(--cov);font-variant-numeric:tabular-nums;white-space:nowrap}
+blockquote{margin:14px 0;padding:16px 20px;background:var(--soft);border-radius:14px}blockquote p{margin:0 0 .4em;font-size:1.1875rem}blockquote footer,.note{color:var(--ink-2);font-size:1rem}.end{padding:24px 0 40px;color:var(--ink-2)}
 </style>
 </head>
 <body>
-<header><a href="${up}">Kitna Bacha?</a></header>
-<main>
+<header><div class="in"><a href="${up}">Kitna Bacha?</a></div></header>
+<div class="strip"></div>
+<main class="in">
 <h1>${esc(title)}</h1>
 ${body}
 <p><a class="go" href="${up}#my-own">Work out my own next bill</a></p>
 ${LIMITS}
 </main>
-<footer class="end"><p>Free, no login, no trackers.</p></footer>
+<footer class="end"><p class="in">Free, no login, no trackers.</p></footer>
 </body>
 </html>
 `;

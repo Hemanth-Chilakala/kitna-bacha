@@ -26,9 +26,9 @@ export function TwoPlans({ onOpen }: { onOpen: (d: Draft) => void }) {
   const doc = runs[0]!.policy.sources.find((s) => s.id === ex.sourceId);
 
   return (
-    <section className="two" aria-labelledby="two-title">
+    <section className="two band" id="two-plans" aria-labelledby="two-title">
+      <div className="wrap">
       <div className="sec-head">
-        <p className="eyebrow">Same bill, two plans</p>
         <h2 id="two-title">The same {rsWords(third.eligible)} bill: Plus pays <span className="hl-ded">₹0</span>, Pro pays <span className="hl-cov">{rsWords(pro.payout ?? 0)}</span>.</h2>
         <p className="lede">SBI General prints this example in its Health Super Top-Up wording: {rsWords(ex.sumInsured)} cover, {rsWords(ex.deductible)} deductible, a 3-year policy, four bills. Plus starts the deductible again every policy year. Pro starts it again only when the 3 years end.</p>
       </div>
@@ -71,6 +71,7 @@ export function TwoPlans({ onOpen }: { onOpen: (d: Draft) => void }) {
         {doc?.url ? <a href={`${doc.url}#page=${ex.page}`} target="_blank" rel="noopener noreferrer">Open the document</a> : <span className="muted">Document link to be added.</span>}
       </p>
       <p className="small muted">We did not compare premiums or other terms. This illustrates the reset rule.</p>
+      </div>
     </section>
   );
 }

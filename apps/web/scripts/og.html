@@ -1,31 +1,23 @@
 <!doctype html>
 <!-- Source for public/og.png (1200x630) and the PNG icons: node scripts/images.mjs -->
 <html><head><meta charset="utf-8"><style>
-  body { margin: 0; }
-  .og { width: 1200px; height: 630px; box-sizing: border-box; padding: 64px 72px; background: #f6f1e7; color: #1d2133; position: relative; font-family: "Noto Sans", system-ui, sans-serif; }
-  .og::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: #b2392a; }
-  .brand { font: 600 30px "Noto Serif", Georgia, serif; } .brand span { color: #855400; font: 500 24px "Noto Sans Devanagari", sans-serif; margin-left: 10px; }
-  h1 { font: 700 54px/1.14 "Noto Serif", Georgia, serif; margin: 26px 0 0; max-width: 1000px; letter-spacing: -.01em; }
-  h1 em { font-style: normal; background: linear-gradient(transparent 72%, #8f9ad0 72%, #8f9ad0 92%, transparent 92%); }
-  .bar { display: flex; height: 64px; margin-top: 56px; }
-  .ded, .cov { border-radius: 14px; box-shadow: inset 0 0 0 2px #8f8775; position: relative; overflow: hidden; }
-  .ded { flex: 0 0 280px; background: #f6e9cf; } .cov { flex: 1; background: #e2e5f3; }
-  .ded i { position: absolute; inset: 0 70px 0 0; background: repeating-linear-gradient(135deg, #c2830f 0 4px, #e7c27a 4px 11px); }
-  .ded b { position: absolute; top: 0; bottom: 0; right: 0; width: 70px; background: #c2830f; }
-  .cov b { position: absolute; top: 0; bottom: 0; left: 0; width: 290px; background: #2a3a8f; }
-  .gate { flex: 0 0 18px; position: relative; } .gate span { position: absolute; left: 6px; width: 6px; top: -16px; bottom: -16px; background: #1d2133; border-radius: 3px; }
-  .labels { display: flex; justify-content: space-between; margin-top: 18px; font: 600 24px "Noto Sans", sans-serif; }
-  .labels .a { color: #855400; } .labels .b { color: #2a3a8f; }
-  .icon { width: 180px; height: 180px; background: #24306b; border-radius: 40px; position: relative; }
-  .icon .d { position: absolute; left: 28px; top: 74px; width: 40px; height: 32px; border-radius: 8px; background: #e0a526; }
-  .icon .c { position: absolute; left: 82px; top: 74px; width: 70px; height: 32px; border-radius: 8px; background: #f6f1e7; }
-  .icon .g { position: absolute; left: 71px; top: 46px; width: 8px; height: 88px; border-radius: 4px; background: #f6f1e7; }
+  @font-face { font-family: "KB Sans"; src: url("../src/fonts/AnekLatin.woff2"); font-weight: 400 800; }
+  @font-face { font-family: "KB Hindi"; src: url("../src/fonts/AnekDevanagari.woff2"); font-weight: 400 800; unicode-range: U+0900-097F; }
+  body { margin: 0; font-family: "KB Sans", "KB Hindi", sans-serif; }
+  .og { width: 1200px; height: 630px; box-sizing: border-box; padding-top: 44px; background: #fff; color: #121212; position: relative; overflow: hidden; }
+  .brand { font-weight: 800; font-size: 34px; line-height: 1; padding: 0 56px; } .brand span { color: #b03000; font-weight: 600; font-size: 28px; margin-left: 12px; }
+  h1 { font-weight: 800; font-size: 67px; line-height: 1.03; margin: 26px 0 0; padding: 0 56px; letter-spacing: -.02em; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 204px; display: flex; }
+  .ded { flex: 0 0 312px; position: relative; background: #ff5a1f; } .ded i { position: absolute; inset: 0 78px 0 0; background: repeating-linear-gradient(135deg, #ff5a1f 0 5px, #ffb08e 5px 15px); }
+  .gate { flex: 0 0 10px; background: #121212; margin-top: -18px; }
+  .cov { flex: 1; background: #dde2ff; } .cov b { display: flex; align-items: flex-end; width: 420px; height: 100%; box-sizing: border-box; padding: 0 0 24px 24px; background: #1f3dff; color: #fff; font-weight: 800; font-size: 72px; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+  .icon { width: 180px; height: 180px; background: #fff; border-radius: 40px; position: relative; overflow: hidden; }
+  .icon .d { position: absolute; inset: 0 116px 0 0; background: #ff5a1f; } .icon .g { position: absolute; left: 64px; width: 14px; top: 0; bottom: 0; background: #121212; } .icon .c { position: absolute; inset: 0 0 0 78px; background: #1f3dff; }
 </style></head><body>
   <div class="og" id="og">
     <div class="brand">Kitna Bacha?<span lang="hi">कितना बचा?</span></div>
-    <h1>Your super top-up paid ₹0 on your last hospital bill. That bill could still add <em>₹1.5 lakh</em> to the next payout.</h1>
-    <div class="bar"><div class="ded"><i></i><b></b></div><div class="gate"><span></span></div><div class="cov"><b></b></div></div>
-    <div class="labels"><span class="a">Deductible: paid by you or other cover</span><span class="b">Then the super top-up pays</span></div>
+    <h1>Your super top-up paid ₹0 on your last hospital bill. That bill could still add ₹1.5&nbsp;lakh to the next payout.</h1>
+    <div class="bar"><div class="ded"><i></i></div><div class="gate"></div><div class="cov"><b>₹2.5 lakh</b></div></div>
   </div>
   <div class="icon" id="icon"><span class="d"></span><span class="g"></span><span class="c"></span></div>
 </body></html>

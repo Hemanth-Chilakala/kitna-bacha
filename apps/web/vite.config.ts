@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { readFileSync } from "node:fs";
 import { answerPages, sitemap, SITE } from "./src/answers.ts";
 
 // Strict policy for the built site only (the dev server needs inline scripts).
@@ -21,6 +22,8 @@ const answers = (): Plugin => ({
   apply: "build",
   generateBundle() {
     for (const p of answerPages()) this.emitFile({ type: "asset", fileName: `${p.path}index.html`, source: p.html });
+    // The answer pages have no build step of their own, so their font needs a fixed address.
+    this.emitFile({ type: "asset", fileName: "fonts/AnekLatin.woff2", source: readFileSync(new URL("./src/fonts/AnekLatin.woff2", import.meta.url)) });
     this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemap() });
     this.emitFile({ type: "asset", fileName: "robots.txt", source: `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n` });
   },

@@ -55,7 +55,7 @@ export function Timeline({ policy, altPolicy, start, years, stays, results, next
     lane.set(s.id, l);
   }
   // Every marker gets its own lane, so even many same-day stays never overlap; the track grows to fit.
-  const lanes = Math.max(3, lastAt.length);
+  const lanes = Math.max(2, lastAt.length);
   const order = new Map(sorted.map((s, i) => [s.id, i + 1]));
 
   function dayFromPointer(clientX: number): number {
@@ -79,7 +79,7 @@ export function Timeline({ policy, altPolicy, start, years, stays, results, next
 
   return (
     <div className="timeline">
-      <div className="tl-track" ref={track} style={{ height: `${50 + lanes * 46}px` }}>
+      <div className="tl-track" ref={track} style={{ height: `${40 + lanes * 46}px` }}>
         {Array.from({ length: years }, (_, k) => (
           <div key={k} className={`tl-year${k % 2 ? " is-alt" : ""}`} style={{ left: `${(k / years) * 100}%`, width: `${100 / years}%` }}>
             <span className="tl-year-label">Year {k + 1}</span>

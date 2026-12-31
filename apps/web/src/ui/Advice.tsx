@@ -2,10 +2,10 @@ import { HDFC_ID, getPolicy } from "../engine-adapter.ts";
 import { Quote } from "./Proof.tsx";
 
 // Our suggestion, not a rule from every policy. HDFC ERGO's claims procedure is one example of a notice rule.
-export function Advice() {
+export function Advice({ label = "Our suggestion" }: { label?: string }) {
   const hdfc = getPolicy(HDFC_ID);
   return (
-    <aside className="advice" aria-label="Our suggestion">
+    <aside className="advice" aria-label={label}>
       <p className="advice-k">Our suggestion</p>
       <p className="advice-t">Check your policy’s notice deadlines and which records the insurer wants for earlier eligible stays, even ones that paid ₹0, and keep the papers.</p>
       <details>

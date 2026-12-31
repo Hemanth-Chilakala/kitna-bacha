@@ -190,6 +190,11 @@ export function Calculator({ draft, setDraft, notice, onExample, onPersonal, onS
       <div className={big ? "result" : "result result-alt"} key={i}>
         {run.label && <p className="result-label">{run.label}</p>}
         {unsureEarlier && <p className="result-label">Balances with no earlier stays</p>}
+        <button type="button" className={`pay-big${k ? "" : " is-unknown"}${big ? "" : " pay-small"}`} onClick={() => openProof(i, r, other, nextTitle, checked.status === "ready" ? checked.next.eligible : 0, draft.next.date)}>
+          <span className="pay-label">{unsureEarlier ? "With no earlier stays, the super top-up would pay" : r.mayAdd.length ? "Base calculation: the super top-up would pay" : "the super top-up would pay"}</span>
+          <span className="pay-val">{k ? rs(r.payout) : "Cannot say"}</span>
+          <span className="pay-sub">{k ? <>{words(r.payout)} · <u>see the working</u></> : <u>see why</u>}</span>
+        </button>
         <div className="nums">
           <button type="button" className="num num-ded" onClick={() => openProof(i, r, other, nextTitle, checked.status === "ready" ? checked.next.eligible : 0, draft.next.date)}>
             <span className="num-label">Deductible left</span>
@@ -205,11 +210,6 @@ export function Calculator({ draft, setDraft, notice, onExample, onPersonal, onS
           </button>
         </div>
         <Bar size={big ? "lg" : "md"} model={{ deductible: ded ?? 0, cover: cover ?? 0, dedLeft: k ? r.deductibleBefore : null, coverLeft: k ? r.coverBefore : null, bill: checked.status === "ready" ? checked.next.eligible : 0 }} />
-        <button type="button" className={`pay-big${k ? "" : " is-unknown"}${big ? "" : " pay-small"}`} onClick={() => openProof(i, r, other, nextTitle, checked.status === "ready" ? checked.next.eligible : 0, draft.next.date)}>
-          <span className="pay-label">{unsureEarlier ? "With no earlier stays, the super top-up would pay" : r.mayAdd.length ? "Base calculation: the super top-up would pay" : "the super top-up would pay"}</span>
-          <span className="pay-val">{k ? rs(r.payout) : "Cannot say"}</span>
-          <span className="pay-sub">{k ? <>{words(r.payout)} · <u>see the working</u></> : <u>see why</u>}</span>
-        </button>
         {k && r.mayAdd.map((m, j) => <p key={j} className="may-add">Additional cover may apply: {m.summary}</p>)}
         {!k && <p className="stay-status">{plainReason(r.reason, names)}</p>}
         {draft.earlier === "unsure" && run.ifDeductibleUsed && known(run.ifDeductibleUsed) && k && (
@@ -240,9 +240,9 @@ export function Calculator({ draft, setDraft, notice, onExample, onPersonal, onS
   const nextEligible = checked.status === "ready" ? checked.next.eligible : 0;
 
   return (
-    <section className="sim" aria-labelledby="sim-title" ref={secRef}>
+    <section className="sim band" aria-labelledby="sim-title" ref={secRef}>
+      <div className="wrap">
       <div className="sec-head">
-        <p className="eyebrow">{draft.mode === "example" ? "Example" : "Your own policy"}</p>
         <h2 id="sim-title" tabIndex={-1}>How much could my super top-up pay on the next bill?</h2>
         <div className="mode-bar" role="group" aria-label="Example or your own">
           <button type="button" className={`mode${draft.mode === "example" ? " is-on" : ""}`} aria-pressed={draft.mode === "example"} onClick={onExample}>Explore the example</button>
@@ -255,8 +255,9 @@ export function Calculator({ draft, setDraft, notice, onExample, onPersonal, onS
 
       <div className={`sim-grid${draft.mode === "example" ? " is-example" : ""}`}>
         <div className="sim-setup">
+          <div className="box">
           <fieldset className="plans">
-            <legend><span className="step-no">1</span> Your super top-up <span className="muted">(insurers listed alphabetically; we do not rank plans)</span></legend>
+            <legend><span className="step-no">1</span> Your super top-up <span className="muted">Insurers are listed alphabetically. We do not rank plans.</span></legend>
             {sortedPolicies.map((p) => (
               <label key={p.id} className={`plan${p.id === draft.policyId ? " is-on" : ""}`}>
                 <input type="radio" name="plan" value={p.id} checked={p.id === draft.policyId} onChange={() => choosePlan(p.id)} />
@@ -276,6 +277,7 @@ export function Calculator({ draft, setDraft, notice, onExample, onPersonal, onS
             </label>
           </fieldset>
           {policyKnown && <p className="plan-detail">{policyKnown.insurer}, {policyKnown.product}{policyKnown.plan ? `, ${policyKnown.plan}` : ""}{needsLength(draft) && draft.proYears ? `, ${draft.proYears}-year policy` : ""}. UIN {policyKnown.uin}. {resetWords(variants[0]?.policy ?? policyKnown)}</p>}
+          {(needsLength(draft) || isCustom) && <div className="plan-more">
           {needsLength(draft) && (
             <Choice name="pro-years" legend="How long is your policy period?" hint="On your policy schedule: the years from the start date to the end date. This plan’s deductible runs for the whole period."
               value={draft.proYears} onChange={(v) => set({ proYears: v })}
@@ -302,17 +304,22 @@ export function Calculator({ draft, setDraft, notice, onExample, onPersonal, onS
               <p className="custom-note">From your answers, not checked against a document. Bonuses, refills and other policy features are not counted.</p>
             </div>
           )}
+          </div>}
+          </div>
 
           {checked.status !== "stopped" || checked.reason === "over80" ? (
             <>
-              <h3 className="h3 step-h"><span className="step-no">2</span> When did the policy start?</h3>
+              <div className="box">
+              <h3 className="step-h"><span className="step-no">2</span> When did the policy start?</h3>
               <DateField label="Policy start date" value={draft.start} onChange={(v) => { setChanged(null); set({ start: v }); }} error={err("start")}
                 min={LIMITS.minDate} max={LIMITS.maxDate} hint="On your policy schedule." />
               {startOk && draft.start.slice(5) === "02-29" && (
                 <p className="hint">For a policy that started on 29 February, we treat 28 February as the anniversary in years without a 29th. This is our assumption.</p>
               )}
 
-              <h3 className="h3 step-h"><span className="step-no">3</span> Cover and deductible</h3>
+              </div>
+              <div className="box">
+              <h3 className="step-h"><span className="step-no">3</span> Cover and deductible</h3>
               <div className="row2">
                 {policyKnown?.options.complete ? (
                   <>
@@ -337,6 +344,7 @@ export function Calculator({ draft, setDraft, notice, onExample, onPersonal, onS
                   hint="This policy adds a 10% co-payment to every claim for people above 80 named on the schedule (wording, page 15). We do not calculate that. On a family floater, answer for everyone whose stays you enter."
                   value={draft.over80} onChange={(v) => set({ over80: v })} options={YNU} />
               )}
+              </div>
             </>
           ) : null}
         </div>
@@ -346,7 +354,8 @@ export function Calculator({ draft, setDraft, notice, onExample, onPersonal, onS
         ) : (
           <>
             <div className="sim-stays">
-              <h3 className="h3 step-h"><span className="step-no">4</span> The next bill</h3>
+              <div className="box">
+              <h3 className="step-h"><span className="step-no">4</span> The next bill</h3>
               <div className="row2">
                 <AmountField label="Eligible amount of the next bill" value={draft.next.eligible} error={err("next.eligible")}
                   onChange={(v) => { setChanged(null); set({ next: { ...draft.next, eligible: v } }); }} />
@@ -371,6 +380,7 @@ export function Calculator({ draft, setDraft, notice, onExample, onPersonal, onS
                   </>
                 );
               })()}
+              </div>
               <div className="heart">
                 <p className="heart-step"><span className="step-no">5</span> The bill that is easy to leave out</p>
                 <Choice name="earlier" className="heart-q"
@@ -387,8 +397,8 @@ export function Calculator({ draft, setDraft, notice, onExample, onPersonal, onS
               </div>
 
               {draft.earlier === "yes" && (
-                <>
-                  <h3 className="h3">Earlier hospital stays</h3>
+                <div className="box">
+                  <h3 className="step-h">Earlier hospital stays</h3>
                   {startOk && basePolicy && (
                     <Timeline policy={basePolicy} {...(alt ? { altPolicy: alt.policy } : {})} start={draft.start} years={years} stays={timelineStays}
                       results={main ? main.byId : new Map()} next={nextDate && checked.status === "ready" ? { date: nextDate, eligible: nextEligible } : null} onMove={moveStay} />
@@ -467,7 +477,7 @@ export function Calculator({ draft, setDraft, notice, onExample, onPersonal, onS
                   {draft.stays.length < LIMITS.maxStays
                     ? <button type="button" className="btn" onClick={() => { setChanged(null); set({ stays: [...draft.stays, newStay()] }); }}>Add another stay</button>
                     : <p className="muted">Up to {LIMITS.maxStays} stays.</p>}
-                </>
+                </div>
               )}
 
               <Advice />
@@ -540,6 +550,7 @@ export function Calculator({ draft, setDraft, notice, onExample, onPersonal, onS
         </button>
       )}
       <div className="sr-only" aria-live="polite" aria-atomic="true">{live}</div>
+      </div>
     </section>
   );
 }

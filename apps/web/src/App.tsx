@@ -81,17 +81,20 @@ export function App() {
         <div className="wrap top-in">
           <div className="brand">
             <h1><span className="brand-name">Kitna Bacha?</span> <span className="brand-hi" lang="hi">कितना बचा?</span></h1>
-            <p className="brand-sub">How much could my super top-up pay on the next bill?</p>
           </div>
+          <nav className="nav" aria-label="On this page">
+            <a href="#calculator">Calculator</a>
+            <a href="#two-plans">Two plans</a>
+            <a href="#plain-words">Plain words</a>
+          </nav>
           <button type="button" className="btn-plain theme" aria-pressed={dark} onClick={flipTheme}>Dark</button>
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        <div className="wrap">
           {showQuiz ? <Opening onExample={() => { setMode("example"); toSim(); }} onPersonal={() => { setMode("personal"); toSim(); }} /> : (
-            <p className="quiz-again"><button type="button" className="btn-link" onClick={() => setShowQuiz(true)}>Try the 20-second question</button></p>
+            <p className="quiz-again wrap"><button type="button" className="btn-link" onClick={() => setShowQuiz(true)}>Try the 20-second question</button></p>
           )}
-          <div ref={simRef} className="sim-anchor">
+          <div ref={simRef} className="sim-anchor" id="calculator">
             <Calculator draft={draft} setDraft={setDraft} notice={notice}
               onExample={() => { setMode("example"); setNotice(null); }}
               onPersonal={() => { setMode("personal"); setNotice(null); }}
@@ -99,13 +102,15 @@ export function App() {
           </div>
           <TwoPlans onOpen={(d) => { setExample(d); setMode("example"); setNotice("Loaded SBI General’s printed example, a 3-year policy. Try moving the third bill."); toSim(); }} />
           <PlainWords />
-        </div>
       </main>
       <footer className="foot">
         <div className="wrap">
+          <p className="foot-big" lang="hi">कितना बचा?</p>
+          <div className="foot-text">
           <p><strong>Not advice.</strong> Not affiliated with, or endorsed by, any insurer. The results match the insurers’ own published examples, but a real claim can differ: the insurer decides what is eligible, and other terms of your policy apply.</p>
           <p><a href="./answers/zero-rupee-claim/">Does a hospital bill that paid ₹0 count towards the deductible?</a> The short answer, with the clauses.</p>
           <p>{PRIVACY} No login, no calculation server, no trackers.</p>
+          </div>
         </div>
       </footer>
       <ProofDialog target={proof} onClose={() => setProof(null)} />
@@ -115,9 +120,9 @@ export function App() {
 
 function PlainWords() {
   return (
-    <section className="plain" id="plain-words" aria-labelledby="pw-title">
+    <section className="plain band" id="plain-words" aria-labelledby="pw-title">
+      <div className="wrap">
       <div className="sec-head">
-        <p className="eyebrow">Plain words</p>
         <h2 id="pw-title">What the words mean here</h2>
       </div>
       <dl className="defs">
@@ -132,6 +137,7 @@ function PlainWords() {
         <div><dt>Cannot say</dt>
           <dd>Some cases the documents do not settle. The main one: a stay that may run across a policy anniversary, because it could count in either year. If its discharge date is after the anniversary, or you tell us it did not end, or may not have ended, before the anniversary, we say “cannot say” and why, for that stay and for later bills that depend on it. When a later bill falls in a later policy year, we ask about any stay with no discharge date. For the next bill, close to an anniversary we ask; further away we say that we assume the patient goes home first, and you can say otherwise.</dd></div>
       </dl>
+      </div>
     </section>
   );
 }

@@ -33,25 +33,27 @@ reduced motion, touch dragging, and the printed SBI example.
 
 ## Fonts
 
-Noto Sans (400, 600, 700) and Noto Serif (600, 700, italic 400), self-hosted as woff2 subsets in `src/fonts/`
-(43 KB in total), with `font-display: swap`. Licence: SIL Open Font License 1.1, in `src/fonts/OFL.txt` and shipped
-as `fonts/OFL.txt`. The subsets hold Basic Latin, the punctuation the text uses and the rupee sign (U+20B9);
-`scripts/fonts.sh` rebuilds them and records the source files' hashes. Devanagari (कितना बचा?) uses the system
-font. The layout is tested with the web fonts blocked and with wide fallback fonts (`e2e/fonts.e2e.ts`).
+Anek by Ek Type, an Indian type foundry: Anek Latin (400 to 800, 25 KB) and the few Anek Devanagari letters the name
+needs (4 KB), self-hosted as woff2 subsets in `src/fonts/` with `font-display: swap`. Licence: SIL Open Font License
+1.1, in `src/fonts/OFL.txt` and shipped as `fonts/OFL.txt`. The Latin subset holds Basic Latin, the punctuation the
+text uses and the rupee sign (U+20B9); `scripts/fonts.sh` rebuilds both and records the source files' hashes.
+The layout is tested with the web fonts blocked and with wide fallback fonts (`e2e/fonts.e2e.ts`).
 
 ## What is stored and sent
 
-Nothing leaves your browser unless you share. A shared link contains your plan, amounts and hospital dates; anyone
-with the link can read them. There is no server, no analytics, no cookies and no third-party request. The built page
-carries a Content Security Policy with `connect-src 'none'`, so it cannot send data even by mistake.
+Calculations run in your browser. We do not collect your entries. A share link contains your answers, amounts and
+hospital dates, including age and hospital-stay answers. Anyone with it can read them. There is no calculation
+server, no analytics, no cookies and no third-party request. GitHub Pages serves the files and, like any web host,
+sees the usual request details. The built page carries a Content Security Policy with `connect-src 'none'`, which
+blocks scripted requests.
 
 - The only thing kept between visits is your light or dark choice, in `localStorage` under `kb-theme`.
 - A share link holds: example or your own; the plan (and the policy length for SBI Pro); for other super top-ups,
   your answers about the rules; the start date, base cover and deductible; your answers to the age question (HDFC)
   and the earlier-stays question; each stay's dates, eligible amount and still-in-hospital answer; and the next bill.
   No name or other personal detail. It sits after `#`, which browsers do not send to the web server.
-  Links are checked by the same validator as the form; anything unexpected is refused. Links made before the
-  current version are refused with a message asking you to enter the details again.
+  Links are checked by the same validator as the form; anything unexpected is refused. Links made by
+  earlier versions (1 and 2) are refused with a message asking you to enter the details again.
 - The share image is drawn in the browser and leaves only if you share or download it yourself.
 
 Results are calculations from the insurers' published wording, or from your answers, on eligible amounts and base

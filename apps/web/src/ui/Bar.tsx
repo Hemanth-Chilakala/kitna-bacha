@@ -81,7 +81,7 @@ export function BarLegend() {
     <ul className="legend" aria-label="How to read the bar">
       <li><span className="sw sw-ded" aria-hidden="true" />Deductible: paid by you or other cover</li>
       <li><span className="sw sw-gate" aria-hidden="true" />The super top-up starts paying</li>
-      <li><span className="sw sw-cov" aria-hidden="true" />The super top-up pays <small>(base cover)</small></li>
+      <li><span className="sw sw-cov" aria-hidden="true" />The super top-up pays, from base cover</li>
       <li><span className="sw sw-used" aria-hidden="true" />Used by earlier bills</li>
     </ul>
   );
